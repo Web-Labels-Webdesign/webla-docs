@@ -64,6 +64,7 @@ jobs:
             ["WebLaInvisibleSpamProtection"]="WebLaInvisibleSpamProtection"
             ["WebLa_HomePageControl"]="WebLa_HomePageControl"
             ["WebLa_PlytixConnector"]="WebLa_PlytixConnector"
+            ["WebLa_PropertyLinks"]="WebLaPropertyLinks"
             ["WebLa_AddressValidation"]=WebLaAddressValidation
           )
 
@@ -100,6 +101,7 @@ jobs:
             ["WebLaInvisibleSpamProtection"]="WebLaInvisibleSpamProtection"
             ["WebLa_HomePageControl"]="WebLa_HomePageControl"
             ["WebLa_PlytixConnector"]="WebLa_PlytixConnector"
+            ["WebLa_PropertyLinks"]="WebLaPropertyLinks"
             ["WebLa_AddressValidation"]=WebLaAddressValidation
           )
 

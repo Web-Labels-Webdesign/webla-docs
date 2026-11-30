@@ -1,4 +1,13 @@
 plugins:
+  - id: WebLaPropertyLinks
+    name:
+      de: Eigenschaftslinks – Produkteigenschaften intelligent verknüpfen
+      en: Property Links – Intelligently Connect Product Properties
+    short:
+      de: Produkteigenschaften auf der Produktdetailseite mit Blogbeiträgen, Kategorien, Ratgebern oder Markenseiten verlinken – als Link in der Tabelle oder als Kachel-Slider.
+      en: Link product properties and their values on the product detail page to blog posts, categories, guides or brand pages – shown as links in the property table or as a tile slider.
+    requirements: Shopware 6.6–6.7, PHP 8.2+
+    version: "1.2.0"
   - id: WebLa_PlytixConnector
     name:
       de: Plytix Connector
