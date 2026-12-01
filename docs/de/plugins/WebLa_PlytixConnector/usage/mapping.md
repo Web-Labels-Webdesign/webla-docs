@@ -42,7 +42,7 @@ Dabei gibt es Grenzen:
 | Kategorien | `Categories` | Kategorien | Pfade wie `Wurzel>Kleidung>T-Shirts`, siehe [Kategorie-Wurzel](../configuration/settings.md#kategorie-wurzel-im-feed). |
 | Vorschaubild | `Main Image`, `Thumbnail` | Vorschaubild | Ist immer auch Teil der Galerie. |
 | Bilder | `Assets` | Bildergalerie | Werden im Hintergrund heruntergeladen. |
-| Status | `Status` | Aktiv | Siehe [Statuswerte für aktive Produkte](../configuration/settings.md#statuswerte-für-aktive-produkte). |
+| Status | `Status` | Aktiv | Wird auf der Zuordnungsseite festgelegt, siehe [Aktiv (Status)](#aktiv-status). |
 | Maximale Bestellmenge | `Maximum Order Quantity` | Maximale Bestellmenge | Muss eine ganze Zahl größer 0 sein. |
 | Cross-Selling | `Cross-sell` | Cross-Selling | Werte im Format `SKU#Menge`, die Menge wird ignoriert. |
 
@@ -121,6 +121,7 @@ Die Labels von Plytix wie `Option 1 Name - Size` taugen nicht als Variantenoptio
 
 | Produktfeld | Wert im Feed | Hinweise |
 | --- | --- | --- |
+| Aktiv (Status) | Text | Haken Sie die Werte an, die ein Produkt aktiv machen, siehe [Aktiv (Status)](#aktiv-status) |
 | Breite, Höhe, Länge | Zahl | Wählen Sie die Einheit der Feed-Werte: mm, cm oder m. Shopware speichert Millimeter. |
 | Gewicht | Zahl | Wählen Sie kg oder g. Shopware speichert Kilogramm. |
 | Hersteller-Produktnummer | Text | |
@@ -169,6 +170,16 @@ Ordnen Sie **Steuersatz** zu, wenn ein Katalog Produkte mit verschiedenen Steuer
 - Ein Produkt ohne Wert bekommt den Steuersatz des Channels. Ein Wert ohne Steuersatz ebenfalls, er wird mit `MAPPING_TAX_UNMAPPED` gemeldet.
 - Eine Variante ohne Wert erbt den Steuersatz ihres Hauptprodukts. Eine Variante mit einem anderen Steuersatz als ihr Hauptprodukt bekommt ihren eigenen.
 - Brutto- und Nettopreise werden mit dem Steuersatz des Produkts berechnet.
+
+### Aktiv (Status)
+
+Ordnen Sie **Aktiv (Status)** der Bezeichnung zu, die entscheidet, ob ein Produkt in Shopware aktiv ist, etwa `Status` oder `Active`. Das Plugin listet bis zu fünf Werte auf, die die letzte Synchronisation für die Bezeichnung gefunden hat. Haken Sie **Aktiv** bei den Werten an, die ein Produkt aktiv machen; alle anderen Werte machen es inaktiv. Mit **Feed-Wert hinzufügen** tragen Sie weitere Werte ein. Groß- und Kleinschreibung spielt keine Rolle. Speichern geht nur mit mindestens einem angehakten Wert, sonst würde jedes Produkt inaktiv.
+
+- Standardmäßig ist die Bezeichnung `Status` zugeordnet, mit `Completed` als aktivem Wert. Nutzt Ihr Feed eine andere Bezeichnung, wählen Sie für diese **Aktiv (Status)**; das Feld wandert dorthin.
+- Ein Produkt ohne Wert ist aktiv. Eine Variante ohne Wert übernimmt den Status ihres Hauptprodukts.
+- Ist keine Bezeichnung **Aktiv (Status)** zugeordnet, lässt das Plugin den Aktiv-Zustand der Produkte unverändert.
+
+**Anwendungsbeispiel**: Ihre Bezeichnung `Active` hat die Werte `active` und `inactive`. Wählen Sie für `Active` **Aktiv (Status)** und haken Sie `active` an.
 
 ## Übersetzungen
 

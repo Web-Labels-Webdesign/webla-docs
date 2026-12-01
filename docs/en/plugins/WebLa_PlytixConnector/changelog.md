@@ -4,6 +4,22 @@ All notable changes to the Plytix Connector for end users.
 
 ---
 
+# 1.1.0
+
+_Released 2026-11-30_
+
+**New Features**
+
+- **Active status on the mapping page**: The product field **Active (status)** maps any feed label to the active state of your products. Tick the feed values that make a product active; all other values make it inactive. The setting **Status values for active products** on the channel page has moved here.
+
+**Bug Fixes**
+
+- **Status values ignore case**: A status value such as `Active` now also matches `active` in the feed, like the tax rate values. Before, a different upper or lower case made the product inactive.
+
+**Improvements**
+
+- **Wider mapping page**: The mapping page uses more of the screen, so the fields for product fields, tax rates and custom fields are no longer cramped.
+
 # 1.0.0
 
 _Released 2026-11-25_

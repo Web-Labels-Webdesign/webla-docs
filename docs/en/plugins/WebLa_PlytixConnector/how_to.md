@@ -96,7 +96,6 @@ Labels in the Plytix interface may differ between versions. What counts is the f
 
 3. **Check the import settings**
    - **Category root in the feed**: the first level of your category paths in Plytix, default `Website Taxonomy`
-   - **Status values for active products**: your Plytix status values for released products, default `Completed`
    - **Prices are gross**: off if Plytix delivers net prices
    - **Cross-selling name**: for example "You may also like"
    - All settings: [Channel settings](configuration/settings.md)
@@ -114,6 +113,7 @@ Labels in the Plytix interface may differ between versions. What counts is the f
    - In the **Field mapping** card, click **Map feed labels**.
    - Set colour, size and similar attributes to **Variant option**, filterable attributes such as material to **Property**, and pick an existing property group or enter a name for a new one. Ignore the labels you do not need.
    - Set values such as width, weight or tags to **Product field**, pick the field in **Target in Shopware**, and for dimensions and weight the unit of the feed.
+   - Check **Active (status)**: by default `Status` with the active value `Completed`. If your feed uses other values or another label, adjust it there.
    - Click **Save and sync**. The run that starts now writes the variant options and properties to all products.
    - Details: [Variant options and properties](usage/mapping.md#variant-options-and-properties)
 

@@ -8,7 +8,7 @@ One channel in Shopware corresponds to exactly one channel in Plytix. The detail
 
 - **Channel**: feed, tax rate, currency, schedule
 - **Sales channels**: where the products appear, with a root category each
-- **Import settings**: prices, stock, categories, status, takeover, removals
+- **Import settings**: prices, stock, categories, takeover, removals
 - **Field mapping**: which Plytix attribute goes into which Shopware field, see [Field mapping and variants](../usage/mapping.md)
 - **Webhook**: the URL to enter in Plytix
 - **Runs**: the past syncs of this channel (after the first save)
@@ -159,18 +159,6 @@ The Plytix feed has no stock. New products get this value. After that the plugin
 For every product with cross-selling data in the feed, the plugin creates one cross-selling of the type product list. This is the name of its tab on the product page. It is stored in the system default language. A change applies to all products in the next run.
 
 **Example**: In a German shop, enter "Passend dazu".
-
-### Status values for active products
-
-| Property     | Value          |
-| ------------ | -------------- |
-| **Type**     | List of texts  |
-| **Default**  | `Completed`    |
-| **Required** | No             |
-
-Products whose status attribute has one of these values become active in Shopware, all others inactive. The match is case-sensitive, so enter the values exactly as they are in Plytix. Products without any status are active. Variants without their own status take their main product's status.
-
-**Example**: Your Plytix status values are "Approved" and "Draft". Enter `Approved`, otherwise every product ends up inactive.
 
 ### Prices are gross
 

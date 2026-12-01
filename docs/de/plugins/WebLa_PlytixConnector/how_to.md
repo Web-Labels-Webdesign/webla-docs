@@ -96,7 +96,6 @@ Die Bezeichnungen in der Plytix-Oberfläche können je nach Version abweichen. M
 
 3. **Import-Einstellungen prüfen**
    - **Kategorie-Wurzel im Feed**: die erste Ebene Ihrer Kategoriepfade in Plytix, Standard `Website Taxonomy`
-   - **Statuswerte für aktive Produkte**: Ihre Plytix-Statuswerte für freigegebene Produkte, Standard `Completed`
    - **Preise sind Bruttopreise**: aus, falls Plytix Nettopreise liefert
    - **Name des Cross-Sellings**: zum Beispiel „Passend dazu“
    - Alle Einstellungen: [Channel-Einstellungen](configuration/settings.md)
@@ -114,6 +113,7 @@ Die Bezeichnungen in der Plytix-Oberfläche können je nach Version abweichen. M
    - Klicken Sie in der Karte **Feldzuordnung** auf **Feed-Bezeichnungen zuordnen**.
    - Setzen Sie Farbe, Größe und ähnliche Merkmale auf **Variantenoption**, filterbare Merkmale wie Material auf **Eigenschaft**, und wählen Sie eine bestehende Eigenschaftsgruppe oder tragen Sie den Namen einer neuen ein. Ignorieren Sie die Bezeichnungen, die Sie nicht brauchen.
    - Werte wie Breite, Gewicht oder Tags setzen Sie auf **Produktfeld** und wählen unter **Ziel in Shopware** das Feld und bei Abmessungen und Gewicht die Einheit des Feeds.
+   - Prüfen Sie **Aktiv (Status)**: standardmäßig `Status` mit dem aktiven Wert `Completed`. Nutzt Ihr Feed andere Werte oder eine andere Bezeichnung, passen Sie es dort an.
    - Klicken Sie auf **Speichern und synchronisieren**. Der Lauf, der jetzt startet, schreibt Variantenoptionen und Eigenschaften an alle Produkte.
    - Details: [Variantenoptionen und Eigenschaften](usage/mapping.md#variantenoptionen-und-eigenschaften)
 

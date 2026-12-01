@@ -16,7 +16,7 @@ plugins:
       de: Synchronisiert Produkte, Varianten, Übersetzungen, Kategorien, Eigenschaften, Medien und Cross-Selling aus Plytix-Channels nach Shopware, mit Zeitplan, Webhook und Monitoring.
       en: Syncs products, variants, translations, categories, properties, media and cross-selling from Plytix channel feeds to Shopware, with scheduled runs, webhook and monitoring.
     requirements: Shopware 6.5.7–6.7, PHP 8.1+
-    version: "1.0.0"
+    version: "1.1.0"
   - id: WebLaInvisibleSpamProtection
     name:
       de: Spam Schutz Easy Mode
@@ -106,7 +106,7 @@ plugins:
       de: Erfassen und analysieren Sie UTM-Parameter und Marketing-Verweise für Ihre Shopware 6 Bestellungen.
       en: Capture and analyze UTM parameters and marketing referrals for your Shopware 6 orders.
     requirements: Shopware 6.5–6.8, PHP 8.1+
-    version: "5.0.0"
+    version: "5.0.1"
   - id: WebLa_BeautifiedSearch
     name:
       de: Suche als Overlay
@@ -160,7 +160,7 @@ plugins:
       de: Interaktives mehrstufiges Kategorie-Dropdown für Shopware 6 Erlebniswelten. Führt Kunden schnell durch tiefe Kategoriestrukturen – ideal für Fahrzeugauswahl und Druckerzubehör.
       en: Interactive multi-level category dropdown for Shopware 6 Shopping Experiences. Guides customers through deep category structures – perfect for vehicle selectors and printer supplies.
     requirements: Shopware 6.6–6.8, PHP 8.1+
-    version: "5.1.4"
+    version: "5.1.6"
   - id: WebLa_DeliveryDateSelector
     name:
       de: Wunsch-Lieferdatum für Kunden

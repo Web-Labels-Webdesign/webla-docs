@@ -4,6 +4,29 @@ Alle wichtigen Änderungen für Endbenutzer.
 
 ---
 
+# 5.1.6
+
+_Veröffentlicht am 2026-11-30_
+
+**Verbesserungen**
+
+- Diese Version bringt die Änderungen aus 5.1.5 in den Shopware Store; 5.1.5 selbst wurde dort nicht veröffentlicht. Keine weiteren funktionalen Änderungen.
+- Die Hintergrundanfragen der Kategorie-Schnellauswahl weisen Suchmaschinen nun bei jeder Antwort an, sie nicht zu indexieren und ihnen nicht zu folgen (`X-Robots-Tag: noindex, nofollow`). Interne Auswahl-URLs können so nicht in Suchergebnissen erscheinen.
+- Interner Code an aktuelle Shopware-Konventionen angepasst (Konfigurationsformat, Datenbankzugriff) als Vorbereitung auf künftige Shopware-Versionen. Einstellungen und Verhalten bleiben unverändert.
+
+---
+
+# 5.1.5
+
+_Veröffentlicht am 2026-11-30_
+
+**Verbesserungen**
+
+- Die Hintergrundanfragen der Kategorie-Schnellauswahl weisen Suchmaschinen nun bei jeder Antwort an, sie nicht zu indexieren und ihnen nicht zu folgen (`X-Robots-Tag: noindex, nofollow`). Interne Auswahl-URLs können so nicht in Suchergebnissen erscheinen.
+- Interner Code an aktuelle Shopware-Konventionen angepasst (Konfigurationsformat, Datenbankzugriff) als Vorbereitung auf künftige Shopware-Versionen. Einstellungen und Verhalten bleiben unverändert.
+
+---
+
 # 5.1.4
 
 _Veröffentlicht am 2026-09-04_

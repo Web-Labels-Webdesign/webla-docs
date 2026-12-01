@@ -4,6 +4,22 @@ Alle wichtigen Änderungen am Plytix Connector für Endbenutzer.
 
 ---
 
+# 1.1.0
+
+_Veröffentlicht am 2026-11-30_
+
+**Neue Funktionen**
+
+- **Aktiv-Status auf der Zuordnungsseite**: Mit dem Produktfeld **Aktiv (Status)** ordnen Sie eine beliebige Feed-Bezeichnung dem Aktiv-Zustand Ihrer Produkte zu. Haken Sie die Feed-Werte an, die ein Produkt aktiv machen; alle anderen Werte machen es inaktiv. Die Einstellung **Statuswerte für aktive Produkte** auf der Channel-Seite ist hierher umgezogen.
+
+**Fehlerbehebungen**
+
+- **Statuswerte ohne Groß- und Kleinschreibung**: Ein Statuswert wie `Active` passt jetzt auch zu `active` im Feed, wie bei den Steuersatz-Werten. Bisher wurde das Produkt bei abweichender Schreibung inaktiv.
+
+**Verbesserungen**
+
+- **Breitere Zuordnungsseite**: Die Zuordnungsseite nutzt mehr Platz, die Felder für Produktfelder, Steuersätze und Zusatzfelder sind nicht mehr gedrängt.
+
 # 1.0.0
 
 _Veröffentlicht am 2026-11-25_

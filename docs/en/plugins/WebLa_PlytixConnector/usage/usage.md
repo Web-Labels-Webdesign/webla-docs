@@ -179,9 +179,9 @@ With **Feed contains all products** switched on, missing products are deactivate
 
 ### All products are inactive
 
-**Cause**: The **Status values for active products** do not match your Plytix status values. The default is `Completed`.
+**Cause**: The active values of **Active (status)** do not match your Plytix status values. The default is `Completed`.
 
-**Solution**: Enter your status values exactly, with the same upper and lower case.
+**Solution**: On the mapping page, tick the values that make a product active, see [Active (status)](mapping.md#active-status).
 
 ### Categories are missing
 

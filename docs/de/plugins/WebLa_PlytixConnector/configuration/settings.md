@@ -8,7 +8,7 @@ Ein Channel in Shopware entspricht genau einem Channel in Plytix. Die Detailseit
 
 - **Channel**: Feed, Steuersatz, Währung, Zeitplan
 - **Verkaufskanäle**: wo die Produkte erscheinen, mit je einer Einstiegskategorie
-- **Import-Einstellungen**: Preise, Lagerbestand, Kategorien, Status, Übernahme, Entfernungen
+- **Import-Einstellungen**: Preise, Lagerbestand, Kategorien, Übernahme, Entfernungen
 - **Feldzuordnung**: welches Plytix-Attribut in welches Shopware-Feld geht, siehe [Feldzuordnung und Varianten](../usage/mapping.md)
 - **Webhook**: URL zum Eintragen in Plytix
 - **Läufe**: die bisherigen Synchronisationen dieses Channels (erst nach dem ersten Speichern)
@@ -159,18 +159,6 @@ Der Plytix-Feed enthält keinen Lagerbestand. Neue Produkte bekommen diesen Wert
 Für jedes Produkt mit Cross-Selling-Angaben im Feed legt das Plugin ein Cross-Selling vom Typ Produktliste an. So heißt der Reiter auf der Produktseite. Der Name wird in der Standardsprache des Systems gespeichert. Eine Änderung greift beim nächsten Lauf für alle Produkte.
 
 **Anwendungsbeispiel**: In einem deutschsprachigen Shop tragen Sie „Passend dazu“ ein.
-
-### Statuswerte für aktive Produkte
-
-| Eigenschaft      | Wert                       |
-| ---------------- | -------------------------- |
-| **Typ**          | Liste von Texten           |
-| **Standard**     | `Completed`                |
-| **Erforderlich** | Nein                       |
-
-Produkte, deren Status-Attribut einen dieser Werte hat, werden in Shopware aktiv, alle anderen inaktiv. Groß- und Kleinschreibung zählen, die Werte müssen exakt so eingetragen sein wie in Plytix. Produkte ganz ohne Status sind aktiv. Varianten ohne eigenen Status übernehmen den Status ihres Hauptprodukts.
-
-**Anwendungsbeispiel**: Ihre Plytix-Statuswerte heißen „Freigegeben“ und „Entwurf“. Tragen Sie dann `Freigegeben` ein, sonst wird jedes Produkt inaktiv.
 
 ### Preise sind Bruttopreise
 

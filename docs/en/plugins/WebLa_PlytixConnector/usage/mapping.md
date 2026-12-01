@@ -42,7 +42,7 @@ There are limits:
 | Categories | `Categories` | Categories | Paths like `Root>Clothing>T-Shirts`, see [Category root](../configuration/settings.md#category-root-in-the-feed). |
 | Cover image | `Main Image`, `Thumbnail` | Cover image | Always part of the gallery too. |
 | Images | `Assets` | Image gallery | Downloaded in the background. |
-| Status | `Status` | Active | See [Status values for active products](../configuration/settings.md#status-values-for-active-products). |
+| Status | `Status` | Active | Set on the mapping page, see [Active (status)](#active-status). |
 | Maximum order quantity | `Maximum Order Quantity` | Maximum order quantity | Must be a whole number above 0. |
 | Cross-selling | `Cross-sell` | Cross-selling | Values in the form `SKU#quantity`; the quantity is ignored. |
 
@@ -121,6 +121,7 @@ Plytix labels such as `Option 1 Name - Size` do not work as variant options. In 
 
 | Product field | Feed value | Notes |
 | --- | --- | --- |
+| Active (status) | Text | Tick the values that make a product active, see [Active (status)](#active-status) |
 | Width, Height, Length | Number | Choose the unit of the feed values: mm, cm or m. Shopware stores millimetres. |
 | Weight | Number | Choose kg or g. Shopware stores kilograms. |
 | Manufacturer product number | Text | |
@@ -169,6 +170,16 @@ Map **Tax rate** when one catalogue holds products with different tax rates, suc
 - A product whose value is empty gets the tax rate of the channel. A value without a tax rate does too, and is reported with `MAPPING_TAX_UNMAPPED`.
 - A variant without a value inherits the tax rate of its main product. A variant with another tax rate than its main product gets its own.
 - Gross and net prices are calculated with the product's tax rate.
+
+### Active (status)
+
+Map **Active (status)** to the label that decides whether a product is active in Shopware, such as `Status` or `Active`. The plugin lists up to five values the last sync found for the label. Tick **Active** for the values that make a product active; all other values make it inactive. With **Add feed value** you can enter further values. Upper and lower case do not matter. Saving needs at least one ticked value, otherwise every product would become inactive.
+
+- By default the label `Status` is mapped, with `Completed` as the active value. If your feed uses another label, choose **Active (status)** for that label; the field moves there.
+- A product without a value is active. A variant without a value takes the status of its main product.
+- With no label mapped to **Active (status)**, the plugin leaves the active state of the products alone.
+
+**Example**: Your label `Active` has the values `active` and `inactive`. Choose **Active (status)** for `Active` and tick `active`.
 
 ## Translations
 

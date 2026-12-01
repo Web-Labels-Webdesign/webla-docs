@@ -4,6 +4,29 @@ All notable changes for end users.
 
 ---
 
+# 5.1.6
+
+_Released 2026-11-30_
+
+**Improvements**
+
+- This version brings the changes of 5.1.5 to the Shopware Store; 5.1.5 itself was not published there. No further functional changes.
+- The background requests of the category quick filter now tell search engines not to index or follow them (`X-Robots-Tag: noindex, nofollow`) on every response, so internal selector URLs cannot appear in search results.
+- Internal code updated to current Shopware conventions (configuration format, database access) in preparation for future Shopware versions. Settings and behavior are unchanged.
+
+---
+
+# 5.1.5
+
+_Released 2026-11-30_
+
+**Improvements**
+
+- The background requests of the category quick filter now tell search engines not to index or follow them (`X-Robots-Tag: noindex, nofollow`) on every response, so internal selector URLs cannot appear in search results.
+- Internal code updated to current Shopware conventions (configuration format, database access) in preparation for future Shopware versions. Settings and behavior are unchanged.
+
+---
+
 # 5.1.4
 
 _Released 2026-09-04_

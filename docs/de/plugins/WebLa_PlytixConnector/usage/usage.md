@@ -179,9 +179,9 @@ Mit der Option **Feed enthält alle Produkte** werden fehlende Produkte deaktivi
 
 ### Alle Produkte sind inaktiv
 
-**Ursache**: Die Werte unter **Statuswerte für aktive Produkte** passen nicht zu Ihren Plytix-Statuswerten. Standard ist `Completed`.
+**Ursache**: Die aktiven Werte von **Aktiv (Status)** passen nicht zu Ihren Plytix-Statuswerten. Standard ist `Completed`.
 
-**Lösung**: Tragen Sie Ihre Statuswerte exakt ein, mit derselben Groß- und Kleinschreibung.
+**Lösung**: Haken Sie auf der Zuordnungsseite die Werte an, die ein Produkt aktiv machen, siehe [Aktiv (Status)](mapping.md#aktiv-status).
 
 ### Kategorien fehlen
 

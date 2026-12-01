@@ -29,6 +29,11 @@ This document describes all available settings for UTM Source - Marketing Parame
 
 **Note**: This setting does not affect URL parameter capture – these are still captured via cookie when the customer has consented.
 
+**Limitations**:
+
+- The referrer is captured on the first uncached page of a visit. If the landing page is delivered from the HTTP cache, the referrer of that visit is not recorded server-side. Navigation within your own shop is never recorded as a referrer.
+- The setting can be configured per sales channel.
+
 ---
 
 ### Clean session table entries older than (days)

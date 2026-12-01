@@ -29,6 +29,11 @@ Dieses Dokument beschreibt alle verfügbaren Einstellungen für UTM Source - Mar
 
 **Hinweis**: Diese Einstellung beeinflusst nicht die Erfassung von URL-Parametern – diese werden weiterhin über den Cookie erfasst, wenn der Kunde zugestimmt hat.
 
+**Einschränkungen**:
+
+- Der Referrer wird auf der ersten nicht gecachten Seite eines Besuchs erfasst. Kommt die Einstiegsseite aus dem HTTP-Cache, wird der Referrer dieses Besuchs serverseitig nicht gespeichert. Navigation innerhalb des eigenen Shops wird nie als Referrer gespeichert.
+- Die Einstellung kann pro Verkaufskanal konfiguriert werden.
+
 ---
 
 ### Aufräumen der Sitzungstabelle (Tage)
