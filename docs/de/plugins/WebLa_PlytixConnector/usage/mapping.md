@@ -4,19 +4,22 @@
 
 ## Übersicht
 
-In Plytix vergeben Sie für jedes Attribut im Channel eine Ausgabe-Bezeichnung, zum Beispiel `Product Title` oder `Price (€)`. Genau diese Bezeichnungen stehen im Feed. Das Plugin kann deshalb nicht wissen, wie Ihre Felder heißen, und Sie legen es in der Karte **Feldzuordnung** fest.
+In Plytix vergeben Sie für jedes Attribut im Channel eine Ausgabe-Bezeichnung, zum Beispiel `Product Title` oder `Price (€)`. Genau diese Bezeichnungen stehen im Feed. Das Plugin kann deshalb nicht wissen, wie Ihre Felder heißen, und Sie legen es an zwei Stellen fest:
+
+- Die Karte **Feldzuordnung** auf der Channel-Seite enthält die Felder, die jedes Produkt braucht: SKU, SKU des Hauptprodukts, SKUs der Varianten, Name und Preis.
+- Die [Zuordnungsseite](#die-zuordnungsseite) enthält alles andere: Beschreibung, Bilder, Kategorien und die übrigen Produktfelder, Variantenoptionen, Eigenschaften, Zusatzfelder und Übersetzungen. Sie öffnen sie mit **Feed-Bezeichnungen zuordnen** im Abschnitt **Weitere Felder** der Karte.
 
 **Ort**: Kataloge → Plytix Connector → Channel öffnen → Karte **Feldzuordnung**
 
-Die Standardwerte sind die Bezeichnungen, die Plytix für die Felder verwendet, die jeder Channel-Export hat. Unter jedem Feld zeigt ein Hinweis den Standard an. Variantenoptionen, Eigenschaften, weitere Produktfelder und Übersetzungen haben keinen Standard: Variantenoptionen, Eigenschaften und Produktfelder wie Abmessungen oder Tags ordnen Sie auf der [Zuordnungsseite](#variantenoptionen-und-eigenschaften) aus den Bezeichnungen zu, die ein Synchronisationslauf in Ihrem Feed gefunden hat, Übersetzungen in der Liste **Übersetzungen**. **Zuordnung auf Standard zurücksetzen** stellt die Standardwerte der Felder wieder her und leert die Übersetzungen; Variantenoptionen und Eigenschaften bleiben. Die Änderung wird erst mit **Speichern** übernommen.
+Die Standardwerte in der Karte sind die Bezeichnungen, die Plytix für die Felder verwendet, die jeder Channel-Export hat. Unter jedem Feld zeigt ein Hinweis den Standard an. **Zuordnung auf Standard zurücksetzen** stellt die Standardwerte dieser fünf Felder wieder her; die Zuordnungsseite bleibt, wie sie ist. Die Änderung wird erst mit **Speichern** übernommen.
 
 ## Regeln
 
 **Bezeichnungen aus der Liste wählen.** Jedes Feld bietet die Bezeichnungen des letzten Synchronisationslaufs an, eine entfernte Bezeichnung lässt sich also wieder auswählen. Vor dem ersten Lauf oder für eine Bezeichnung, die noch kein Lauf gefunden hat, tippen Sie sie ein. Groß- und Kleinschreibung, Leerzeichen und Sonderzeichen müssen genau so eingetragen werden wie in Plytix. Benennen Sie in Plytix eine Ausgabe-Bezeichnung um, müssen Sie die Zuordnung anpassen.
 
-**Mehrere Bezeichnungen: die erste mit Wert gewinnt.** Sie können pro Feld mehrere Bezeichnungen wählen. Das Plugin nimmt die erste, die beim jeweiligen Produkt einen Wert hat. Beim Namen ist der Standard `Product Title, Label`: Hat ein Produkt keinen Product Title, wird das Label verwendet.
+**Mehrere Bezeichnungen: die erste mit Wert gewinnt.** In der Karte **Feldzuordnung** können Sie pro Feld mehrere Bezeichnungen wählen. Das Plugin nimmt die erste, die beim jeweiligen Produkt einen Wert hat. Beim Namen ist der Standard `Product Title, Label`: Hat ein Produkt keinen Product Title, wird das Label verwendet. Auf der Zuordnungsseite nimmt jedes Feld eine Bezeichnung auf, außer **Kategorien** (siehe [Kategorien](#kategorien)). Vorhandene Listen, etwa der Standard `Main Image, Thumbnail` für **Vorschaubild**, bleiben erhalten und erscheinen als eine Zeile mit beiden Bezeichnungen. Eine neue Liste lässt sich dort nicht anlegen: Wählen Sie das Feld in einer anderen Zeile, ist die Liste weg.
 
-**Leeres Feld: Shopware-Daten bleiben unberührt.** Ist ein Feld in der Zuordnung leer, schreibt das Plugin es nie. Was Sie in Shopware eintragen, bleibt erhalten. Das gilt für **Name**, **Beschreibung**, **Kurzbeschreibung**, **Preis**, **EAN / GTIN**, **Status**, **Maximale Bestellmenge**, **Hersteller**, **Kategorien**, **Cross-Selling**, die **Eigenschaften** und für jedes Feld jeder Übersetzung einzeln. Bei den Bildern müssen **Vorschaubild** und **Bilder** beide leer sein. Ist eins davon belegt, verwaltet das Plugin die Bilder.
+**Nicht zugeordnet: Shopware-Daten bleiben unberührt.** Ist ein Feld in der Karte leer oder verwendet es keine Zeile der Zuordnungsseite, schreibt das Plugin es nie. Was Sie in Shopware eintragen, bleibt erhalten. Das gilt für **Name**, **Preis**, **Beschreibung**, **Kurzbeschreibung**, **EAN / GTIN**, **Aktiv (Status)**, **Maximale Bestellmenge**, **Hersteller**, **Kategorien**, **Cross-Selling**, die Eigenschaften und für jedes Textfeld jeder Übersetzung einzeln. Bei den Bildern darf weder **Vorschaubild** noch **Bilder** zugeordnet sein. Ist eins davon zugeordnet, verwaltet das Plugin die Bilder.
 
 Dabei gibt es Grenzen:
 
@@ -24,9 +27,9 @@ Dabei gibt es Grenzen:
 - Shopware braucht für ein neues Produkt einen Namen und einen Preis. Ist **Name** oder **Preis** leer, aktualisiert das Plugin vorhandene Produkte weiter, neue Produkte scheitern aber mit `PRODUCT_WRITE_FAILED`.
 - **Variantenoptionen** verwaltet das Plugin immer.
 
-**Zugeordnet, aber ohne Wert: Der Wert wird geleert.** Ist ein Feld zugeordnet und hat ein Produkt im Feed keinen Wert dafür, leert das Plugin das Feld in Shopware, denn Plytix ist die Quelle. Ausnahmen: Ein fehlender Status bedeutet aktiv, und ein Hauptprodukt ohne Name oder Preis wird samt Varianten übersprungen (`MAPPING_NAME_MISSING`, `MAPPING_PRICE_MISSING`). Bei einer Variante heißt ein leerer Wert, dass sie den Wert ihres Hauptprodukts erbt.
+**Zugeordnet, aber ohne Wert: Der Wert wird geleert.** Ist ein Feld zugeordnet und hat ein Produkt im Feed keinen Wert dafür, leert das Plugin das Feld in Shopware, denn Plytix ist die Quelle. Ausnahmen: Ein fehlender Status bedeutet aktiv, ein Hauptprodukt ohne Name wird samt Varianten übersprungen (`MAPPING_NAME_MISSING`), ebenso ein Hauptprodukt ohne Preis (`MAPPING_PRICE_MISSING`), sofern **Fehlende Preise als 0 importieren** nicht eingeschaltet ist. Bei einer Variante heißt ein leerer Wert, dass sie den Wert ihres Hauptprodukts erbt.
 
-## Die Felder
+## Die Felder auf der Channel-Seite
 
 | Feld in der Administration | Standard | Ziel in Shopware | Hinweise |
 | --- | --- | --- | --- |
@@ -34,27 +37,44 @@ Dabei gibt es Grenzen:
 | SKU des Hauptprodukts | `Variant of` | Hauptprodukt einer Variante | Maßgeblich für die Variantenstruktur. |
 | SKUs der Varianten | `Variants` | nur zur Kontrolle | Widersprüche zu „Variant of“ werden als Warnung gemeldet. |
 | Name | `Product Title`, `Label` | Name | Pflicht für Hauptprodukte. |
-| Beschreibung | `Long Description` | Beschreibung | Zeilenumbrüche bleiben als Zeilenumbrüche erhalten. |
-| Kurzbeschreibung | `Short Description` | Zusatzfeld „Kurzbeschreibung“ im Set „Plytix“ | Siehe unten. |
 | Preis | `Price (€)` | Preis | Siehe unten. |
-| EAN / GTIN | `GTIN` | EAN | |
-| Hersteller | `Brand` | Hersteller | Wird über den Namen gefunden oder neu angelegt. |
-| Kategorien | `Categories` | Kategorien | Pfade wie `Wurzel>Kleidung>T-Shirts`, siehe [Kategorie-Wurzel](../configuration/settings.md#kategorie-wurzel-im-feed). |
-| Vorschaubild | `Main Image`, `Thumbnail` | Vorschaubild | Ist immer auch Teil der Galerie. |
-| Bilder | `Assets` | Bildergalerie | Werden im Hintergrund heruntergeladen. |
-| Status | `Status` | Aktiv | Wird auf der Zuordnungsseite festgelegt, siehe [Aktiv (Status)](#aktiv-status). |
-| Maximale Bestellmenge | `Maximum Order Quantity` | Maximale Bestellmenge | Muss eine ganze Zahl größer 0 sein. |
-| Cross-Selling | `Cross-sell` | Cross-Selling | Werte im Format `SKU#Menge`, die Menge wird ignoriert. |
 
 ### Preise
 
 Der Preis muss eine einfache Zahl mit Punkt als Dezimaltrenner sein, also `29.99` oder `30`. Werte wie `29,99`, `1.299,00` oder `29.99 €` werden abgelehnt (`MAPPING_PRICE_INVALID`).
 
+Ein Hauptprodukt ohne Preis wird samt Varianten übersprungen (`MAPPING_PRICE_MISSING`). Ist [Fehlende Preise als 0 importieren](../configuration/settings.md#fehlende-preise-als-0-importieren) eingeschaltet, wird es stattdessen mit dem Preis 0 importiert.
+
 Jeder Lauf ersetzt den Preis eines geänderten Produkts komplett. Preise in weiteren Währungen, die Sie in Shopware von Hand ergänzt haben, gehen dabei verloren. In welcher Währung die Feed-Preise stehen und ob es Brutto- oder Nettopreise sind, stellen Sie im Channel ein.
+
+## Felder mit Standard auf der Zuordnungsseite
+
+Diese Produktfelder ordnen Sie auf der [Zuordnungsseite](#produktfelder) zu. Ein neuer Channel beginnt mit den Bezeichnungen unten. Steht eine Bezeichnung nicht in Ihrem Feed, zeigt ihre Zeile **Nicht im letzten Synchronisationslauf**. Eine Zeile mit mehreren Bezeichnungen, etwa `Main Image, Thumbnail`, zeigt ihn nur, wenn keine ihrer Bezeichnungen in Ihrem Feed steht.
+
+| Produktfeld | Standard | Ziel in Shopware | Hinweise |
+| --- | --- | --- | --- |
+| Beschreibung | `Long Description` | Beschreibung | Zeilenumbrüche bleiben als Zeilenumbrüche erhalten. |
+| Kurzbeschreibung | `Short Description` | Zusatzfeld „Kurzbeschreibung“ im Set „Plytix“ | Siehe unten. |
+| EAN / GTIN | `GTIN` | EAN | |
+| Hersteller | `Brand` | Hersteller | Wird über den Namen gefunden oder neu angelegt. |
+| Kategorien | `Categories` | Kategorien | Siehe unten. |
+| Vorschaubild | `Main Image`, `Thumbnail` | Vorschaubild | Ist immer auch Teil der Galerie. |
+| Bilder | `Assets` | Bildergalerie | Werden im Hintergrund heruntergeladen. |
+| Aktiv (Status) | `Status` | Aktiv | Siehe [Aktiv (Status)](#aktiv-status). |
+| Maximale Bestellmenge | `Maximum Order Quantity` | Maximale Bestellmenge | Muss eine ganze Zahl größer 0 sein. |
+| Cross-Selling | `Cross-sell` | Cross-Selling | Werte im Format `SKU#Menge`, die Menge wird ignoriert. |
 
 ### Kurzbeschreibung
 
 Shopware hat kein eigenes Feld für eine Kurzbeschreibung. Das Plugin legt deshalb ein übersetzbares Zusatzfeld an: Set „Plytix“, Feld „Kurzbeschreibung“. Sie sehen es am Produkt bei den Zusatzfeldern. Im Storefront erscheint es nicht von selbst, Ihr Theme muss es ausgeben.
+
+### Kategorien
+
+Ein Kategoriewert ist ein Pfad mit `>` zwischen den Ebenen, etwa `Website Taxonomy>Clothing>T-Shirts`. Ein Wert kann mehrere Pfade enthalten, getrennt durch `;`, etwa `Pflanzen & Gräser > Kugeln & mehr; Deko > Vasen`. Das funktioniert mit jeder Bezeichnung, die Sie **Kategorien** zuordnen, auch mit einem eigenen Text-Attribut.
+
+Anders als die übrigen Felder nimmt **Kategorien** mehrere Bezeichnungen auf, jede in einer eigenen Zeile der Zuordnungsseite, etwa ein Attribut mit der Hauptkategorie und ein Listen-Attribut mit weiteren Kategorien. Ein Produkt erhält die Pfade aller dieser Bezeichnungen. Das gilt auch für eine vor Version 1.2.0 gespeicherte Liste von Bezeichnungen, von der bisher nur die erste mit Wert galt.
+
+Welche Pfade importiert werden, hängt von der [Kategorie-Wurzel im Feed](../configuration/settings.md#kategorie-wurzel-im-feed) ab. Beginnt keiner der Pfade eines Produkts mit dieser Wurzel, erhält das Produkt keine Kategorie, und der Lauf meldet `CATEGORY_OUTSIDE_ROOT`.
 
 ### Bilder
 
@@ -68,28 +88,28 @@ Das Plugin schreibt Cross-Selling erst, wenn alle Produkte eines Laufs angelegt 
 
 Ziele müssen von demselben Channel importiert sein. Andere werden mit `CROSS_SELLING_TARGET_UNKNOWN` übersprungen. Verweist ein Eintrag auf eine Zwischenstufe einer dreistufigen Hierarchie, zeigt das Cross-Selling auf das zugehörige Hauptprodukt, weil Zwischenstufen in Shopware nicht existieren.
 
-## Variantenoptionen und Eigenschaften
+## Die Zuordnungsseite
 
-Variantenoptionen und Eigenschaften ordnen Sie auf einer eigenen Seite zu, weil ein Feed oft 40 Bezeichnungen und mehr hat. Sie listet die Bezeichnungen auf, die der letzte Synchronisationslauf in Ihrem Feed gefunden hat.
+Alles außer den fünf Feldern der Karte **Feldzuordnung** ordnen Sie auf einer eigenen Seite zu, weil ein Feed oft 40 Bezeichnungen und mehr hat. Die Seite trägt den Titel **Feldzuordnung** mit dem Namen des Channels und listet die Bezeichnungen auf, die der letzte Synchronisationslauf in Ihrem Feed gefunden hat.
 
-**Ort**: Channel öffnen → Karte **Feldzuordnung** → **Feed-Bezeichnungen zuordnen**
+**Ort**: Channel öffnen → Karte **Feldzuordnung** → **Weitere Felder** → **Feed-Bezeichnungen zuordnen**
 
 ### Der Ablauf
 
 1. **Erste Synchronisation**: Speichern Sie den Channel und starten Sie eine Synchronisation. Sie importiert die Produkte ohne Variantenoptionen und Eigenschaften und sammelt die Bezeichnungen des Feeds. Solange kein Lauf sie gesammelt hat, zeigt die Seite **Noch keine Feed-Bezeichnungen** mit der Schaltfläche **Jetzt synchronisieren**. Ist der Lauf fertig, erscheinen die Bezeichnungen, ohne dass Sie die Seite neu laden.
 2. **Bezeichnungen zuordnen**: Legen Sie für jede Bezeichnung fest, was sie in Shopware wird, siehe unten.
-3. **Speichern und synchronisieren**: Das Plugin speichert die Zuordnung und startet sofort eine Synchronisation. Weil sich die Zuordnung geändert hat, schreibt dieser Lauf alle Produkte des Channels mit den neuen Variantenoptionen und Eigenschaften neu. Läuft bereits eine Synchronisation, startet die neue direkt nach deren Ende. Eine Meldung zeigt, welcher der beiden Fälle eingetreten ist, und die Karte **Läufe** unten auf der Seite zeigt den Fortschritt. **Speichern** allein sichert die Zuordnung ohne Synchronisation; die nächste zeitgesteuerte, per Webhook oder manuell gestartete Synchronisation wendet sie an.
+3. **Speichern und synchronisieren**: Das Plugin speichert die Zuordnung und startet sofort eine Synchronisation. Weil sich die Zuordnung geändert hat, schreibt dieser Lauf alle Produkte des Channels mit der neuen Zuordnung neu. Läuft bereits eine Synchronisation, startet die neue direkt nach deren Ende. Eine Meldung zeigt, welcher der beiden Fälle eingetreten ist, und die Karte **Läufe** unten auf der Seite zeigt den Fortschritt. **Speichern** allein sichert die Zuordnung ohne Synchronisation; die nächste zeitgesteuerte, per Webhook oder manuell gestartete Synchronisation wendet sie an.
 
 ### Die Liste
 
-Jede Zeile ist eine Feed-Bezeichnung:
+Die Karte **Feed-Bezeichnungen** hat eine Zeile pro Feed-Bezeichnung:
 
-- **Feed-Bezeichnung**: die Bezeichnung, ihre Werteart (**Einzelwert** oder **Liste**) und bis zu fünf Beispielwerte
+- **Feed-Bezeichnung**: die Bezeichnung, ihre Werteart (**Einzelwert** oder **Liste**) und bis zu fünf Beispielwerte. Eine zugeordnete Bezeichnung, die der letzte Synchronisationslauf nicht gefunden hat, zeigt **Nicht im letzten Synchronisationslauf**. Eine Zeile mit mehreren Bezeichnungen zeigt ihn nur, wenn keine davon gefunden wurde.
 - **Datensätze**: wie viele Produkte einen Wert haben, und wie viele davon Varianten sind
-- **Verwenden als**: **Nicht zugeordnet**, **Variantenoption**, **Eigenschaft**, **Produktfeld**, **Zusatzfeld** oder **Ignorieren**
-- **Ziel in Shopware**: die Eigenschaftsgruppe, das Produktfeld oder das Zusatzfeld, in das die Werte gehen
+- **Verwenden als**: **Nicht zugeordnet**, **Variantenoption**, **Eigenschaft**, **Produktfeld**, **Zusatzfeld**, **Übersetzung** oder **Ignorieren**
+- **Ziel in Shopware**: die Eigenschaftsgruppe, das Produktfeld, das Zusatzfeld oder die Sprache und das Textfeld, in das die Werte gehen
 
-Zuerst stehen die Bezeichnungen, die Sie schon zugeordnet haben, danach alphabetisch alle, die noch kein Feld, keine Übersetzung, keine Variantenoption und keine Eigenschaft verwendet. Bezeichnungen der festen Felder und Übersetzungen aus der Karte **Feldzuordnung** erscheinen nicht.
+Zuerst stehen die Bezeichnungen, die Sie schon zugeordnet haben, danach alphabetisch alle, die noch nichts verwendet. Die Bezeichnungen der fünf Felder aus der Karte **Feldzuordnung** erscheinen nicht.
 
 Suchfeld und Filter (**Alle**, **Nicht zugeordnet**, **Zugeordnet**, **Ignoriert**, jeweils mit Anzahl) helfen bei langen Listen. Um viele Bezeichnungen auf einmal zu ignorieren, haken Sie ihre Zeilen an und klicken auf **Auswahl ignorieren**. Geänderte Zeilen sind mit **Geändert** markiert, und erst **Speichern** oder **Speichern und synchronisieren** übernimmt die Änderungen.
 
@@ -117,13 +137,14 @@ Die Labels von Plytix wie `Option 1 Name - Size` taugen nicht als Variantenoptio
 
 ### Produktfelder
 
-**Produktfeld** schreibt den Wert einer Bezeichnung in ein normales Produktfeld von Shopware. Das Feld wählen Sie unter **Ziel in Shopware**. Jedes Feld nimmt eine Bezeichnung auf.
+**Produktfeld** schreibt den Wert einer Bezeichnung in ein normales Produktfeld von Shopware. Das Feld wählen Sie unter **Ziel in Shopware**. Jedes Feld nimmt eine Bezeichnung auf, außer **Kategorien**: Es führt die Pfade aller Zeilen zusammen, die es verwenden. Wählen Sie eines der [Felder mit Standard](#felder-mit-standard-auf-der-zuordnungsseite) in einer anderen Zeile, wandert es dorthin, und die bisherige Zeile wird **Nicht zugeordnet**. Die übrigen Felder werden nicht mehr angeboten, sobald eine Zeile sie verwendet.
 
 | Produktfeld | Wert im Feed | Hinweise |
 | --- | --- | --- |
+| Beschreibung, Kurzbeschreibung, EAN / GTIN, Hersteller, Kategorien, Vorschaubild, Bilder, Maximale Bestellmenge, Cross-Selling | Text oder Liste | Siehe [Felder mit Standard auf der Zuordnungsseite](#felder-mit-standard-auf-der-zuordnungsseite) |
 | Aktiv (Status) | Text | Haken Sie die Werte an, die ein Produkt aktiv machen, siehe [Aktiv (Status)](#aktiv-status) |
-| Breite, Höhe, Länge | Zahl | Wählen Sie die Einheit der Feed-Werte: mm, cm oder m. Shopware speichert Millimeter. |
-| Gewicht | Zahl | Wählen Sie kg oder g. Shopware speichert Kilogramm. |
+| Breite, Höhe, Länge | Zahl | Wählen Sie die Einheit der Feed-Werte: mm, cm, m oder **Automatisch erkennen**. Shopware speichert Millimeter. |
+| Gewicht | Zahl | Wählen Sie kg, g oder **Automatisch erkennen**. Shopware speichert Kilogramm. |
 | Hersteller-Produktnummer | Text | |
 | Mindestabnahme, Staffelung | Ganze Zahl ab 1 | |
 | Verkaufseinheit, Grundeinheit | Zahl | |
@@ -135,7 +156,9 @@ Die Labels von Plytix wie `Option 1 Name - Size` taugen nicht als Variantenoptio
 | Tags | Text oder Liste | Jeder Listeneintrag wird ein Tag. Tags werden per Name gefunden oder angelegt. Von Hand zugewiesene Tags entfernt das Plugin beim nächsten Schreiben, solange Tags zugeordnet ist. |
 | Steuersatz | Text oder Zahl | Ordnen Sie jedem Feed-Wert einen Shopware-Steuersatz zu, siehe [Steuersatz](#steuersatz) |
 
-Zahlen dürfen Punkt oder Komma als Dezimaltrennzeichen haben, etwa `12.5` oder `12,5`, aber keine Einheit und kein Tausendertrennzeichen. Einen Wert, den das Plugin nicht lesen kann, oder einen zu langen Text meldet es mit `MAPPING_FIELD_INVALID` und importiert ihn nicht; der Rest des Produkts wird importiert.
+Zahlen dürfen Punkt oder Komma als Dezimaltrennzeichen haben, etwa `12.5` oder `12,5`, aber kein Tausendertrennzeichen. Eine Einheit im Wert ist nur mit **Automatisch erkennen** erlaubt. Einen Wert, den das Plugin nicht lesen kann, oder einen zu langen Text meldet es mit `MAPPING_FIELD_INVALID` und importiert ihn nicht; der Rest des Produkts wird importiert.
+
+**Automatisch erkennen** liest die Einheit aus jedem Wert: `100 cm`, `1,5 m`, `100mm`, `450 g` oder `2 kg`, in Groß- oder Kleinschreibung, mit oder ohne Leerzeichen. Ein Wert ohne Einheit gilt als Einheit von Shopware: Millimeter bei Längen, Kilogramm beim Gewicht. Ein Wert mit einer Einheit der falschen Art, etwa `2 kg` bei einer Breite, oder mit einer unbekannten Einheit wird mit `MAPPING_FIELD_INVALID` gemeldet und bleibt leer.
 
 Es gelten die üblichen Regeln: Ein nicht zugeordnetes Feld bleibt unberührt, ein zugeordnetes Feld ohne Wert wird geleert, und eine Variante mit demselben Wert wie ihr Hauptprodukt erbt ihn. **Mindestabnahme**, **Staffelung** und die Ja/Nein-Felder können bei einem Hauptprodukt nicht leer sein; ohne Wert bekommen sie den Standard von Shopware (1 bzw. Nein).
 
@@ -143,7 +166,7 @@ Die übersetzten Felder erhalten den Feed-Wert nur für die Basissprache des Cha
 
 ### Zusatzfelder
 
-**Zusatzfeld** schreibt den Wert einer Bezeichnung in ein Zusatzfeld, das es in Ihrem Shop schon gibt. Zur Auswahl stehen die aktiven Zusatzfelder aller Sets, die Produkten zugeordnet sind (Einstellungen → System → Zusatzfelder). Jedes Zusatzfeld nimmt eine Bezeichnung auf.
+**Zusatzfeld** schreibt den Wert einer Bezeichnung in ein Zusatzfeld. Zur Auswahl stehen die aktiven Zusatzfelder aller Sets, die Produkten zugeordnet sind (Einstellungen → System → Zusatzfelder), und **Neues Zusatzfeld anlegen**. Jedes Zusatzfeld nimmt eine Bezeichnung auf.
 
 | Typ des Zusatzfelds | Wert im Feed | Hinweise |
 | --- | --- | --- |
@@ -155,13 +178,27 @@ Die übersetzten Felder erhalten den Feed-Wert nur für die Basissprache des Cha
 | Auswahl | Text | Muss dem Wert oder einer Beschriftung einer Option entsprechen, Groß- oder Kleinschreibung egal. Optionen werden nie angelegt. |
 | Mehrfachauswahl | Text oder Liste | Wie oben; passende Optionen werden importiert, auch wenn andere nicht passen |
 
-Medien-, Entitäts- und Preisfelder lassen sich nicht zuordnen. Das eigene Kurzbeschreibungsfeld des Plugins füllt **Kurzbeschreibung** in der Karte **Feldzuordnung**.
+Medien-, Entitäts- und Preisfelder lassen sich nicht zuordnen. Das eigene Kurzbeschreibungsfeld des Plugins füllt das Produktfeld **Kurzbeschreibung**.
 
 Es gelten die üblichen Regeln: Ein nicht zugeordnetes Zusatzfeld bleibt unberührt, ein zugeordnetes ohne Wert wird geleert, und eine Variante mit demselben Wert wie ihr Hauptprodukt erbt ihn. Wie die übersetzten Produktfelder erhalten Zusatzfelder den Feed-Wert nur für die Basissprache und die Standardsprache des Systems. Entfernen Sie die Zuordnung, bleiben die Werte stehen.
 
 Ein Wert, der nicht passt, wird mit `MAPPING_CUSTOM_FIELD_INVALID` gemeldet. Wird ein zugeordnetes Zusatzfeld gelöscht oder deaktiviert, meldet jeder Lauf `CUSTOM_FIELD_MISSING` und importiert für diese Bezeichnung nichts.
 
 > **Benutzerrollen**: Damit Benutzer ohne Administratorrechte die Zusatzfelder sehen, müssen die Rechte des Plugins in ihrer Rolle einmal neu gespeichert werden.
+
+#### Zusatzfeld anlegen
+
+Hat der Shop noch kein passendes Zusatzfeld, kann der Import eines anlegen:
+
+1. Setzen Sie die Bezeichnung auf **Zusatzfeld** und wählen Sie **Neues Zusatzfeld anlegen**.
+2. Tragen Sie die Bezeichnung des Zusatzfelds ein. Vorbelegt ist die Feed-Bezeichnung.
+3. Wählen Sie den Typ: **Text**, **Ganze Zahl**, **Dezimalzahl**, **Ja/Nein** oder **Datum und Uhrzeit**.
+
+Der technische Name ergibt sich aus der Bezeichnung und steht unter den Feldern. Aus `Material (Hauptstoff)` wird `webla_plytix_material_hauptstoff`: Buchstaben werden kleingeschrieben, ä, ö, ü und ß werden zu ae, oe, ue und ss, alle anderen Zeichen zu Unterstrichen. Eine Bezeichnung, die den Namen des eigenen Kurzbeschreibungsfelds des Plugins ergibt, etwa `Short description`, wird beim Speichern abgelehnt.
+
+Die nächste Synchronisation legt das Feld im Zusatzfeld-Set „Plytix“ an, dem Set des Plugins, das Produkten zugeordnet ist, und befüllt es. Gibt es im Shop bereits irgendwo ein Zusatzfeld mit diesem technischen Namen, verwendet das Plugin es so, wie es ist, und ändert es nie. Hat die Synchronisation das Feld angelegt, zeigt die Zeile es wie jedes vorhandene Zusatzfeld.
+
+> **Deinstallation**: Deinstallieren Sie das Plugin, ohne seine Daten zu behalten, löscht Shopware das Set „Plytix“ und damit die Felder, die der Import angelegt hat. Die Werte bleiben an den Produkten, erscheinen aber nicht mehr in der Administration.
 
 ### Steuersatz
 
@@ -181,15 +218,19 @@ Ordnen Sie **Aktiv (Status)** der Bezeichnung zu, die entscheidet, ob ein Produk
 
 **Anwendungsbeispiel**: Ihre Bezeichnung `Active` hat die Werte `active` und `inactive`. Wählen Sie für `Active` **Aktiv (Status)** und haken Sie `active` an.
 
-## Übersetzungen
+### Übersetzungen
 
-Plytix kennt keine Sprachen im Feed. Jede Sprache ist ein eigenes Attribut, etwa `Spanish Product Title`. In der Liste **Übersetzungen** ordnen Sie diese Attribute einer Sprache zu:
+Plytix kennt keine Sprachen im Feed. Jede Sprache ist ein eigenes Attribut, etwa `Spanish Product Title`. Auf der Zuordnungsseite ordnen Sie diese Attribute einer Sprache zu:
 
-1. Klicken Sie auf **Locale hinzufügen**.
-2. Tragen Sie bei **Locale** den Sprachcode ein, wie Shopware ihn verwendet, zum Beispiel `es-ES` oder `fr-FR`.
-3. Wählen Sie die Feed-Bezeichnungen für **Name**, **Beschreibung** und **Kurzbeschreibung**. Felder ohne Eintrag schreibt das Plugin in dieser Sprache nicht, was dort in Shopware steht, bleibt. Ist ein Feld zugeordnet, hat aber beim Produkt keinen Wert, wird die Übersetzung geleert, und Shopware zeigt den Text der Standardsprache.
+1. Setzen Sie die Bezeichnung auf **Übersetzung**.
+2. Wählen Sie die Sprache aus den Sprachen Ihres Shops. Sie erscheinen mit Name und Sprachcode, etwa `English (en-GB)`.
+3. Wählen Sie das Textfeld: **Name**, **Beschreibung** oder **Kurzbeschreibung**.
 
-Übersetzt werden nur diese drei Felder. Die Sprache muss in Shopware angelegt sein, sonst überspringt das Plugin sie mit `TRANSLATION_LANGUAGE_MISSING`. Die Standardzuordnung enthält keine Übersetzungen. Channels, die vor Version 1.0.0 angelegt wurden, behalten ihre Zeile `es-ES`. Bieten Sie kein Spanisch an, entfernen Sie sie, damit die Warnung nicht bei jedem Lauf erscheint.
+> **Benutzerrollen**: Damit Benutzer ohne Administratorrechte die Sprachen des Shops zur Auswahl sehen, müssen die Rechte des Plugins in ihrer Rolle einmal neu gespeichert werden.
+
+Jedes Textfeld einer Sprache nimmt eine Bezeichnung auf. Textfelder ohne Zuordnung schreibt das Plugin in dieser Sprache nicht, was dort in Shopware steht, bleibt. Ist ein Textfeld zugeordnet, hat aber beim Produkt keinen Wert, wird die Übersetzung geleert, und Shopware zeigt den Text der Standardsprache.
+
+Übersetzt werden nur diese drei Felder. Übersetzungen werden pro Sprachcode gespeichert, jede Sprache Ihres Shops mit diesem Code erhält sie also. Die Basissprache des Channels erhält immer die unübersetzten Texte. Verwendet keine Sprache in Shopware einen zugeordneten Sprachcode, überspringt das Plugin ihn mit `TRANSLATION_LANGUAGE_MISSING`. Die Standardzuordnung enthält keine Übersetzungen. Channels, die vor Version 1.0.0 angelegt wurden, behalten ihre Übersetzungen für `es-ES`. Bieten Sie kein Spanisch an, setzen Sie diese Bezeichnungen auf **Nicht zugeordnet**, damit die Warnung nicht bei jedem Lauf erscheint.
 
 ## Wie Varianten entstehen
 
@@ -218,10 +259,10 @@ Fehlt das Hauptprodukt im Feed, hängt das Plugin die Variante an ihr bisheriges
 ## FAQ
 
 **F: Ich habe ein Attribut in Plytix umbenannt, und jetzt fehlen Daten.**
-A: Der Feed enthält jetzt die neue Bezeichnung. Tragen Sie sie in der Feldzuordnung ein und speichern Sie. Der nächste Lauf schreibt alle Produkte neu.
+A: Der Feed enthält jetzt die neue Bezeichnung. Wählen Sie sie in der Karte **Feldzuordnung** oder auf der Zuordnungsseite und speichern Sie. Der nächste Lauf schreibt alle Produkte neu.
 
 **F: Kann ich die Beschreibung in Shopware pflegen statt in Plytix?**
-A: Ja. Leeren Sie die Zuordnung **Beschreibung** und speichern Sie. Danach schreibt das Plugin keine Beschreibung mehr, und Ihre Texte in Shopware bleiben. Übersetzte Beschreibungen schreibt es weiter, solange sie unter **Übersetzungen** zugeordnet sind. Das funktioniert genauso für jedes andere Feld.
+A: Ja. Setzen Sie auf der Zuordnungsseite die Bezeichnung, die **Beschreibung** zugeordnet ist, auf **Nicht zugeordnet** und speichern Sie. Danach schreibt das Plugin keine Beschreibung mehr, und Ihre Texte in Shopware bleiben. Übersetzte Beschreibungen schreibt es weiter, solange eine Bezeichnung als **Übersetzung** mit **Beschreibung** zugeordnet ist. Das funktioniert genauso für jedes andere Feld; in der Karte **Feldzuordnung** leeren Sie dazu das Feld.
 
 **F: Wie importiere ich die Farben in die Farbgruppe, die mein Shop schon hat?**
 A: Setzen Sie auf der Zuordnungsseite die Farb-Bezeichnung auf **Variantenoption** und wählen Sie Ihre Gruppe unter **Bestehende Gruppe**. Das Plugin verwendet dann genau diese Gruppe, egal wie sie heißt, und ergänzt fehlende Ausprägungen.

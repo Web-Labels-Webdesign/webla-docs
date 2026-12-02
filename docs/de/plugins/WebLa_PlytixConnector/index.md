@@ -14,7 +14,7 @@ Sie können mehrere Plytix-Channels anbinden, jeden mit eigener Feldzuordnung, e
 
 - Import von Produkten mit Varianten, auch aus dreistufigen Plytix-Hierarchien
 - Freie Feldzuordnung pro Channel, weil die Feldnamen in Plytix frei vergeben werden
-- Übersetzungen über eigene Sprach-Attribute je Locale
+- Übersetzungen über eigene Sprach-Attribute, jeweils einer Sprache Ihres Shops zugeordnet
 - Bilder werden im Hintergrund geladen, jede URL nur einmal
 - Start per Klick, nach Zeitplan, per Plytix-Webhook oder über die Kommandozeile
 - Unveränderte Feeds und unveränderte Produkte werden übersprungen
@@ -83,7 +83,7 @@ Eine Plugin-Version deckt alle unterstützten Shopware-Versionen ab:
 4. Öffnen Sie **Kataloge → Plytix Connector** und klicken Sie auf **Channel anlegen**.
 5. Tragen Sie Name, Feed-URL, Steuersatz und die Verkaufskanäle mit ihren Einstiegskategorien ein, prüfen Sie die **Feldzuordnung** und speichern Sie.
 6. Klicken Sie auf **Jetzt synchronisieren** und prüfen Sie den Lauf. Er importiert die Produkte und sammelt die Bezeichnungen Ihres Feeds.
-7. Klicken Sie in der Karte **Feldzuordnung** auf **Feed-Bezeichnungen zuordnen**, ordnen Sie Variantenoptionen und Eigenschaften zu und klicken Sie auf **Speichern und synchronisieren**.
+7. Klicken Sie in der Karte **Feldzuordnung** auf **Feed-Bezeichnungen zuordnen**, ordnen Sie die weiteren Felder, Variantenoptionen, Eigenschaften und Übersetzungen zu und klicken Sie auf **Speichern und synchronisieren**.
 8. Passt das Ergebnis, schalten Sie **Aktiv** ein, tragen ein **Abrufintervall (Minuten)** ein und speichern.
 
 ## Dokumentationsinhalt

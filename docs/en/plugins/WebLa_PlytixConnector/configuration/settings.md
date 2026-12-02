@@ -9,7 +9,7 @@ One channel in Shopware corresponds to exactly one channel in Plytix. The detail
 - **Channel**: feed, tax rate, currency, schedule
 - **Sales channels**: where the products appear, with a root category each
 - **Import settings**: prices, stock, categories, takeover, removals
-- **Field mapping**: which Plytix attribute goes into which Shopware field, see [Field mapping and variants](../usage/mapping.md)
+- **Field mapping**: the Plytix attributes for SKU, parent SKU, variant SKUs, name and price; all further fields are mapped on the mapping page, see [Field mapping and variants](../usage/mapping.md)
 - **Webhook**: the URL to enter in Plytix
 - **Runs**: the past syncs of this channel (after the first save)
 
@@ -138,6 +138,8 @@ Plytix sends categories as paths such as `Website Taxonomy>Clothing>T-Shirts`. O
 
 If you leave the field empty, the plugin imports every path whole, root included. The example then gives `Website Taxonomy`, with `Clothing` below it and `T-Shirts` below that. Every other tree in the attribute, such as the Google Shopping one, also ends up in the shop.
 
+If you map your own category attribute, its paths usually do not start with `Website Taxonomy`. A main product whose paths all lie outside the root gets no category, and the run reports `CATEGORY_OUTSIDE_ROOT`. Then clear the field, or enter the first level of your paths.
+
 ### Stock for new products
 
 | Property     | Value              |
@@ -169,6 +171,18 @@ For every product with cross-selling data in the feed, the plugin creates one cr
 | **Required** | No     |
 
 On: the feed prices include tax. Off: they are net prices, and the plugin works out the gross price with the product's tax rate.
+
+### Import missing prices as 0
+
+| Property     | Value  |
+| ------------ | ------ |
+| **Type**     | Switch |
+| **Default**  | off    |
+| **Required** | No     |
+
+Off: a main product without a price is skipped with its variants (issue code `MAPPING_PRICE_MISSING`). On: it is imported with the price 0. Variants without a price of their own still inherit the price of their main product. An invalid price, such as `€19.99`, is still skipped (`MAPPING_PRICE_INVALID`).
+
+Caution: an active product with the price 0 can be bought for free in the shop.
 
 ### Take over products from other channels
 

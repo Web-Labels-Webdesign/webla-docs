@@ -4,6 +4,39 @@ All notable changes to the Plytix Connector for end users.
 
 ---
 
+# 1.2.0
+
+_Released 2026-12-02_
+
+**New Features**
+
+- **Detect units automatically**: Width, height, length and weight have the unit option **Detect automatically**. It reads the unit from each value, such as `100 cm`, `1,5 m` or `450 g`. A value without a unit counts as millimetres or kilograms.
+- **Create custom fields**: On the mapping page, **Create new custom field** takes a label and a type. The next sync creates the field in the custom field set "Plytix" and fills it.
+- **Several category labels**: **Categories** can take several labels on the mapping page, such as a main category attribute and a list of extra categories. A product gets the paths of all of them.
+- **Several categories in one value**: A category value can hold several paths separated by `;`, such as `Plants > Grasses; Decor > Vases`.
+- **Import missing prices as 0**: With this new import setting, a main product without a price is imported with the price 0 instead of being skipped. An active product with the price 0 can be bought for free in the shop.
+
+**Bug Fixes**
+
+- **Categories outside the category root**: A main product whose category paths all lie outside the **Category root in the feed** got no category and no message. It now gets the warning `CATEGORY_OUTSIDE_ROOT`.
+- **Selection bar on the mapping page**: The bar with **Ignore selected** no longer covers the first row, shifts to the left or is cut off.
+- **Long custom field names**: Long names in a selection are shortened with "…" instead of wrapping and being cut off.
+- **Unsaved changes dialog**: The dialog is wider, so its three buttons fit.
+- **Over-long names**: A manufacturer, category or property value longer than 255 characters made up to 100 products fail together on every run, with the error `RUN_BATCH_FAILED`. The value is now left out with the warning `MAPPING_FIELD_INVALID`, and the product is imported.
+- **Changes in Shopware with an unchanged feed**: A run was skipped as long as the feed was unchanged, even after a change in Shopware that the import depends on, such as an activated custom field, a new language or a changed tax rate. Such a change now leads to a full run. The first run after the update is therefore not skipped either; it rewrites no unchanged product.
+- **Feeds in the wrong format**: A CSV file or an HTML page instead of NDJSON gave one message per line. For a large file the run took many minutes and blocked the channel. The run now fails within seconds and keeps the first 100 messages of each kind.
+- **Products that come back**: A product that was deactivated because it was missing from the feed stayed inactive when it came back, if **Active (status)** is not mapped. It is now activated again.
+- **SKU with other upper or lower case**: When the case of a SKU changed in Plytix, such as from `abc-1` to `ABC-1`, writing the product failed with `PRODUCT_WRITE_FAILED`. The product is now updated.
+- **Deleting a channel during a run**: Queued messages of the deleted run stopped the message worker and were retried again and again. They are now discarded.
+- **SKU is required**: A channel could be saved without a feed label for the SKU, after which every run failed with `CHANNEL_CONFIGURATION_INVALID`. Saving now asks for one.
+- **Filter on the mapping page**: With a filter such as **Not assigned**, a row disappeared as soon as you chose an assignment for it. It now stays visible until you change the filter or the search.
+- **Custom fields created by a sync**: After a sync created a new custom field, changing the label in its row on the mapping page created a second field at the next sync, unless you reloaded the page first. The page now reloads the custom fields after every sync.
+
+**Improvements**
+
+- **One place for the field mapping**: The **Field mapping** card on the channel page only holds SKU, parent SKU, variant SKUs, name and price. Description, short description, EAN / GTIN, manufacturer, categories, cover image, images, maximum order quantity and cross-selling are product fields on the mapping page. Existing mappings are kept. On the mapping page each field takes one label, so a new list where the first label with a value wins can no longer be created there; existing lists stay.
+- **Translations on the mapping page**: Set a feed label to **Translation** and choose the language from the languages of your shop and the text field. This replaces the **Locale** input on the channel page.
+
 # 1.1.0
 
 _Released 2026-11-30_

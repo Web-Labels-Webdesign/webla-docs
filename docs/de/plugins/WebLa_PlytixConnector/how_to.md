@@ -101,21 +101,23 @@ Die Bezeichnungen in der Plytix-Oberfläche können je nach Version abweichen. M
    - Alle Einstellungen: [Channel-Einstellungen](configuration/settings.md)
 
 4. **Feldzuordnung prüfen**
-   - Die Standardwerte sind die Bezeichnungen, die Plytix für SKU, Name, Preis, Bilder und die übrigen Felder jedes Exports verwendet. Haben Sie Ausgabe-Bezeichnungen in Plytix umbenannt, tragen Sie Ihre ein. Um die Bezeichnungen zu sehen, laden Sie den Feed über die Feed-URL herunter und öffnen die Datei in einem Texteditor. Jede Zeile ist ein Produkt, die Bezeichnungen stehen jeweils vor dem Doppelpunkt.
-   - Legen Sie unter **Übersetzungen** pro Sprache eine Zeile an, zum Beispiel `es-ES` für Attribute wie `Spanish Product Title`.
+   - Die Karte **Feldzuordnung** enthält SKU, SKU des Hauptprodukts, SKUs der Varianten, Name und Preis. Die Standardwerte sind die Bezeichnungen, die Plytix dafür in jedem Export verwendet. Haben Sie Ausgabe-Bezeichnungen in Plytix umbenannt, tragen Sie Ihre ein. Um die Bezeichnungen zu sehen, laden Sie den Feed über die Feed-URL herunter und öffnen die Datei in einem Texteditor. Jede Zeile ist ein Produkt, die Bezeichnungen stehen jeweils vor dem Doppelpunkt.
+   - Beschreibung, Bilder, Kategorien, Übersetzungen und alle weiteren Felder folgen in Schritt 6.
    - Details: [Feldzuordnung und Varianten](usage/mapping.md)
 
 5. **Speichern und erste Synchronisation starten**
    - Klicken Sie auf **Speichern** und dann auf **Jetzt synchronisieren**. Der erste Lauf importiert die Produkte ohne Variantenoptionen und Eigenschaften und sammelt die Bezeichnungen Ihres Feeds.
    - Verfolgen Sie den Lauf in der Karte **Läufe**. Mit **Probleme anzeigen** sehen Sie Fehler und Warnungen.
 
-6. **Variantenoptionen und Eigenschaften zuordnen**
-   - Klicken Sie in der Karte **Feldzuordnung** auf **Feed-Bezeichnungen zuordnen**.
+6. **Weitere Felder zuordnen**
+   - Klicken Sie in der Karte **Feldzuordnung** unter **Weitere Felder** auf **Feed-Bezeichnungen zuordnen**.
    - Setzen Sie Farbe, Größe und ähnliche Merkmale auf **Variantenoption**, filterbare Merkmale wie Material auf **Eigenschaft**, und wählen Sie eine bestehende Eigenschaftsgruppe oder tragen Sie den Namen einer neuen ein. Ignorieren Sie die Bezeichnungen, die Sie nicht brauchen.
-   - Werte wie Breite, Gewicht oder Tags setzen Sie auf **Produktfeld** und wählen unter **Ziel in Shopware** das Feld und bei Abmessungen und Gewicht die Einheit des Feeds.
+   - Prüfen Sie die Zeilen für Beschreibung, Bilder, Kategorien und die übrigen Felder mit Standard. Eine einzelne Standard-Bezeichnung, die nicht in Ihrem Feed steht, zeigt **Nicht im letzten Synchronisationslauf**; wählen Sie das Feld dann in der Zeile Ihrer eigenen Bezeichnung. Eine Zeile mit mehreren Bezeichnungen, etwa `Main Image, Thumbnail`, zeigt ihn nur, wenn keine ihrer Bezeichnungen im Feed steht.
+   - Werte wie Breite, Gewicht oder Tags setzen Sie auf **Produktfeld** und wählen unter **Ziel in Shopware** das Feld und bei Abmessungen und Gewicht die Einheit des Feeds oder **Automatisch erkennen**.
+   - Setzen Sie Attribute wie `Spanish Product Title` auf **Übersetzung** und wählen Sie Sprache und Textfeld.
    - Prüfen Sie **Aktiv (Status)**: standardmäßig `Status` mit dem aktiven Wert `Completed`. Nutzt Ihr Feed andere Werte oder eine andere Bezeichnung, passen Sie es dort an.
-   - Klicken Sie auf **Speichern und synchronisieren**. Der Lauf, der jetzt startet, schreibt Variantenoptionen und Eigenschaften an alle Produkte.
-   - Details: [Variantenoptionen und Eigenschaften](usage/mapping.md#variantenoptionen-und-eigenschaften)
+   - Klicken Sie auf **Speichern und synchronisieren**. Der Lauf, der jetzt startet, schreibt die neue Zuordnung an alle Produkte.
+   - Details: [Die Zuordnungsseite](usage/mapping.md#die-zuordnungsseite)
 
 7. **Aktivieren**
    - Passt das Ergebnis, schalten Sie **Aktiv** ein, tragen ein **Abrufintervall (Minuten)** ein und speichern.
@@ -193,7 +195,7 @@ Ab dem nächsten Lauf werden fehlende Produkte deaktiviert, nicht gelöscht. Jed
 | Regelmäßig synchronisieren | Intervall eintragen, aktiv schalten | Abrufintervall (Minuten), Aktiv |
 | Sofort nach Plytix-Verarbeitung | Token erzeugen, URL in Plytix eintragen | Webhook, Aktiv |
 | Gelöschte Produkte wiederherstellen | `bin/console plytix:channel:sync <channel> --force` | – |
-| Weitere Sprache | Sprache in Shopware anlegen, Locale zuordnen | Übersetzungen |
+| Weitere Sprache | Sprache in Shopware anlegen, Bezeichnungen auf **Übersetzung** setzen | Zuordnungsseite |
 
 ---
 

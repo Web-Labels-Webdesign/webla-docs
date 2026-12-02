@@ -14,7 +14,7 @@ You can connect several Plytix channels, each with its own field mapping, sales 
 
 - Imports products with variants, including three-level Plytix hierarchies
 - Free field mapping per channel, because Plytix lets you name your output fields
-- Translations through per-language attributes, mapped per locale
+- Translations through per-language attributes, each mapped to a language of your shop
 - Images are downloaded in the background, each URL only once
 - Start a sync with a click, on a schedule, through a Plytix webhook or from the command line
 - Unchanged feeds and unchanged products are skipped
@@ -83,7 +83,7 @@ One plugin version covers all supported Shopware versions:
 4. Open **Catalogues → Plytix Connector** and click **Add channel**.
 5. Enter a name, the feed URL, a tax rate and the sales channels with their root categories, check the **Field mapping** and save.
 6. Click **Sync now** and check the run. It imports the products and collects the labels of your feed.
-7. Click **Map feed labels** in the **Field mapping** card, map variant options and properties, and click **Save and sync**.
+7. Click **Map feed labels** in the **Field mapping** card, map the further fields, variant options, properties and translations, and click **Save and sync**.
 8. When the result looks right, switch on **Active**, enter a **Poll interval (minutes)** and save.
 
 ## Documentation contents

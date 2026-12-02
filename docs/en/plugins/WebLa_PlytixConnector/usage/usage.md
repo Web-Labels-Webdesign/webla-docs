@@ -27,7 +27,7 @@ In more detail on their own pages:
 
 The start page **Plytix channels** lists all channels with their status and their last run. Top right are **All runs** (the runs of every channel) and **Add channel**.
 
-A channel's detail page holds the cards **Channel**, **Import settings**, **Field mapping**, **Webhook** and **Runs**. Top right are **Sync now** and **Save**. Every field is explained under [Channel settings](../configuration/settings.md). Variant options and properties are mapped on a page of their own, which **Map feed labels** in the **Field mapping** card opens, see [Variant options and properties](./mapping.md#variant-options-and-properties).
+A channel's detail page holds the cards **Channel**, **Import settings**, **Field mapping**, **Webhook** and **Runs**. Top right are **Sync now** and **Save**. Every field is explained under [Channel settings](../configuration/settings.md). The **Field mapping** card holds SKU, parent SKU, variant SKUs, name and price. Everything else, such as description, images, categories, variant options, properties, custom fields and translations, is mapped on a page of its own, which **Map feed labels** in the card's section **Further fields** opens, see [The mapping page](./mapping.md#the-mapping-page).
 
 In the **Runs** list, **Show issues** opens a run's detail page with its summary, counters and issue list. The back arrow leads to the page you came from: the channel, the mapping page or **All runs**.
 
@@ -96,6 +96,7 @@ A run ends as **Skipped, feed unchanged** when all of this is true:
 - The feed is byte-identical to the feed of the last run that got as far as importing.
 - That last run completed, with or without errors.
 - The channel was not changed since that run started.
+- Nothing in Shopware that the import uses has changed since that run, such as the custom fields, property groups and languages the mapping names, the tax rates or the sales channels' categories.
 - That last run had none of the issues `PRODUCT_WRITE_FAILED`, `RUN_BATCH_FAILED` or `MEDIA_DOWNLOAD_FAILED`. The next run retries those automatically.
 - That last run was made by a plugin version with the same data format. After some updates, everything is therefore imported once more.
 
@@ -185,15 +186,15 @@ With **Feed contains all products** switched on, missing products are deactivate
 
 ### Categories are missing
 
-**Cause**: The paths in the feed do not start with the **Category root in the feed** you entered, or the channel has no sales channel (`CATEGORY_PARENT_MISSING`).
+**Cause**: The paths in the feed do not start with the **Category root in the feed** you entered (`CATEGORY_OUTSIDE_ROOT`), or the channel has no sales channel (`CATEGORY_PARENT_MISSING`).
 
-**Solution**: Set the root to the first level of your Plytix categories. Add a sales channel with its root category.
+**Solution**: Set the root to the first level of your Plytix categories, or clear it to import whole paths. Add a sales channel with its root category.
 
 ### Variants cannot be selected in the storefront
 
 **Cause**: The attributes for colour, size and the like are not mapped as **Variant options**, or the variants have no values there (`MAPPING_VARIANT_OPTIONS_MISSING`).
 
-**Solution**: See [Variant options and properties](./mapping.md#variant-options-and-properties).
+**Solution**: See [Variant options](./mapping.md#variant-options).
 
 ---
 
@@ -203,7 +204,7 @@ With **Feed contains all products** switched on, missing products are deactivate
 A: As often as Plytix processes the channel. Polling more often does no harm, because unchanged feeds are skipped at once. The webhook is fastest, with a poll interval as a fallback.
 
 **Q: What happens to my products if I uninstall the plugin?**
-A: Products, categories, manufacturers and images stay in Shopware. If you do not keep the plugin data when uninstalling, Shopware removes the plugin's channels, runs and links as well as the "Short description" custom field. After a reinstall, the plugin finds existing products again by product number.
+A: Products, categories, manufacturers and images stay in Shopware. If you do not keep the plugin data when uninstalling, Shopware removes the plugin's channels, runs and links as well as the custom field set "Plytix" with the "Short description" field and the custom fields the import created. The values of those fields stay on the products, but no longer show in the administration. After a reinstall, the plugin finds existing products again by product number.
 
 **Q: Can I import two Plytix channels into one shop?**
 A: Yes. Each channel has its own settings. By default a product belongs to the channel that imported it first. See [Take over products from other channels](../configuration/settings.md#take-over-products-from-other-channels).

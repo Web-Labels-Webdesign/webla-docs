@@ -4,6 +4,39 @@ Alle wichtigen Änderungen am Plytix Connector für Endbenutzer.
 
 ---
 
+# 1.2.0
+
+_Veröffentlicht am 2026-12-02_
+
+**Neue Funktionen**
+
+- **Einheiten automatisch erkennen**: Breite, Höhe, Länge und Gewicht haben die Einheit **Automatisch erkennen**. Sie liest die Einheit aus jedem Wert, etwa `100 cm`, `1,5 m` oder `450 g`. Ein Wert ohne Einheit gilt als Millimeter bzw. Kilogramm.
+- **Zusatzfelder anlegen**: Auf der Zuordnungsseite nimmt **Neues Zusatzfeld anlegen** eine Bezeichnung und einen Typ auf. Die nächste Synchronisation legt das Feld im Zusatzfeld-Set „Plytix“ an und befüllt es.
+- **Mehrere Kategorie-Bezeichnungen**: **Kategorien** nimmt auf der Zuordnungsseite mehrere Bezeichnungen auf, etwa ein Attribut mit der Hauptkategorie und eine Liste weiterer Kategorien. Ein Produkt erhält die Pfade aller dieser Bezeichnungen.
+- **Mehrere Kategorien in einem Wert**: Ein Kategoriewert kann mehrere Pfade enthalten, getrennt durch `;`, etwa `Pflanzen & Gräser > Kugeln & mehr; Deko > Vasen`.
+- **Fehlende Preise als 0 importieren**: Mit dieser neuen Import-Einstellung wird ein Hauptprodukt ohne Preis mit dem Preis 0 importiert, statt übersprungen zu werden. Ein aktives Produkt mit dem Preis 0 kann im Shop kostenlos gekauft werden.
+
+**Fehlerbehebungen**
+
+- **Kategorien außerhalb der Kategorie-Wurzel**: Ein Hauptprodukt, dessen Kategoriepfade alle außerhalb der **Kategorie-Wurzel im Feed** liegen, erhielt keine Kategorie und keine Meldung. Jetzt erhält es die Warnung `CATEGORY_OUTSIDE_ROOT`.
+- **Auswahlleiste auf der Zuordnungsseite**: Die Leiste mit **Auswahl ignorieren** verdeckt nicht mehr die erste Zeile, rutscht nicht mehr nach links und wird nicht mehr abgeschnitten.
+- **Lange Namen von Zusatzfeldern**: Lange Namen in einer Auswahl werden mit „…“ gekürzt, statt umzubrechen und abgeschnitten zu werden.
+- **Dialog für ungespeicherte Änderungen**: Der Dialog ist breiter, damit seine drei Schaltflächen Platz haben.
+- **Zu lange Namen**: Ein Hersteller-, Kategorie- oder Eigenschaftswert mit mehr als 255 Zeichen ließ bei jedem Lauf bis zu 100 Produkte gemeinsam mit dem Fehler `RUN_BATCH_FAILED` scheitern. Jetzt wird der Wert mit der Warnung `MAPPING_FIELD_INVALID` weggelassen und das Produkt importiert.
+- **Änderungen in Shopware bei unverändertem Feed**: Ein Lauf wurde übersprungen, solange der Feed unverändert war, auch nach einer Änderung in Shopware, von der der Import abhängt, etwa einem aktivierten Zusatzfeld, einer neuen Sprache oder einem geänderten Steuersatz. Eine solche Änderung führt jetzt zu einem vollständigen Lauf. Deshalb wird auch der erste Lauf nach dem Update nicht übersprungen; er schreibt kein unverändertes Produkt neu.
+- **Feeds im falschen Format**: Eine CSV-Datei oder eine HTML-Seite statt NDJSON ergab eine Meldung pro Zeile. Bei einer großen Datei dauerte der Lauf viele Minuten und blockierte den Channel. Jetzt scheitert der Lauf innerhalb von Sekunden und behält die ersten 100 Meldungen jeder Art.
+- **Zurückkehrende Produkte**: Ein Produkt, das deaktiviert wurde, weil es im Feed fehlte, blieb inaktiv, wenn es zurückkam und **Aktiv (Status)** nicht zugeordnet ist. Jetzt wird es wieder aktiviert.
+- **SKU mit anderer Groß- und Kleinschreibung**: Änderte sich die Schreibweise einer SKU in Plytix, etwa von `abc-1` zu `ABC-1`, scheiterte das Schreiben des Produkts mit `PRODUCT_WRITE_FAILED`. Jetzt wird das Produkt aktualisiert.
+- **Channel während eines Laufs löschen**: Wartende Nachrichten des gelöschten Laufs hielten den Message-Worker an und wurden immer wieder erneut versucht. Jetzt werden sie verworfen.
+- **SKU ist Pflicht**: Ein Channel ließ sich ohne Feed-Bezeichnung für die SKU speichern, danach scheiterte jeder Lauf mit `CHANNEL_CONFIGURATION_INVALID`. Jetzt verlangt das Speichern eine.
+- **Filter auf der Zuordnungsseite**: Bei einem Filter wie **Nicht zugeordnet** verschwand eine Zeile, sobald Sie ihr eine Zuordnung gaben. Jetzt bleibt sie sichtbar, bis Sie den Filter oder die Suche ändern.
+- **Von einer Synchronisation angelegte Zusatzfelder**: Nachdem eine Synchronisation ein neues Zusatzfeld angelegt hatte, legte eine Änderung der Bezeichnung in seiner Zeile auf der Zuordnungsseite bei der nächsten Synchronisation ein zweites Feld an, außer Sie hatten die Seite vorher neu geladen. Jetzt lädt die Seite die Zusatzfelder nach jeder Synchronisation neu.
+
+**Verbesserungen**
+
+- **Eine Stelle für die Feldzuordnung**: Die Karte **Feldzuordnung** auf der Channel-Seite enthält nur noch SKU, SKU des Hauptprodukts, SKUs der Varianten, Name und Preis. Beschreibung, Kurzbeschreibung, EAN / GTIN, Hersteller, Kategorien, Vorschaubild, Bilder, maximale Bestellmenge und Cross-Selling sind Produktfelder auf der Zuordnungsseite. Vorhandene Zuordnungen bleiben erhalten. Auf der Zuordnungsseite nimmt jedes Feld eine Bezeichnung auf, eine neue Liste, bei der die erste Bezeichnung mit Wert gewinnt, lässt sich dort also nicht mehr anlegen; vorhandene Listen bleiben.
+- **Übersetzungen auf der Zuordnungsseite**: Setzen Sie eine Feed-Bezeichnung auf **Übersetzung** und wählen Sie die Sprache aus den Sprachen Ihres Shops und das Textfeld. Das ersetzt die Eingabe **Locale** auf der Channel-Seite.
+
 # 1.1.0
 
 _Veröffentlicht am 2026-11-30_

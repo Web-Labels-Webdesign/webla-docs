@@ -9,7 +9,7 @@ Ein Channel in Shopware entspricht genau einem Channel in Plytix. Die Detailseit
 - **Channel**: Feed, Steuersatz, Währung, Zeitplan
 - **Verkaufskanäle**: wo die Produkte erscheinen, mit je einer Einstiegskategorie
 - **Import-Einstellungen**: Preise, Lagerbestand, Kategorien, Übernahme, Entfernungen
-- **Feldzuordnung**: welches Plytix-Attribut in welches Shopware-Feld geht, siehe [Feldzuordnung und Varianten](../usage/mapping.md)
+- **Feldzuordnung**: die Plytix-Attribute für SKU, SKU des Hauptprodukts, SKUs der Varianten, Name und Preis; alle weiteren Felder ordnen Sie auf der Zuordnungsseite zu, siehe [Feldzuordnung und Varianten](../usage/mapping.md)
 - **Webhook**: URL zum Eintragen in Plytix
 - **Läufe**: die bisherigen Synchronisationen dieses Channels (erst nach dem ersten Speichern)
 
@@ -138,6 +138,8 @@ Plytix liefert Kategorien als Pfade wie `Website Taxonomy>Clothing>T-Shirts`. H�
 
 Lassen Sie das Feld leer, importiert das Plugin jeden Pfad vollständig, die Wurzel eingeschlossen. Aus dem Beispiel entstehen dann `Website Taxonomy`, darunter `Clothing` und darunter `T-Shirts`. Auch alle anderen Bäume im Attribut, etwa der für Google Shopping, landen dann im Shop.
 
+Ordnen Sie ein eigenes Kategorie-Attribut zu, beginnen seine Pfade meist nicht mit `Website Taxonomy`. Ein Hauptprodukt, dessen Pfade alle außerhalb der Wurzel liegen, erhält keine Kategorie, und der Lauf meldet `CATEGORY_OUTSIDE_ROOT`. Leeren Sie dann das Feld oder tragen Sie die erste Ebene Ihrer Pfade ein.
+
 ### Lagerbestand für neue Produkte
 
 | Eigenschaft      | Wert                |
@@ -169,6 +171,18 @@ Für jedes Produkt mit Cross-Selling-Angaben im Feed legt das Plugin ein Cross-S
 | **Erforderlich** | Nein     |
 
 An: Die Preise im Feed enthalten die Steuer. Aus: Es sind Nettopreise, das Plugin rechnet den Bruttopreis mit dem Steuersatz des Produkts aus.
+
+### Fehlende Preise als 0 importieren
+
+| Eigenschaft      | Wert     |
+| ---------------- | -------- |
+| **Typ**          | Schalter |
+| **Standard**     | aus      |
+| **Erforderlich** | Nein     |
+
+Aus: Ein Hauptprodukt ohne Preis wird samt Varianten übersprungen (Problemcode `MAPPING_PRICE_MISSING`). An: Es wird mit dem Preis 0 importiert. Varianten ohne eigenen Preis erben weiterhin den Preis ihres Hauptprodukts. Ein ungültiger Preis wie `€19.99` wird weiterhin übersprungen (`MAPPING_PRICE_INVALID`).
+
+Achtung: Ein aktives Produkt mit dem Preis 0 kann im Shop kostenlos gekauft werden.
 
 ### Produkte anderer Channels übernehmen
 

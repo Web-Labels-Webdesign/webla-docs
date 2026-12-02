@@ -101,21 +101,23 @@ Labels in the Plytix interface may differ between versions. What counts is the f
    - All settings: [Channel settings](configuration/settings.md)
 
 4. **Check the field mapping**
-   - The defaults are the labels Plytix uses for SKU, name, price, images and the other fields every export has. If you renamed output labels in Plytix, enter yours. To see the labels, download the feed from the feed URL and open the file in a text editor. Each line is one product, and the labels are the names before each colon.
-   - Under **Translations**, add a row per language, for example `es-ES` for attributes such as `Spanish Product Title`.
+   - The **Field mapping** card holds SKU, parent SKU, variant SKUs, name and price. The defaults are the labels Plytix uses for them in every export. If you renamed output labels in Plytix, enter yours. To see the labels, download the feed from the feed URL and open the file in a text editor. Each line is one product, and the labels are the names before each colon.
+   - Description, images, categories, translations and all further fields follow in step 6.
    - Details: [Field mapping and variants](usage/mapping.md)
 
 5. **Save and run the first sync**
    - Click **Save**, then **Sync now**. The first run imports the products without variant options and properties, and collects the labels of your feed.
    - Follow the run in the **Runs** card. **Show issues** shows errors and warnings.
 
-6. **Map variant options and properties**
-   - In the **Field mapping** card, click **Map feed labels**.
+6. **Map the further fields**
+   - In the **Field mapping** card, click **Map feed labels** under **Further fields**.
    - Set colour, size and similar attributes to **Variant option**, filterable attributes such as material to **Property**, and pick an existing property group or enter a name for a new one. Ignore the labels you do not need.
-   - Set values such as width, weight or tags to **Product field**, pick the field in **Target in Shopware**, and for dimensions and weight the unit of the feed.
+   - Check the rows of description, images, categories and the other fields with a default. A single default label that is not in your feed shows **Not in the last sync run**; choose the field in the row of your own label instead. A row with several labels, such as `Main Image, Thumbnail`, shows it only when none of its labels is in the feed.
+   - Set values such as width, weight or tags to **Product field**, pick the field in **Target in Shopware**, and for dimensions and weight the unit of the feed or **Detect automatically**.
+   - Set attributes such as `Spanish Product Title` to **Translation**, and choose the language and the text field.
    - Check **Active (status)**: by default `Status` with the active value `Completed`. If your feed uses other values or another label, adjust it there.
-   - Click **Save and sync**. The run that starts now writes the variant options and properties to all products.
-   - Details: [Variant options and properties](usage/mapping.md#variant-options-and-properties)
+   - Click **Save and sync**. The run that starts now writes the new mapping to all products.
+   - Details: [The mapping page](usage/mapping.md#the-mapping-page)
 
 7. **Activate**
    - When the result looks right, switch on **Active**, enter a **Poll interval (minutes)** and save.
@@ -193,7 +195,7 @@ From the next run on, missing products are deactivated, not deleted. Each deacti
 | Regular sync | Enter interval, switch to active | Poll interval (minutes), Active |
 | Right after Plytix processing | Generate token, enter URL in Plytix | Webhook, Active |
 | Restore deleted products | `bin/console plytix:channel:sync <channel> --force` | – |
-| Another language | Create language in Shopware, map locale | Translations |
+| Another language | Create language in Shopware, set the labels to **Translation** | Mapping page |
 
 ---
 

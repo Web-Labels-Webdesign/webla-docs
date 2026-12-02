@@ -27,7 +27,7 @@ Ausführlich in eigenen Seiten:
 
 Die Startseite **Plytix-Channels** listet alle Channels mit Status und dem letzten Lauf. Oben rechts finden Sie **Alle Läufe** (die Läufe aller Channels) und **Channel anlegen**.
 
-Die Detailseite eines Channels enthält die Karten **Channel**, **Import-Einstellungen**, **Feldzuordnung**, **Webhook** und **Läufe**. Oben rechts stehen **Jetzt synchronisieren** und **Speichern**. Alle Felder sind unter [Channel-Einstellungen](../configuration/settings.md) erklärt. Variantenoptionen und Eigenschaften ordnen Sie auf einer eigenen Seite zu, die **Feed-Bezeichnungen zuordnen** in der Karte **Feldzuordnung** öffnet, siehe [Variantenoptionen und Eigenschaften](./mapping.md#variantenoptionen-und-eigenschaften).
+Die Detailseite eines Channels enthält die Karten **Channel**, **Import-Einstellungen**, **Feldzuordnung**, **Webhook** und **Läufe**. Oben rechts stehen **Jetzt synchronisieren** und **Speichern**. Alle Felder sind unter [Channel-Einstellungen](../configuration/settings.md) erklärt. Die Karte **Feldzuordnung** enthält SKU, SKU des Hauptprodukts, SKUs der Varianten, Name und Preis. Alles andere, etwa Beschreibung, Bilder, Kategorien, Variantenoptionen, Eigenschaften, Zusatzfelder und Übersetzungen, ordnen Sie auf einer eigenen Seite zu, die **Feed-Bezeichnungen zuordnen** im Abschnitt **Weitere Felder** der Karte öffnet, siehe [Die Zuordnungsseite](./mapping.md#die-zuordnungsseite).
 
 In der Liste **Läufe** führt **Probleme anzeigen** zur Detailseite eines Laufs mit Übersicht, Zählern und der Problemliste. Der Zurück-Pfeil führt zur Seite, von der Sie kamen: zum Channel, zur Zuordnungsseite oder zu **Alle Läufe**.
 
@@ -96,6 +96,7 @@ Ein Lauf endet als **Übersprungen, Feed unverändert**, wenn alle diese Bedingu
 - Der Feed ist byte-gleich mit dem Feed des letzten Laufs, der bis zum Import gekommen ist.
 - Dieser letzte Lauf ist abgeschlossen, mit oder ohne Fehler.
 - Der Channel wurde seit dem Start dieses Laufs nicht geändert.
+- In Shopware hat sich seit diesem Lauf nichts geändert, was der Import nutzt, etwa die Zusatzfelder, Eigenschaftsgruppen und Sprachen, die die Zuordnung nennt, die Steuersätze oder die Kategorien der Verkaufskanäle.
 - Der letzte Lauf hatte keines der Probleme `PRODUCT_WRITE_FAILED`, `RUN_BATCH_FAILED` oder `MEDIA_DOWNLOAD_FAILED`. Diese holt der nächste Lauf automatisch nach.
 - Der letzte Lauf stammt von derselben Plugin-Version, was das Datenformat betrifft. Nach manchen Updates wird deshalb einmal alles neu importiert.
 
@@ -185,15 +186,15 @@ Mit der Option **Feed enthält alle Produkte** werden fehlende Produkte deaktivi
 
 ### Kategorien fehlen
 
-**Ursache**: Die Pfade im Feed beginnen nicht mit der eingetragenen **Kategorie-Wurzel im Feed**, oder der Channel hat keinen Verkaufskanal (`CATEGORY_PARENT_MISSING`).
+**Ursache**: Die Pfade im Feed beginnen nicht mit der eingetragenen **Kategorie-Wurzel im Feed** (`CATEGORY_OUTSIDE_ROOT`), oder der Channel hat keinen Verkaufskanal (`CATEGORY_PARENT_MISSING`).
 
-**Lösung**: Wurzel an die erste Ebene Ihrer Plytix-Kategorien anpassen. Verkaufskanal mit Einstiegskategorie hinzufügen.
+**Lösung**: Wurzel an die erste Ebene Ihrer Plytix-Kategorien anpassen oder leeren, um ganze Pfade zu importieren. Verkaufskanal mit Einstiegskategorie hinzufügen.
 
 ### Varianten lassen sich im Storefront nicht auswählen
 
 **Ursache**: Die Attribute für Farbe, Größe und Ähnliches sind nicht als **Variantenoptionen** zugeordnet, oder die Varianten haben dort keine Werte (`MAPPING_VARIANT_OPTIONS_MISSING`).
 
-**Lösung**: Siehe [Variantenoptionen und Eigenschaften](./mapping.md#variantenoptionen-und-eigenschaften).
+**Lösung**: Siehe [Variantenoptionen](./mapping.md#variantenoptionen).
 
 ---
 
@@ -203,7 +204,7 @@ Mit der Option **Feed enthält alle Produkte** werden fehlende Produkte deaktivi
 A: So oft, wie Plytix den Channel verarbeitet. Ein häufigerer Abruf schadet nicht, weil unveränderte Feeds sofort übersprungen werden. Am schnellsten ist der Webhook, mit einem Abrufintervall als Absicherung.
 
 **F: Was passiert mit meinen Produkten, wenn ich das Plugin deinstalliere?**
-A: Die Produkte, Kategorien, Hersteller und Bilder bleiben in Shopware. Behalten Sie bei der Deinstallation die Plugin-Daten nicht, entfernt Shopware die Channels, Läufe und Verknüpfungen des Plugins sowie das Zusatzfeld „Kurzbeschreibung“. Nach einer Neuinstallation findet das Plugin vorhandene Produkte über die Produktnummer wieder.
+A: Die Produkte, Kategorien, Hersteller und Bilder bleiben in Shopware. Behalten Sie bei der Deinstallation die Plugin-Daten nicht, entfernt Shopware die Channels, Läufe und Verknüpfungen des Plugins sowie das Zusatzfeld-Set „Plytix“ mit dem Feld „Kurzbeschreibung“ und den Zusatzfeldern, die der Import angelegt hat. Die Werte dieser Felder bleiben an den Produkten, erscheinen aber nicht mehr in der Administration. Nach einer Neuinstallation findet das Plugin vorhandene Produkte über die Produktnummer wieder.
 
 **F: Kann ich zwei Plytix-Channels in einen Shop importieren?**
 A: Ja. Jeder Channel hat eigene Einstellungen. Ein Produkt gehört standardmäßig dem Channel, der es zuerst importiert hat. Siehe [Produkte anderer Channels übernehmen](../configuration/settings.md#produkte-anderer-channels-übernehmen).
