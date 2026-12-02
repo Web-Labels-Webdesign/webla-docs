@@ -305,3 +305,12 @@ plugins:
       en: "Short explanations right beside your properties: in the category filter, the property table and the variant picker. Shown as a tooltip, a dialog or text on hover."
     requirements: Shopware 6.6–6.7, PHP 8.2+
     version: "4.1.0"
+  - id: WebLa_RepeaterField
+    name:
+      de: Wiederholungsfeld für Zusatzfelder
+      en: Repeater Custom Fields
+    short:
+      de: "Neuer Zusatzfeld-Typ „Wiederholungsfeld“: mehrere Standardfelder als wiederholbare Gruppe pflegen und in Erlebniswelten als Raster, Liste, Slider oder Laufband ausgeben."
+      en: "New custom field type 'Repeater': maintain multiple standard fields as a repeatable group and display them in Shopping Experiences as a grid, list, slider or marquee."
+    requirements: Shopware 6.7, PHP 8.2+
+    version: "1.0.0"
