@@ -242,6 +242,15 @@ plugins:
       en: Share your shopping cart easily via link, email, WhatsApp or Facebook. Your customers can add all shared products to their cart with one click. Includes automatic cleanup.
     requirements: Shopware 6.6–6.8, PHP 8.1+
     version: "5.0.2"
+  - id: BuildIT_LighthouseMonitor
+    name:
+      de: Lighthouse Monitor
+      en: Lighthouse Monitor
+    short:
+      de: Prüft jeden Verkaufskanal regelmäßig mit Google PageSpeed Insights und zeigt Performance, SEO, Best Practices und Barrierefreiheit samt Trend direkt im Admin-Dashboard.
+      en: Checks every sales channel with Google PageSpeed Insights on a schedule and shows performance, SEO, best practices and accessibility scores with their trend on the admin dashboard.
+    requirements: Shopware 6.6–6.7, PHP 8.2+
+    version: "4.0.0"
   - id: WebLa_ManufacturerPages
     name:
       de: Herstellerseiten
