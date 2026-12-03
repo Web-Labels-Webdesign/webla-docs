@@ -205,7 +205,7 @@ plugins:
       de: Automatischer Abgleich und Freigabe von ADCELL Affiliate-Provisionen in Shopware 6.
       en: Automatic matching and approval of ADCELL affiliate commissions in Shopware 6.
     requirements: Shopware 6.6–6.7, PHP 8.2+
-    version: "1.6.1"
+    version: "1.7.0"
   - id: WebLa_TaxCalculatorAndCountrySwitcher
     name:
       de: Steuernachkalkulation und Lieferländer

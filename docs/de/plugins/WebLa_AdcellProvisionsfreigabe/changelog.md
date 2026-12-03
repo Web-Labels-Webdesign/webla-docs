@@ -1,5 +1,25 @@
 **Changelog**
 
+# 1.7.0
+
+_Veröffentlicht am 2026-12-03_
+
+**Neue Funktionen**
+
+- Neue Einstellung „Abgleiche aufbewahren (Tage)" (Standard und Maximum: 180). Ein täglicher Scheduled Task löscht ältere Abgleiche samt ihrer Provisionen und der gespeicherten ADCELL-Antworten. Schon der erste Lauf nach dem Update löscht Abgleiche, die älter als 180 Tage sind
+
+**Fehlerbehebungen**
+
+- Beträge in den Abgleich-Ergebnissen erscheinen im Währungsformat der Admin-Sprache, z. B. „78,26 €"
+- Die Spalte „Programm" in den Abgleich-Ergebnissen zeigt den Programmnamen statt der ADCELL-Programm-ID
+- In der Dashboard-Tabelle „Letzte Abgleiche" heißt die Statusspalte „Status" statt „Entscheidung", und die Spalte „Auslöser" hat eine übersetzte Überschrift
+- Der Dialog im Programm-Mapping heißt beim Bearbeiten eines bestehenden Mappings „Mapping bearbeiten"
+
+**Verbesserungen**
+
+- Das Plugin setzt die PHP-Erweiterung OpenSSL voraus und prüft bei der Installation, ob das Verschlüsselungsverfahren AES-256-GCM verfügbar ist. Bisher fiel eine fehlende Erweiterung erst beim Speichern eines Kontos oder beim Abgleich auf
+- Der API-Endpunkt für den Verbindungsstatus meldet sich nicht mehr für jedes Konto bei ADCELL an. Er liefert den letzten erfolgreichen Verbindungstest; ein Konto gilt als verbunden, wenn es in den letzten 30 Tagen getestet wurde
+
 # 1.6.1
 
 _Veröffentlicht am 2026-11-19_

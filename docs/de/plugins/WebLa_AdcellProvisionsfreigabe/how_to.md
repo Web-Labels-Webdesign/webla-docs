@@ -74,7 +74,7 @@ Bei Brutto-Shops (B2C) wird die Mehrwertsteuer automatisch herausgerechnet. Dies
 4. **Programm-Mapping einrichten**
    - Navigieren zu: `Bestellungen → ADCELL Provisionsfreigabe → Programm-Mapping`
    - Konto auswählen → Programme laden
-   - Für jedes aktive Programm ein Mapping zum passenden Verkaufskanal erstellen
+   - Für jedes aktive Programm ein Mapping anlegen und die passenden Verkaufskanäle wählen (leer = alle)
 
 5. **Ersten Abgleich durchführen**
    - Navigieren zu: `Bestellungen → ADCELL Provisionsfreigabe → Abgleich`
@@ -137,7 +137,7 @@ Bei Brutto-Shops (B2C) wird die Mehrwertsteuer automatisch herausgerechnet. Dies
 **Voraussetzungen**:
 - Mindestens ein aktives ADCELL-Konto
 - Programm-Mappings eingerichtet
-- Shopware Message Queue Worker läuft
+- Scheduled Tasks laufen (`scheduled-task:run` und `messenger:consume`)
 
 **Schritte**:
 
@@ -147,8 +147,8 @@ Bei Brutto-Shops (B2C) wird die Mehrwertsteuer automatisch herausgerechnet. Dies
    - **Tage vor Auto-Accept-Deadline**: 3 (empfohlen)
    - Speichern
 
-2. **Message Queue sicherstellen**
-   - Prüfen Sie, dass `bin/console messenger:consume` als Cronjob oder Supervisor-Prozess läuft
+2. **Scheduled Tasks sicherstellen**
+   - Scheduled Tasks müssen laufen: `bin/console scheduled-task:run` und ein Worker mit `bin/console messenger:consume`, beide als Cronjob oder Supervisor-Prozess. Der Admin-Worker reicht nur, wenn die Administration täglich geöffnet ist.
 
 **Ergebnis**: Das Plugin führt täglich automatisch einen Abgleich durch und sendet Entscheidungen an ADCELL.
 

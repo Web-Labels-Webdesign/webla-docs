@@ -33,7 +33,7 @@ Shows the total number of **sent** decisions from the last 30 days, broken down 
 
 ### Recent Reconciliations
 
-Table of the last 10 reconciliations. You can open any entry via the **date link** or the **context menu** (three dots) to view details or resume a prepared batch.
+Table of the last 10 reconciliations with date range, count per decision, **Status** and **Trigger** (Manual or Scheduled). You can open any entry via the **date link** or the **context menu** (three dots) to view details or resume a prepared batch.
 
 ### Quick Actions
 
@@ -162,7 +162,7 @@ Click **Send to ADCELL** to submit all decisions (except "Not mapped" and "Skip"
 
 **Location**: Dashboard → Recent reconciliations → Click date link or context menu → "View details"
 
-Every reconciliation is saved as a batch. You can:
+Every reconciliation is saved as a batch and deleted automatically after the configured retention period (default: 180 days). Until then you can:
 
 - **Open prepared batches** to adjust decisions and then send them
 - **View sent batches** to review the results
@@ -175,6 +175,7 @@ Every reconciliation is saved as a batch. You can:
 | Prepared | Reconciliation completed, not yet sent to ADCELL |
 | Sent | All decisions successfully submitted to ADCELL |
 | Completed | Partially sent (some items could not be sent) |
+| Failed | The commissions could not be loaded completely from ADCELL; the batch cannot be sent |
 
 ---
 
@@ -187,7 +188,7 @@ When enabled (see [Settings](../configuration/settings.md)), a scheduled task ru
 3. Sends all decisions automatically to ADCELL
 4. Logs results and any errors
 
-Automatic approval works via Shopware's message queue and requires a running worker (`bin/console messenger:consume`).
+Automatic approval is a scheduled task. Scheduled tasks must be running: `bin/console scheduled-task:run` and a worker running `bin/console messenger:consume`, both as a cron job or Supervisor process. The admin worker is only enough if someone opens the Administration every day.
 
 ---
 
@@ -226,10 +227,10 @@ Automatic approval works via Shopware's message queue and requires a running wor
 
 **Possible Causes**:
 - Automatic approval is not enabled in settings
-- The Shopware message queue worker is not running
+- Scheduled tasks are not running (`bin/console scheduled-task:run` and `bin/console messenger:consume`)
 - No active ADCELL account exists
 
-**Solution**: Enable automatic approval, ensure `bin/console messenger:consume` is running, and verify that at least one account is marked as "Active".
+**Solution**: Enable automatic approval, ensure `bin/console scheduled-task:run` and `bin/console messenger:consume` are running, and verify that at least one account is marked as "Active".
 
 ---
 

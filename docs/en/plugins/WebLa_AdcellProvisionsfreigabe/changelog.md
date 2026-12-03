@@ -1,5 +1,25 @@
 **Changelog**
 
+# 1.7.0
+
+_Released 2026-12-03_
+
+**New Features**
+
+- New setting "Keep reconciliations for (days)" (default and maximum: 180). A daily scheduled task deletes older reconciliations together with their commissions and the stored ADCELL responses. The first run after the update already deletes reconciliations older than 180 days
+
+**Bug Fixes**
+
+- Amounts in the reconciliation results are shown in the currency format of the admin language, e.g. "€78.26" or "78,26 €"
+- The "Program" column in the reconciliation results shows the program name instead of the ADCELL program ID
+- In the dashboard table "Recent reconciliations", the status column is labelled "Status" instead of "Decision", and the trigger column has a translated header
+- The program mapping dialog is titled "Edit mapping" when an existing mapping is edited
+
+**Improvements**
+
+- The plugin requires the PHP extension OpenSSL and checks during installation that the cipher AES-256-GCM is available. Before, a missing extension only caused an error when an account was saved or a reconciliation ran
+- The API endpoint for the connection status no longer logs in to ADCELL for every account. It reports the last successful connection test; an account counts as connected if it was tested within the last 30 days
+
 # 1.6.1
 
 _Released 2026-11-19_

@@ -33,7 +33,7 @@ Zeigt die Gesamtzahl der **gesendeten** Entscheidungen der letzten 30 Tage, aufg
 
 ### Letzte Abgleiche
 
-Tabelle der letzten 10 durchgeführten Abgleiche. Sie können jeden Eintrag über den **Datums-Link** oder das **Kontextmenü** (drei Punkte) öffnen, um die Details einzusehen oder einen vorbereiteten Abgleich fortzusetzen.
+Tabelle der letzten 10 durchgeführten Abgleiche mit Zeitraum, Anzahl je Entscheidung, **Status** und **Auslöser** (Manuell oder Automatisch). Sie können jeden Eintrag über den **Datums-Link** oder das **Kontextmenü** (drei Punkte) öffnen, um die Details einzusehen oder einen vorbereiteten Abgleich fortzusetzen.
 
 ### Schnellzugriff
 
@@ -162,7 +162,7 @@ Klicken Sie auf **An ADCELL senden**, um alle Entscheidungen (außer „Nicht zu
 
 **Ort**: Dashboard → Letzte Abgleiche → Klick auf Datums-Link oder Kontextmenü → „Details anzeigen"
 
-Jeder durchgeführte Abgleich wird als Batch gespeichert. Sie können jederzeit:
+Jeder durchgeführte Abgleich wird als Batch gespeichert und nach der eingestellten Aufbewahrungsfrist (Standard: 180 Tage) automatisch gelöscht. Bis dahin können Sie:
 
 - **Vorbereitete Batches** öffnen, Entscheidungen anpassen und dann senden
 - **Gesendete Batches** einsehen, um die Ergebnisse zu überprüfen
@@ -175,6 +175,7 @@ Jeder durchgeführte Abgleich wird als Batch gespeichert. Sie können jederzeit:
 | Vorbereitet | Abgleich durchgeführt, noch nicht an ADCELL gesendet |
 | Gesendet | Alle Entscheidungen erfolgreich an ADCELL übermittelt |
 | Abgeschlossen | Teilweise gesendet (einige Positionen konnten nicht gesendet werden) |
+| Fehlgeschlagen | Die Provisionen konnten nicht vollständig von ADCELL geladen werden; der Batch kann nicht gesendet werden |
 
 ---
 
@@ -187,7 +188,7 @@ Wenn aktiviert (siehe [Einstellungen](../configuration/settings.md)), führt ein
 3. Sendet alle Entscheidungen automatisch an ADCELL
 4. Protokolliert Ergebnis und eventuelle Fehler
 
-Die automatische Freigabe funktioniert über Shopwares Message Queue und erfordert einen laufenden Worker (`bin/console messenger:consume`).
+Die automatische Freigabe ist ein Scheduled Task. Scheduled Tasks müssen laufen: `bin/console scheduled-task:run` und ein Worker mit `bin/console messenger:consume`, beide als Cronjob oder Supervisor-Prozess. Der Admin-Worker reicht nur, wenn die Administration täglich geöffnet ist.
 
 ---
 
@@ -226,10 +227,10 @@ Die automatische Freigabe funktioniert über Shopwares Message Queue und erforde
 
 **Mögliche Ursachen**:
 - Automatische Freigabe ist nicht aktiviert in den Einstellungen
-- Der Shopware Message Queue Worker läuft nicht
+- Scheduled Tasks laufen nicht (`bin/console scheduled-task:run` und `bin/console messenger:consume`)
 - Kein aktives ADCELL-Konto vorhanden
 
-**Lösung**: Aktivieren Sie die automatische Freigabe, stellen Sie sicher, dass `bin/console messenger:consume` läuft, und prüfen Sie, ob mindestens ein Konto als „Aktiv" markiert ist.
+**Lösung**: Aktivieren Sie die automatische Freigabe, stellen Sie sicher, dass `bin/console scheduled-task:run` und `bin/console messenger:consume` laufen, und prüfen Sie, ob mindestens ein Konto als „Aktiv" markiert ist.
 
 ---
 

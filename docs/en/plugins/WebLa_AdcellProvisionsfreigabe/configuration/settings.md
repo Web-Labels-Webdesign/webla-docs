@@ -115,6 +115,23 @@ This document describes all available settings for ADCELL Commission Approval.
 
 ---
 
+## Data Retention
+
+### Keep reconciliations for (days)
+
+| Property         | Value  |
+| ---------------- | ------ |
+| **Type**         | Number |
+| **Default**      | 180    |
+| **Allowed**      | 1–180  |
+| **Required**     | No     |
+
+**Description**: A daily scheduled task deletes reconciliations older than this number of days, together with their commissions and the stored ADCELL responses. More than 180 days is not possible because the Shopware Store limits log data in the database to six months.
+
+**Example Use Case**: If you only need older reconciliations briefly for checks, set the value to 90, for example. The "Last 30 days" statistics on the dashboard are unaffected as long as the value is at least 30.
+
+---
+
 ## Recommended Configurations
 
 ### Getting started (conservative)

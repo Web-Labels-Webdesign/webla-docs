@@ -74,7 +74,7 @@ For gross-priced shops (B2C), VAT is automatically deducted. This value is compa
 4. **Set up program mapping**
    - Navigate to: `Orders → ADCELL Commission Approval → Program Mapping`
    - Select account → Load programs
-   - Create a mapping for each active program to the appropriate sales channel
+   - Create a mapping for each active program and select the matching sales channels (empty = all)
 
 5. **Run the first reconciliation**
    - Navigate to: `Orders → ADCELL Commission Approval → Reconciliation`
@@ -137,7 +137,7 @@ For gross-priced shops (B2C), VAT is automatically deducted. This value is compa
 **Prerequisites**:
 - At least one active ADCELL account
 - Program mappings configured
-- Shopware message queue worker running
+- Scheduled tasks running (`scheduled-task:run` and `messenger:consume`)
 
 **Steps**:
 
@@ -147,8 +147,8 @@ For gross-priced shops (B2C), VAT is automatically deducted. This value is compa
    - **Days before auto-accept deadline**: 3 (recommended)
    - Save
 
-2. **Ensure the message queue is running**
-   - Verify that `bin/console messenger:consume` is running as a cron job or Supervisor process
+2. **Ensure scheduled tasks are running**
+   - Scheduled tasks must be running: `bin/console scheduled-task:run` and a worker running `bin/console messenger:consume`, both as a cron job or Supervisor process. The admin worker is only enough if someone opens the Administration every day.
 
 **Result**: The plugin runs a daily reconciliation and sends decisions to ADCELL automatically.
 

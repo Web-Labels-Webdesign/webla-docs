@@ -115,6 +115,23 @@ Dieses Dokument beschreibt alle verfügbaren Einstellungen für ADCELL Provision
 
 ---
 
+## Aufbewahrung
+
+### Abgleiche aufbewahren (Tage)
+
+| Eigenschaft      | Wert   |
+| ---------------- | ------ |
+| **Typ**          | Zahl   |
+| **Standard**     | 180    |
+| **Erlaubt**      | 1–180  |
+| **Erforderlich** | Nein   |
+
+**Beschreibung**: Ein täglicher Scheduled Task löscht Abgleiche, die älter als diese Anzahl Tage sind, zusammen mit ihren Provisionen und den gespeicherten ADCELL-Antworten. Mehr als 180 Tage sind nicht möglich, weil der Shopware Store Protokolldaten in der Datenbank auf sechs Monate begrenzt.
+
+**Anwendungsbeispiel**: Brauchen Sie ältere Abgleiche nur kurz zur Kontrolle, setzen Sie den Wert z.B. auf 90. Die Statistik „Letzte 30 Tage" im Dashboard bleibt davon unberührt, solange der Wert bei mindestens 30 liegt.
+
+---
+
 ## Empfohlene Konfigurationen
 
 ### Für den Einstieg (konservativ)
