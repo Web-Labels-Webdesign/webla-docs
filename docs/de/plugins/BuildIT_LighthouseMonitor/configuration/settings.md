@@ -108,7 +108,7 @@ Dieses Dokument beschreibt alle verfügbaren Einstellungen für Lighthouse Monit
 
 **Beschreibung**: Ihr API-Key für die Google PageSpeed Insights API. Ohne Key laufen die Anfragen über ein Kontingent, das sich alle Nutzer ohne Key teilen und das häufig ausgeschöpft ist. Die Prüfung speichert dann den Wert 0. Der Key ist kostenlos, Google begrenzt aber auch mit Key die Anzahl der Anfragen pro Tag.
 
-Mit **API Key testen** schickt das Plugin eine Testanfrage an Google und zeigt an, ob der Key gültig ist. Der Button steht nur Benutzern zur Verfügung, die Einstellungen bearbeiten dürfen.
+Mit **API Key testen** schickt das Plugin eine Testanfrage an Google und zeigt an, ob der Key gültig ist. Der Test erfordert das Recht, Einstellungen zu bearbeiten. Ohne dieses Recht meldet er **API-Key ist ungültig**, auch wenn der Key stimmt.
 
 So erhalten Sie einen Key: [Google PageSpeed Insights – API-Key](https://developers.google.com/speed/docs/insights/v5/get-started#APIKey)
 

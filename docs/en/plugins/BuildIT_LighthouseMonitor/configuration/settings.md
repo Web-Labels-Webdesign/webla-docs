@@ -108,7 +108,7 @@ This document describes all available settings for Lighthouse Monitor.
 
 **Description**: Your API key for the Google PageSpeed Insights API. Without a key, requests run against a quota that all users without a key share, and it is often used up. The check then stores a score of 0. The key is free, but Google limits the number of requests per day even with a key.
 
-**Test API Key** sends a test request to Google and tells you whether the key is valid. The button is only available to users who are allowed to edit settings.
+**Test API Key** sends a test request to Google and tells you whether the key is valid. The test requires permission to edit settings. Without it, the test reports **API key is invalid** even if the key is correct.
 
 How to get a key: [Google PageSpeed Insights – API key](https://developers.google.com/speed/docs/insights/v5/get-started#APIKey)
 
