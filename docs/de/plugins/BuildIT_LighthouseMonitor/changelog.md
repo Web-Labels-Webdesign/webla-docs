@@ -4,6 +4,31 @@ Alle wichtigen Änderungen an Lighthouse Monitor für Endbenutzer.
 
 ---
 
+# 4.1.0
+
+_Veröffentlicht am 2026-12-03_
+
+**Neue Funktionen**
+
+- **Shopware 6.6 und 6.7**: Eine Version unterstützt jetzt Shopware 6.6 und 6.7
+
+**Verbesserungen**
+
+- **Konfiguration**: Klarere Bezeichnungen („Geräte-Strategie“, „Aktiv für diesen Verkaufskanal“) und ein Tippfehler im Prüfintervall korrigiert
+- **Administration**: Die Meldungen beim API-Key-Test sind jetzt korrekt formuliert („API-Key ist gültig/ungültig“)
+
+**Fehlerbehebungen**
+
+- **Deaktivierte Verkaufskanäle**: Verkaufskanäle, bei denen „Aktiv für diesen Verkaufskanal“ ausgeschaltet ist, speichern nicht mehr bei jedem Lauf ein Ergebnis mit lauter Nullen
+- **Logs**: Der API-Key erscheint nicht mehr im Klartext im Shopware-Log, wenn eine Anfrage an Google fehlschlägt
+- **API Key testen**: Der Test erfordert jetzt das Recht, Einstellungen zu bearbeiten
+
+**Breaking Changes**
+
+- **PWA entfernt**: Google hat die PWA-Kategorie aus Lighthouse entfernt, die PageSpeed Insights API liefert dafür keinen Wert mehr. Die Option PWA und die PWA-Kachel entfallen. Eine gespeicherte PWA-Auswahl wird ignoriert, Sie müssen nichts tun.
+
+---
+
 # 4.0.0
 
 _Veröffentlicht am 2025-07-20_
