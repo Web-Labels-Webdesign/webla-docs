@@ -316,10 +316,8 @@
   margin: 0;
 }
 
-.md-typeset .webla-service__email {
-  margin: 0;
-  font-size: .65rem;
-  color: var(--webla-muted);
+.webla-service__fallback {
+  flex: 1 1 100%;
 }
 
 /* Plugin info bar -------------------------------------------------------- */
@@ -398,4 +396,45 @@
 
 .md-typeset .webla-support-box__actions .md-button {
   margin: 0;
+}
+
+/* Mail fallback: for visitors without a mail app behind mailto: links ---- */
+
+.md-typeset .webla-mail-fallback {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem .6rem;
+  align-items: center;
+  padding-top: .8rem;
+  margin: .8rem 0 0;
+  font-size: .7rem;
+  color: var(--webla-muted);
+  border-top: 1px solid var(--webla-border);
+}
+
+.md-typeset .webla-mail-fallback strong {
+  color: var(--md-default-fg-color);
+  user-select: all;
+}
+
+.webla-copy {
+  min-height: 1.6rem;
+  padding: 0 .6rem;
+  font: inherit;
+  font-size: .65rem;
+  font-weight: 700;
+  color: var(--md-typeset-a-color);
+  cursor: pointer;
+  background: none;
+  border: 1px solid var(--webla-border);
+  border-radius: var(--webla-radius);
+}
+
+.webla-copy:hover {
+  border-color: var(--md-typeset-a-color);
+}
+
+.webla-copy:focus-visible {
+  outline: 2px solid var(--md-typeset-a-color);
+  outline-offset: 2px;
 }
