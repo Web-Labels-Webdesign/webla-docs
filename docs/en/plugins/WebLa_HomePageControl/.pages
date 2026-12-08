@@ -1,1 +1,8 @@
-title: Homepage Configuration
+title: Home Page Scheduler
+nav:
+- index.md
+- configuration
+- usage
+- Guides: how_to.md
+- '...'
+- Changelog: changelog.md

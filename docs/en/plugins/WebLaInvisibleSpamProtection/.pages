@@ -1,1 +1,8 @@
-title: Invisible Spam Protection (Easy Mode)
+title: Spam Protection
+nav:
+- index.md
+- configuration
+- usage
+- Guides: how_to.md
+- '...'
+- Changelog: changelog.md

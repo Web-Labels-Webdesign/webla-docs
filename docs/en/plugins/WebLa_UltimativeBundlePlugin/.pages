@@ -1,1 +1,8 @@
-title: Ultimate Bundle Plugin
+title: Bundles
+nav:
+- index.md
+- configuration
+- usage
+- Guides: how_to.md
+- '...'
+- Changelog: changelog.md

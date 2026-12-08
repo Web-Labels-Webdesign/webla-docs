@@ -1,3 +1,45 @@
 title: Plugins
 nav:
-  - ...
+- Navigation & Inhalte:
+  - WebLa_Blog
+  - WebLa_PropertyNotes
+  - WebLaPropertyLinks
+  - WebLa_FlyoutNavigation
+  - WebLa_ManufacturerPages
+  - WebLa_CategorieQuickFilter
+  - WebLa_ProductSliderAdvanced
+  - WebLa_HomePageControl
+  - WebLa_BeautifiedSearch
+- Verkauf & Produkte:
+  - WebLa_Subscriptions
+  - WebLa_ImageReviews
+  - WebLa_UltimativeBundlePlugin
+  - WebLa_IntelligentCrossSelling
+  - WebLa_Produktberater
+  - BuildIT_ShareCart
+  - WebLa_Zusatzoptionen
+- Preise, Steuern & Checkout:
+  - WebLa_CustomerSpecificDiscounts
+  - WebLa_PayTRIntegration
+  - WebLa_SplitComission
+  - WebLa_CustomerTaxCountry
+  - WebLa_TaxCalculatorAndCountrySwitcher
+  - WebLa_CurrencyChanger
+  - WebLa_DeliveryDateSelector
+- Marketing & Performance:
+  - WebLa_AdcellProvisionsfreigabe
+  - WebLa_ExportDiscount
+  - BuildIT_LighthouseMonitor
+  - WebLa_MediaBooster
+  - WebLa_UTMHandler
+- Formulare & Sicherheit:
+  - WebLaAddressValidation
+  - WebLa_ContactFormFileUpload
+  - WebLaInvisibleSpamProtection
+- Admin & Integrationen:
+  - WebLa_BatchManagement
+  - WebLa_CategorySorter
+  - WebLa_PlytixConnector
+  - WebLa_RepeaterField
+  - WebLa_AdminProductFilters
+- '...'

@@ -1,1 +1,8 @@
-title: Eigenschaftslinks – Produkteigenschaften intelligent verknüpfen
+title: Eigenschaftslinks
+nav:
+- index.md
+- configuration
+- usage
+- Anleitungen: how-to.md
+- '...'
+- Änderungsprotokoll: changelog.md

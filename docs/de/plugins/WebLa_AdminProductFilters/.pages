@@ -1,1 +1,8 @@
-title: Zusatzfelder in der Admin-Produktübersicht
+title: Zusatzfeld-Spalten
+nav:
+- index.md
+- configuration
+- usage
+- Anleitungen: how_to.md
+- '...'
+- Änderungsprotokoll: changelog.md

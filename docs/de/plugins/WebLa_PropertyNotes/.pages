@@ -1,1 +1,8 @@
-title: Hinweise zu Eigenschaften
+title: Eigenschafts-Hinweise
+nav:
+- index.md
+- configuration
+- usage
+- Anleitungen: how_to.md
+- '...'
+- Änderungsprotokoll: changelog.md

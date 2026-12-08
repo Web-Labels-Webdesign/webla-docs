@@ -1,3 +1,4 @@
+# mkdocs-static-i18n sorts top-level entries alphabetically: keep the homepage title before "Plugins".
 nav:
   - Home: index.md
   - Plugins: plugins

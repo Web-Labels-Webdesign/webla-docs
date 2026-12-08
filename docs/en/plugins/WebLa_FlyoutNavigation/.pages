@@ -1,1 +1,8 @@
 title: Flyout Navigation
+nav:
+- index.md
+- configuration
+- usage
+- Guides: how-to.md
+- '...'
+- Changelog: changelog.md

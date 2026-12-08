@@ -1,1 +1,8 @@
-title: Wunsch-Lieferdatum für Kunden
+title: Wunsch-Lieferdatum
+nav:
+- index.md
+- configuration
+- usage
+- Anleitungen: how_to.md
+- '...'
+- Änderungsprotokoll: changelog.md

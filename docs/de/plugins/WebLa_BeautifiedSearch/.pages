@@ -1,1 +1,8 @@
-title: Suche als Overlay
+title: Such-Overlay
+nav:
+- index.md
+- configuration
+- usage
+- Anleitungen: how_to.md
+- '...'
+- Änderungsprotokoll: changelog.md

@@ -2,7 +2,7 @@ name: Sync & Deploy Documentation
 
 on:
   schedule:
-    - cron: "0 */12 * * *" # Every 6 hours
+    - cron: "0 */12 * * *" # Every 12 hours
   push:
     branches:
       - main
@@ -144,40 +144,35 @@ jobs:
               echo "⚠️ No docs folder in $repo"
             fi
 
-            # Extract version from composer.json and update plugins.yml
-            if [ -f "temp-$repo/$local_folder/composer.json" ]; then
-              VERSION=$(jq -r '.version // empty' "temp-$repo/$local_folder/composer.json")
+            # Copy version and compatibility from composer.json into plugins.yml
+            COMPOSER="temp-$repo/$local_folder/composer.json"
+            if [ -f "$COMPOSER" ]; then
+              VERSION=$(jq -r '.version // empty' "$COMPOSER")
+              SHOPWARE=$(jq -r '.require["shopware/core"] // empty' "$COMPOSER")
+              PHP=$(jq -r '.require.php // empty' "$COMPOSER")
+              SELECTOR="(.plugins[] | select(.id == \"$folder\"))"
               if [ -n "$VERSION" ]; then
                 echo "📌 Version: $VERSION"
-                yq -i "(.plugins[] | select(.id == \"$folder\")).version = \"$VERSION\"" data/plugins.yml
+                yq -i "$SELECTOR.version = \"$VERSION\"" data/plugins.yml
               else
                 echo "⚠️ No version field in composer.json"
               fi
-            else
-              echo "⚠️ composer.json not found at temp-$repo/$local_folder/composer.json"
-            fi
-
-            # Generate .pages files with friendly names from plugins.yml
-            for lang in "${LANGUAGES[@]}"; do
-              if [ -d "docs/$lang/plugins/$folder" ]; then
-                NAME=$(yq ".plugins[] | select(.id == \"$folder\") | .name.$lang" data/plugins.yml)
-                if [ -n "$NAME" ]; then
-                  echo "title: $NAME" > "docs/$lang/plugins/$folder/.pages"
-                  echo "📝 Created .pages for $folder ($lang): $NAME"
-                fi
+              if [ -n "$SHOPWARE" ]; then
+                yq -i "$SELECTOR.shopware = \"$SHOPWARE\"" data/plugins.yml
+              else
+                echo "⚠️ No shopware/core requirement in composer.json"
               fi
-            done
+              if [ -n "$PHP" ]; then
+                yq -i "$SELECTOR.php = \"$PHP\"" data/plugins.yml
+              else
+                yq -i "del($SELECTOR.php)" data/plugins.yml
+              fi
+            else
+              echo "⚠️ composer.json not found at $COMPOSER"
+            fi
 
             rm -rf "temp-$repo"
           done
-
-      - name: Commit synced docs
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add -A
-          git diff --staged --quiet || git commit -m "docs: sync plugin documentation"
-          git push
 
       - name: Setup Python
         uses: actions/setup-python@v5
@@ -189,6 +184,17 @@ jobs:
         run: |
           sudo apt-get install -y pngquant
           pip install -r requirements.txt
+
+      - name: Generate navigation
+        run: python scripts/generate_nav.py
+
+      - name: Commit synced docs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --staged --quiet || git commit -m "docs: sync plugin documentation"
+          git push
 
       - name: Build documentation
         run: |

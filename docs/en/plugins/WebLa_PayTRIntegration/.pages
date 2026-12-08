@@ -1,1 +1,8 @@
-title: PayTR Integration
+title: PayTR
+nav:
+- index.md
+- configuration
+- usage
+- Guides: how_to.md
+- '...'
+- Changelog: changelog.md

@@ -1,1 +1,6 @@
 title: Category Sorter
+nav:
+- index.md
+- Guides: how-to.md
+- '...'
+- Changelog: changelog.md
