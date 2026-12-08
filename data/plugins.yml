@@ -50,7 +50,6 @@ categories:
     hint:
       de: Schneller arbeiten im Admin und Daten aus anderen Systemen
       en: Work faster in the Admin and connect other systems
-
 plugins:
   # Navigation & Inhalte
   - id: WebLa_Blog
@@ -173,7 +172,6 @@ plugins:
     version: "4.5.0"
     shopware: ">=6.6.0 <6.8.0"
     php: ">=8.2"
-
   # Verkauf & Produkte
   - id: WebLa_UltimativeBundlePlugin
     category: sales
@@ -266,7 +264,6 @@ plugins:
       en: Add-ons such as warranty or service on products – with their own prices and assignment via product streams.
     version: "5.11.1"
     shopware: "> 6.6.0 < 6.8.0"
-
   # Preise, Steuern & Checkout
   - id: WebLa_CustomerSpecificDiscounts
     category: checkout
@@ -362,7 +359,6 @@ plugins:
       en: Preferred delivery date in checkout with buffer times, regional public holidays and product delivery times.
     version: "4.0.4"
     shopware: ">=6.6.0 <6.8.0"
-
   # Marketing & Performance
   - id: WebLa_AdcellProvisionsfreigabe
     category: marketing
@@ -430,7 +426,6 @@ plugins:
     version: "5.0.1"
     shopware: ">=6.5.0 <6.8.0"
     php: ">=8.1"
-
   # Formulare & Sicherheit
   - id: WebLaAddressValidation
     category: forms
@@ -472,7 +467,6 @@ plugins:
       en: Stops spam in registration, newsletter and contact form without captchas.
     version: "1.0.0"
     shopware: "~6.7.9"
-
   # Admin & Integrationen
   - id: WebLa_BatchManagement
     category: admin
