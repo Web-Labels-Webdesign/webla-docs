@@ -1,1 +1,8 @@
 title: Currency Display
+nav:
+- index.md
+- configuration
+- usage
+- Guides: how_to.md
+- '...'
+- Changelog: changelog.md

@@ -1,1 +1,8 @@
-title: Intelligent Cross-Selling
+title: Cross-Selling
+nav:
+- index.md
+- configuration
+- usage
+- Guides: how_to.md
+- '...'
+- Changelog: changelog.md

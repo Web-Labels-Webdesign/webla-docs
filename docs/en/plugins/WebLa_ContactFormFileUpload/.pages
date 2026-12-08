@@ -1,1 +1,8 @@
-title: Contact Form – File Upload
+title: Contact Form Upload
+nav:
+- index.md
+- configuration
+- usage
+- Guides: how_to.md
+- '...'
+- Changelog: changelog.md

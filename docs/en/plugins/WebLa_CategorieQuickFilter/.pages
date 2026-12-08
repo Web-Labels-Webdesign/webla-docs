@@ -1,1 +1,8 @@
-title: Category Quick Filter
+title: Category Quick Select
+nav:
+- index.md
+- configuration
+- usage
+- Guides: how_to.md
+- '...'
+- Changelog: changelog.md

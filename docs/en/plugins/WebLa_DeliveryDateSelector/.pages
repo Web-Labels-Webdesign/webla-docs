@@ -1,1 +1,8 @@
-title: Preferred Delivery Date for Customers
+title: Preferred Delivery Date
+nav:
+- index.md
+- configuration
+- usage
+- Guides: how_to.md
+- '...'
+- Changelog: changelog.md

@@ -1,1 +1,8 @@
-title: ADCELL Commission Approval
+title: ADCELL Commissions
+nav:
+- index.md
+- configuration
+- usage
+- Guides: how_to.md
+- '...'
+- Changelog: changelog.md

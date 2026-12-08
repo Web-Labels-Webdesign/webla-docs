@@ -1,1 +1,8 @@
-title: Property Links – Intelligently Connect Product Properties
+title: Property Links
+nav:
+- index.md
+- configuration
+- usage
+- Guides: how-to.md
+- '...'
+- Changelog: changelog.md

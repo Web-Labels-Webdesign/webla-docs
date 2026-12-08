@@ -1,1 +1,8 @@
-title: SplitCommission – Division of Line Items into Parts
+title: SplitCommission
+nav:
+- index.md
+- configuration
+- usage
+- Guides: how_to.md
+- '...'
+- Changelog: changelog.md

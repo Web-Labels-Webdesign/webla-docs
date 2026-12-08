@@ -1,1 +1,8 @@
-title: ADCELL Provisionsfreigabe
+title: ADCELL Provisionen
+nav:
+- index.md
+- configuration
+- usage
+- Anleitungen: how_to.md
+- '...'
+- Änderungsprotokoll: changelog.md

@@ -1,1 +1,8 @@
-title: Teile deinen Warenkorb
+title: Warenkorb teilen
+nav:
+- index.md
+- configuration
+- usage
+- Anleitungen: how_to.md
+- '...'
+- Änderungsprotokoll: changelog.md

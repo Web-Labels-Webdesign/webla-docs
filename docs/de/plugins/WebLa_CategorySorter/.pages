@@ -1,1 +1,6 @@
 title: Kategorie-Sortierer
+nav:
+- index.md
+- Anleitungen: how-to.md
+- '...'
+- Änderungsprotokoll: changelog.md

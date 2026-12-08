@@ -1,1 +1,8 @@
-title: Subscription Plugin
+title: Subscriptions
+nav:
+- index.md
+- configuration
+- usage
+- Guides: how_to.md
+- '...'
+- Changelog: changelog.md

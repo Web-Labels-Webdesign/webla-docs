@@ -1,1 +1,6 @@
-title: Wiederholungsfeld für Zusatzfelder
+title: Wiederholungsfeld
+nav:
+- index.md
+- Anleitungen: how-to.md
+- '...'
+- Änderungsprotokoll: changelog.md

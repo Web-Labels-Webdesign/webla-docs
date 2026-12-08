@@ -1,1 +1,6 @@
-title: Repeater Custom Fields
+title: Repeater Field
+nav:
+- index.md
+- Guides: how-to.md
+- '...'
+- Changelog: changelog.md
