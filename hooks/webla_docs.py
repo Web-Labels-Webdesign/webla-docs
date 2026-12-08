@@ -28,6 +28,7 @@ STORE_URL = "https://store.shopware.com/web-labels-webdesign-gmbh.html"
 SHORT_TEXT_LIMIT = 120
 FALLBACK_CATEGORY_ID = "other"
 HOME_TEMPLATE = "home.html"
+SUPPORT_BOX_ID = "webla-support"
 
 # Lowest PHP version each Shopware minor release runs on.
 PHP_MINIMUM_FOR_SHOPWARE = {(6, 5): (8, 1), (6, 6): (8, 2), (6, 7): (8, 2)}
@@ -66,6 +67,12 @@ TEXTS = {
         "service_store_button": "Zum Shopware Store",
         "support_box_title": "Noch Fragen zu {plugin}?",
         "support_box_text": "Wir helfen persönlich weiter. Die E-Mail ist schon mit Plugin und Version ausgefüllt.",
+        "fallback_text": "Kein E-Mail-Programm eingerichtet? Schreiben Sie an",
+        "copy_address": "Adresse kopieren",
+        "copy_template": "Vorlage kopieren",
+        "copied": "Kopiert",
+        "copy_failed": "Kopieren nicht möglich",
+        "subject_label": "Betreff",
         "mail_subject": "{plugin} {version}: Frage zum Plugin",
         "mail_body": (
             "Plugin: {plugin} ({plugin_id})\n"
@@ -120,6 +127,12 @@ TEXTS = {
         "service_store_button": "Visit the Shopware Store",
         "support_box_title": "Questions about {plugin}?",
         "support_box_text": "We are happy to help. The email is already filled in with the plugin and its version.",
+        "fallback_text": "No email app set up? Write to",
+        "copy_address": "Copy address",
+        "copy_template": "Copy template",
+        "copied": "Copied",
+        "copy_failed": "Copying failed",
+        "subject_label": "Subject",
         "mail_subject": "{plugin} {version}: question about the plugin",
         "mail_body": (
             "Plugin: {plugin} ({plugin_id})\n"
@@ -293,8 +306,8 @@ def _directory(lang: str) -> dict:
         "texts": texts,
         "categories": categories,
         "total": sum(len(category["plugins"]) for category in categories),
-        "support_email": SUPPORT_EMAIL,
         "support_mailto": _mailto(texts["general_mail_subject"], texts["general_mail_body"]),
+        "support_fallback": _mail_fallback(texts, texts["general_mail_subject"], texts["general_mail_body"]),
         "store_url": STORE_URL,
     }
 
@@ -346,6 +359,24 @@ def _mailto(subject: str, body: str) -> str:
     return f"mailto:{SUPPORT_EMAIL}?subject={quote(subject)}&body={quote(body)}"
 
 
+def _mail_fallback(texts: dict, subject: str, body: str) -> str:
+    """Address and copy buttons for visitors whose device has no mail app for mailto: links."""
+    escape = html.escape
+    template = f"{texts['subject_label']}: {subject}\n\n{body}"
+    copy_attributes = (
+        f'data-text-copied="{escape(texts["copied"])}" data-text-failed="{escape(texts["copy_failed"])}"'
+    )
+    return (
+        '<p class="webla-mail-fallback" aria-live="polite">'
+        f'{escape(texts["fallback_text"])} <strong>{escape(SUPPORT_EMAIL)}</strong> '
+        f'<button type="button" class="webla-copy" data-copy="{escape(SUPPORT_EMAIL)}" {copy_attributes}>'
+        f'{escape(texts["copy_address"])}</button> '
+        f'<button type="button" class="webla-copy" data-copy="{escape(template)}" {copy_attributes}>'
+        f'{escape(texts["copy_template"])}</button>'
+        "</p>"
+    )
+
+
 def on_page_markdown(markdown, page, config, files, **kwargs):
     # Plugin docs were written while the macros plugin rendered every page, so some
     # wrap Twig samples in {% raw %} … {% endraw %}. Without macros those lines would
@@ -369,14 +400,12 @@ def on_page_content(content, page, config, files, **kwargs):
     nav = _localized(plugin["nav"], lang)
     version = plugin.get("version", "")
     page_url = (config.get("site_url") or "") + page.url
-    mailto = _mailto(
-        texts["mail_subject"].format(plugin=nav, version=version),
-        texts["mail_body"].format(plugin=nav, plugin_id=plugin["id"], version=version, page_url=page_url),
-    )
+    subject = texts["mail_subject"].format(plugin=nav, version=version)
+    body = texts["mail_body"].format(plugin=nav, plugin_id=plugin["id"], version=version, page_url=page_url)
 
     if match["rest"] == "index.md":
-        content = _insert_after_title(content, _info_bar(plugin, page, files, texts, mailto))
-    return content + _support_box(nav, texts, mailto)
+        content = _insert_after_title(content, _info_bar(plugin, page, files, texts))
+    return content + _support_box(nav, texts, _mailto(subject, body), _mail_fallback(texts, subject, body))
 
 
 def _insert_after_title(content: str, block: str) -> str:
@@ -387,7 +416,7 @@ def _insert_after_title(content: str, block: str) -> str:
     return content[:title_end] + block + content[title_end:]
 
 
-def _info_bar(plugin: dict, page, files, texts: dict, mailto: str) -> str:
+def _info_bar(plugin: dict, page, files, texts: dict) -> str:
     escape = html.escape
     details = [(texts["version"], escape(plugin.get("version", "")))]
     shopware = _format_shopware(plugin.get("shopware"), texts)
@@ -402,7 +431,7 @@ def _info_bar(plugin: dict, page, files, texts: dict, mailto: str) -> str:
     changelog = files.get_file_from_path(page.file.src_uri.rsplit("/", 1)[0] + "/changelog.md")
     if changelog is not None:
         links.append(f'<a href="{escape(changelog.url_relative_to(page.file))}">{escape(texts["changelog"])}</a>')
-    links.append(f'<a href="{escape(mailto)}">{escape(texts["ask_support"])}</a>')
+    links.append(f'<a href="#{SUPPORT_BOX_ID}">{escape(texts["ask_support"])}</a>')
 
     items = "".join(f"<div><dt>{escape(label)}</dt><dd>{value}</dd></div>" for label, value in details)
     return (
@@ -413,15 +442,16 @@ def _info_bar(plugin: dict, page, files, texts: dict, mailto: str) -> str:
     )
 
 
-def _support_box(nav: str, texts: dict, mailto: str) -> str:
+def _support_box(nav: str, texts: dict, mailto: str, fallback: str) -> str:
     escape = html.escape
     return (
-        '<aside class="webla-support-box" data-search-exclude>'
+        f'<aside class="webla-support-box" id="{SUPPORT_BOX_ID}" data-search-exclude>'
         f'<p class="webla-support-box__title">{escape(texts["support_box_title"].format(plugin=nav))}</p>'
         f'<p class="webla-support-box__text">{escape(texts["support_box_text"])}</p>'
         '<p class="webla-support-box__actions">'
         f'<a class="md-button md-button--primary" href="{escape(mailto)}">{escape(texts["service_email_button"])}</a>'
         f'<a class="md-button" href="{escape(STORE_URL)}">{escape(texts["service_store_button"])}</a>'
         "</p>"
+        f"{fallback}"
         "</aside>"
     )

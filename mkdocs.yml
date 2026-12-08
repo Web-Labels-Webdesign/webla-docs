@@ -96,3 +96,4 @@ extra_css:
   - stylesheets/webla.css
 extra_javascript:
   - javascripts/plugin-filter.js
+  - javascripts/copy-buttons.js
