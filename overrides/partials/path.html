@@ -1,0 +1,37 @@
+{#-
+  Based on Material 9.7.1 partials/path.html. Changes: the language folder is
+  skipped, and sections listed in webla_breadcrumb_links (hooks/webla_docs.py)
+  link to the filtered plugin directory or are hidden.
+-#}
+{% import "partials/path-item.html" as item with context %}
+{% if page.meta and page.meta.hide %}
+  {% set hidden = "hidden" if "path" in page.meta.hide %}
+{% endif %}
+{% set depth = page.ancestors | length %}
+{% if nav.homepage %}
+  {% set depth = depth + 1 %}
+{% endif %}
+{% if depth > 1 %}
+  <nav class="md-path" aria-label="{{ lang.t('nav') }}" {{ hidden }}>
+    <ol class="md-path__list">
+      {% if nav.homepage %}
+        {{ item.render(nav.homepage) }}
+      {% endif %}
+      {% for nav_item in page.ancestors | reverse %}
+        {% set links = webla_breadcrumb_links or {} %}
+        {% if nav.homepage and nav.homepage in nav_item.children %}
+        {% elif nav_item.title in links %}
+          {% if links[nav_item.title] %}
+            <li class="md-path__item">
+              <a href="{{ links[nav_item.title] }}" class="md-path__link">
+                <span class="md-ellipsis">{{ nav_item.title }}</span>
+              </a>
+            </li>
+          {% endif %}
+        {% else %}
+          {{ item.render(nav_item) }}
+        {% endif %}
+      {% endfor %}
+    </ol>
+  </nav>
+{% endif %}

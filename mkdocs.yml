@@ -23,11 +23,13 @@ theme:
         name: Hellmodus aktivieren
   features:
     - navigation.tabs
-    - navigation.prune
     - navigation.indexes
+    - navigation.path
+    - navigation.footer
     - navigation.top
     - search.highlight
     - search.suggest
+    - search.share
     - content.code.copy
 
 plugins:
@@ -36,10 +38,8 @@ plugins:
         - de
         - en
   - awesome-pages
-  - optimize
-  - macros:
-      include_yaml:
-        - data/plugins.yml
+  - optimize:
+      enabled: !ENV [CI, false]
   - i18n:
       docs_structure: folder
       fallback_to_default: true
@@ -89,7 +89,10 @@ extra:
 
 copyright: "&copy; 2026 Web Labels Webdesign GmbH"
 
+hooks:
+  - hooks/webla_docs.py
+
 extra_css:
-  - stylesheets/plugin-cards.css
+  - stylesheets/webla.css
 extra_javascript:
   - javascripts/plugin-filter.js

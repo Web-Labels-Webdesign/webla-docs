@@ -1,0 +1,87 @@
+{% extends "main.html" %}
+
+{% block content %}
+{% set directory = webla %}
+{% set texts = directory.texts %}
+<div class="webla-home">
+  <div class="webla-home__intro">
+    {{ page.content }}
+  </div>
+
+  <div class="webla-directory" data-plugin-directory
+       data-text-count-all="{{ texts.count_all }}"
+       data-text-count-filtered="{{ texts.count_filtered }}"
+       data-total="{{ directory.total }}">
+
+    <div class="webla-directory__controls">
+      <label class="webla-directory__label" for="webla-plugin-filter">{{ texts.filter_label }}</label>
+      <div class="webla-directory__search">
+        <svg class="webla-directory__search-icon" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <input id="webla-plugin-filter" class="webla-directory__input" type="search" autocomplete="off" spellcheck="false"
+               placeholder="{{ texts.filter_placeholder }}" data-filter-input>
+      </div>
+
+      <div class="webla-directory__chips" role="group" aria-label="{{ texts.category_filter_label }}">
+        <button type="button" class="webla-chip" data-filter-category="all" aria-pressed="true">
+          {{ texts.all }} <span class="webla-chip__count">{{ directory.total }}</span>
+        </button>
+        {% for category in directory.categories %}
+        <button type="button" class="webla-chip" data-filter-category="{{ category.id }}" aria-pressed="false">
+          {{ category.label }} <span class="webla-chip__count">{{ category.plugins | length }}</span>
+        </button>
+        {% endfor %}
+      </div>
+
+      <p class="webla-directory__status" aria-live="polite" data-filter-status>{{ texts.count_all | replace("{total}", directory.total | string) }}</p>
+    </div>
+
+    {% for category in directory.categories %}
+    <section class="webla-category" id="{{ category.id }}" data-category-section="{{ category.id }}" aria-labelledby="webla-category-{{ category.id }}">
+      <header class="webla-category__header">
+        <h2 class="webla-category__title" id="webla-category-{{ category.id }}">{{ category.label }}</h2>
+        <p class="webla-category__hint">{{ category.hint }}</p>
+      </header>
+      <ul class="webla-category__grid">
+        {% for plugin in category.plugins %}
+        <li data-plugin data-category="{{ category.id }}" data-search="{{ plugin.search }}">
+          <a class="webla-card" href="plugins/{{ plugin.id }}/">
+            <span class="webla-card__title">{{ plugin.nav }}</span>
+            <span class="webla-card__text">{{ plugin.short }}</span>
+            <span class="webla-card__meta">
+              <span>v{{ plugin.version }}</span>
+              {% if plugin.shopware %}<span>{{ texts.shopware }} {{ plugin.shopware }}</span>{% endif %}
+            </span>
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endfor %}
+
+    <div class="webla-directory__empty" data-filter-empty hidden>
+      <p class="webla-directory__empty-title">{{ texts.no_results_title }}</p>
+      <p>
+        {{ texts.no_results_text }}
+        <a href="./?q=" data-fulltext-link data-text-template="{{ texts.fulltext_link }}">{{ texts.fulltext_link }}</a>
+      </p>
+      <button type="button" class="md-button" data-filter-reset>{{ texts.reset_filter }}</button>
+    </div>
+  </div>
+
+  <section class="webla-service" aria-labelledby="webla-service-title">
+    <div class="webla-service__text">
+      <h2 id="webla-service-title">{{ texts.service_title }}</h2>
+      <p>{{ texts.service_text }}</p>
+      <p class="webla-service__checklist-title">{{ texts.service_checklist_title }}</p>
+      <ul>
+        {% for item in texts.service_checklist %}<li>{{ item }}</li>{% endfor %}
+      </ul>
+    </div>
+    <div class="webla-service__actions">
+      <a class="md-button md-button--primary" href="{{ directory.support_mailto }}">{{ texts.service_email_button }}</a>
+      <a class="md-button" href="{{ directory.store_url }}">{{ texts.service_store_button }}</a>
+      <p class="webla-service__email">{{ directory.support_email }}</p>
+    </div>
+  </section>
+</div>
+{% endblock %}
