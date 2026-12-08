@@ -73,7 +73,7 @@ Kommt der Aufruf, während für den Channel schon ein Lauf wartet oder läuft, m
 Für Agenturen und Hoster gibt es einen Konsolenbefehl:
 
 ```bash
-bin/console plytix:channel:sync <channel>
+bin/console webla:plytix:channel:sync <channel>
 ```
 
 `<channel>` ist die ID oder der Name des Channels. Tragen mehrere Channels denselben Namen, verlangt der Befehl die ID.

@@ -73,7 +73,7 @@ If the call arrives while the channel already has a pending or running run, the 
 For agencies and hosting partners there is a console command:
 
 ```bash
-bin/console plytix:channel:sync <channel>
+bin/console webla:plytix:channel:sync <channel>
 ```
 
 `<channel>` is the channel's ID or name. If several channels share a name, the command asks for the ID.

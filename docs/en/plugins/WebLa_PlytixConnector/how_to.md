@@ -194,7 +194,7 @@ From the next run on, missing products are deactivated, not deleted. Each deacti
 | First import | Create channel, save, **Sync now** | Feed URL, tax rate, sales channels |
 | Regular sync | Enter interval, switch to active | Poll interval (minutes), Active |
 | Right after Plytix processing | Generate token, enter URL in Plytix | Webhook, Active |
-| Restore deleted products | `bin/console plytix:channel:sync <channel> --force` | – |
+| Restore deleted products | `bin/console webla:plytix:channel:sync <channel> --force` | – |
 | Another language | Create language in Shopware, set the labels to **Translation** | Mapping page |
 
 ---

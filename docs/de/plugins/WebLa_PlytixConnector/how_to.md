@@ -194,7 +194,7 @@ Ab dem nächsten Lauf werden fehlende Produkte deaktiviert, nicht gelöscht. Jed
 | Erster Import | Channel anlegen, speichern, **Jetzt synchronisieren** | Feed-URL, Steuersatz, Verkaufskanäle |
 | Regelmäßig synchronisieren | Intervall eintragen, aktiv schalten | Abrufintervall (Minuten), Aktiv |
 | Sofort nach Plytix-Verarbeitung | Token erzeugen, URL in Plytix eintragen | Webhook, Aktiv |
-| Gelöschte Produkte wiederherstellen | `bin/console plytix:channel:sync <channel> --force` | – |
+| Gelöschte Produkte wiederherstellen | `bin/console webla:plytix:channel:sync <channel> --force` | – |
 | Weitere Sprache | Sprache in Shopware anlegen, Bezeichnungen auf **Übersetzung** setzen | Zuordnungsseite |
 
 ---

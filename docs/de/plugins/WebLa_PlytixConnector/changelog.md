@@ -4,6 +4,25 @@ Alle wichtigen Änderungen am Plytix Connector für Endbenutzer.
 
 ---
 
+# 1.3.0
+
+_Veröffentlicht am 2026-12-07_
+
+**Breaking Changes**
+
+- **Konsolenbefehl umbenannt**: Der Befehl heißt jetzt `webla:plytix:channel:sync`. Den alten Namen `plytix:channel:sync` gibt es nicht mehr. Passen Sie Cronjobs und Skripte an, die ihn aufrufen.
+- **API-Pfade umbenannt**: Die Daten des Plugins liegen jetzt unter `/api/webla-plytix-channel`, `/api/webla-plytix-sync-run`, `/api/webla-plytix-sync-issue`, `/api/webla-plytix-product-link` und `/api/webla-plytix-media-link`. Die alten Pfade ohne `webla-` antworten mit 404. Das betrifft Sie nur, wenn eine eigene Integration diese Daten über die Admin-API liest oder schreibt. Die Route zum Starten einer Synchronisation und die Webhook-URL bleiben gleich.
+- **Berechtigungen umbenannt**: Die Berechtigungen für diese Daten heißen jetzt `webla_plytix_channel:read` usw. statt `plytix_channel:read`. Das Update stellt vorhandene Rollen um, Benutzer und Integrationen behalten ihre Rechte. Passen Sie Skripte an, die Rollen mit den alten Namen anlegen.
+- **Datenbanktabellen umbenannt**: Die Tabellen des Plugins heißen jetzt `webla_plytix_*` statt `plytix_*`. Das Update benennt sie um, alle Daten bleiben erhalten.
+
+**Fehlerbehebungen**
+
+- **Deinstallation mit Datenlöschung**: Dateien nicht abgeschlossener Läufe blieben im privaten Dateispeicher des Shops zurück. Jetzt werden sie mit den übrigen Daten des Plugins entfernt.
+
+**Verbesserungen**
+
+- **Erweiterbare Seiten in der Administration**: Die Abschnitte der Plugin-Seiten in der Administration haben jetzt eigene Twig-Blöcke, sodass andere Erweiterungen einzelne Teile überschreiben können.
+
 # 1.2.0
 
 _Veröffentlicht am 2026-12-02_
