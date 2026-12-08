@@ -1,6 +1,8 @@
 /* Shared ---------------------------------------------------------------- */
 
-:root {
+/* Declared on the scheme element, not :root: custom properties resolve where
+   they are declared, so on :root they would keep the light-scheme colours. */
+[data-md-color-scheme] {
   --webla-radius: .4rem;
   --webla-border: var(--md-default-fg-color--lightest);
   --webla-muted: var(--md-default-fg-color--light);
