@@ -158,7 +158,7 @@ Der Plytix-Feed enthält keinen Lagerbestand. Neue Produkte bekommen diesen Wert
 | **Standard**     | `Recommended products` |
 | **Erforderlich** | Nein (leer = Standard) |
 
-Für jedes Produkt mit Cross-Selling-Angaben im Feed legt das Plugin ein Cross-Selling vom Typ Produktliste an. So heißt der Reiter auf der Produktseite. Der Name wird in der Standardsprache des Systems gespeichert. Eine Änderung greift beim nächsten Lauf für alle Produkte.
+Für jedes Produkt mit Cross-Selling-Angaben im Feed legt das Plugin ein Cross-Selling vom Typ Produktliste an. So heißt der Reiter auf der Produktseite. Gruppen mit eigenem Namen im Feed verwenden stattdessen diesen Namen, siehe [Cross-Selling](../usage/mapping.md#cross-selling). Der Name wird in der Standardsprache des Systems gespeichert. Eine Änderung greift beim nächsten Lauf für alle Produkte.
 
 **Anwendungsbeispiel**: In einem deutschsprachigen Shop tragen Sie „Passend dazu“ ein.
 

@@ -62,7 +62,7 @@ Diese Produktfelder ordnen Sie auf der [Zuordnungsseite](#produktfelder) zu. Ein
 | Bilder | `Assets` | Bildergalerie | Werden im Hintergrund heruntergeladen. |
 | Aktiv (Status) | `Status` | Aktiv | Siehe [Aktiv (Status)](#aktiv-status). |
 | Maximale Bestellmenge | `Maximum Order Quantity` | Maximale Bestellmenge | Muss eine ganze Zahl größer 0 sein. |
-| Cross-Selling | `Cross-sell` | Cross-Selling | Werte im Format `SKU#Menge`, die Menge wird ignoriert. |
+| Cross-Selling | `Cross-sell` | Cross-Selling | Werte im Format `SKU#Menge`, die Menge wird ignoriert. Benannte Gruppen in einem Text werden ebenfalls gelesen, siehe [Cross-Selling](#cross-selling). |
 
 ### Kurzbeschreibung
 
@@ -82,9 +82,33 @@ Bilder lädt das Plugin im Hintergrund über die Warteschlange `low_priority`. J
 
 Bis die Downloads fertig sind, kann ein Produkt ohne oder mit unvollständiger Galerie im Shop stehen. Bei 184 Bildern hat das in unseren Tests etwa anderthalb Minuten gedauert.
 
+#### Dateinamen der Bilder
+
+Standardmäßig behält ein Bild den Dateinamen aus seiner URL, ergänzt um einen kurzen Code. Auf der Zuordnungsseite hat die Zeile mit dem Produktfeld **Bilder** zusätzlich eine **Vorlage für Bild-Dateinamen**, zum Beispiel `{sku}_{name}_{number}`, und ein **Trennzeichen** (Bindestrich, Unterstrich oder keins). Bilder heißen dann etwa `tsh-11470-w_t-shirt-blau_1`, was der Bildersuche hilft.
+
+| Variable | Wert |
+| --- | --- |
+| `{parent_sku}` | SKU des Hauptprodukts; leer bei Hauptprodukten und Produkten ohne Varianten. Bei drei Ebenen ist das die oberste Ebene. |
+| `{sku}` | SKU des Produkts, in dessen Galerie das Bild liegt. |
+| `{name}` | Name des Produkts in der Basissprache; eine Variante ohne eigenen Namen nutzt den ihres Hauptprodukts. |
+| `{number}` | Nummer des Bildes im Produkt: 1 ist das Titelbild, die übrigen Bilder folgen in der Reihenfolge der Galerie. |
+| `{property:Farbe}` | Werte einer Variantenoption oder Eigenschaft, hier der Gruppe „Farbe“. Schreiben Sie die Gruppe so, wie sie auf der Zuordnungsseite heißt (die Eigenschaftsgruppe in Shopware); Groß- und Kleinschreibung zählt nicht. Bis zu drei pro Vorlage. Die Werte stammen aus Plytix; mehrere Werte einer Eigenschaft werden verbunden, etwa `cotton-polyester`. Eine Variante ohne eigene Eigenschaften nutzt die ihres Hauptprodukts; Hauptprodukte haben keine Variantenoption, dort entfällt dieser Teil. |
+
+- Namen sind kleingeschrieben, Umlaute werden umschrieben (`ö` wird `oe`). Zeichen, die in Dateinamen nicht erlaubt sind, werden zum Trennzeichen, das auch die Wörter des Namens verbindet.
+- Eine Variable ohne Wert entfällt samt ihrem Trennzeichen. Ein Name beginnt deshalb nie mit einem Trennzeichen und enthält nie zwei hintereinander.
+- Sie können festen Text ergänzen, etwa `shop-{sku}-{number}`. Die Vorlage braucht mindestens eine Variable.
+- Jedes Bild wird nur einmal heruntergeladen und gehört dem ersten Produkt, das es benennt. Andere Produkte mit demselben Bild benennen es nicht um, damit sein Name nicht hin und her wechselt. Verwendet sein Produkt es nicht mehr, etwa weil das Bild aus dessen Galerie entfernt, das Produkt gelöscht oder seine SKU aus dem Feed verschwunden ist, übernimmt es das nächste geänderte Produkt, das das Bild hat.
+- Hat bereits eine andere Datei in der Medienverwaltung den Namen, wird ein kurzer Code angehängt.
+- Ein Bild wird umbenannt, sobald sich sein Name ändern würde: Nachdem Sie die Vorlage gesetzt oder geändert haben, schreibt der nächste Lauf alle Produkte des Channels neu und benennt ihre Bilder um; danach, wenn sich in Plytix der Name oder die SKU eines Produkts ändert oder seine Bilder umsortiert werden, was die Nummer ändert. Ein Lauf, in dem der Name gleich bleibt, benennt nichts um.
+- Eine neue SKU in Plytix legt in Shopware ein neues Produkt an. Es übernimmt die gemeinsamen Bilder, sobald das alte Produkt nicht mehr im Feed ist.
+- Das Umbenennen ändert die Bild-URLs. Verweise auf die alten URLs außerhalb des Shops, etwa in einem Google-Shopping-Feed, funktionieren erst wieder, wenn dieser Feed aktualisiert ist. Gecachte Produktseiten aktualisiert Shopware selbst, Kategorieseiten nicht: Leeren Sie nach dem Umbenennen den Cache unter **Einstellungen > System > Caches & Indizes**, sonst zeigen Listings defekte Bilder, bis ihr Cache abläuft.
+- Leeren Sie die Vorlage, werden neue Bilder nicht mehr benannt; umbenannte Bilder behalten ihre Namen.
+
 ### Cross-Selling
 
 Das Plugin schreibt Cross-Selling erst, wenn alle Produkte eines Laufs angelegt sind. Pro Produkt entsteht ein Cross-Selling vom Typ Produktliste mit dem Namen aus den [Import-Einstellungen](../configuration/settings.md#name-des-cross-sellings). Cross-Sellings, die Sie selbst in Shopware anlegen, bleiben unberührt.
+
+Das Feld darf auch benannte Gruppen in einem Text enthalten, etwa `Kunden kaufen auch:1151,1361,1021||Als Ergänzung empfehlen:1141`. Gruppen werden mit `||` getrennt, der Name endet am ersten `:`, SKUs werden mit Kommas getrennt. Jede Gruppe wird ein eigenes Cross-Selling mit ihrem Namen, in der Reihenfolge des Feeds. SKUs ohne Namen, etwa die Plytix-Liste oder eine einfache Kommaliste, bilden die Gruppe mit dem Namen aus der Einstellung. Das Plugin erkennt das Format selbst. Eine SKU mit `,`, `:` oder `||` wird deshalb aufgeteilt. Ein Name mit mehr als 255 Zeichen wird mit seiner Gruppe übersprungen und als `MAPPING_FIELD_INVALID` gemeldet. Fehlt eine Gruppe im Feed, wird ihr Cross-Selling beim nächsten Lauf gelöscht.
 
 Ziele müssen von demselben Channel importiert sein. Andere werden mit `CROSS_SELLING_TARGET_UNKNOWN` übersprungen. Verweist ein Eintrag auf eine Zwischenstufe einer dreistufigen Hierarchie, zeigt das Cross-Selling auf das zugehörige Hauptprodukt, weil Zwischenstufen in Shopware nicht existieren.
 

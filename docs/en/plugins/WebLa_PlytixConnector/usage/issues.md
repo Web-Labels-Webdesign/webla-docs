@@ -90,6 +90,7 @@ Codes stay the same across plugin versions. If you contact us, please include th
 | --- | --- | --- | --- |
 | `PRODUCT_OWNED_BY_OTHER_CHANNEL` | Warning | The product belongs to another Plytix channel and is skipped. | Intended? Then nothing. Otherwise switch on **Take over products from other channels**. |
 | `PRODUCT_WRITE_FAILED` | Error | Shopware refused to save a product and its variants. The message gives the reason. The next run tries again, even with an unchanged feed. Removals do not run. | The message contains Shopware's error. Fix the data in Plytix accordingly. If unclear, send us the message. |
+| `MEDIA_RENAME_FAILED` | Warning | An image could not be renamed after the [image file name template](mapping.md#image-file-names), for example because its file is missing from storage. The image stays assigned under its current name. The next run does not try again unless the template or the product changes. | Check the image in the media manager. If it cannot be fixed there, replace the image in Plytix; its new URL is downloaded and named. |
 | `MEDIA_DOWNLOAD_FAILED` | Warning | An image could not be downloaded, for example because of a 404, a timeout or a file over 50 MB. The other images are assigned, and the next run tries again. The code also appears when a product's images could not be processed even after all retries. This warning can appear after the run has finished. | Open the image URL from the details in a browser. Replace the image in Plytix if it is missing or too large. |
 
 ### Removals

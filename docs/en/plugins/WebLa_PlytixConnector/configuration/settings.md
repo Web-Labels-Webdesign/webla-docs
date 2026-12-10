@@ -158,7 +158,7 @@ The Plytix feed has no stock. New products get this value. After that the plugin
 | **Default**  | `Recommended products`   |
 | **Required** | No (empty = default)     |
 
-For every product with cross-selling data in the feed, the plugin creates one cross-selling of the type product list. This is the name of its tab on the product page. It is stored in the system default language. A change applies to all products in the next run.
+For every product with cross-selling data in the feed, the plugin creates one cross-selling of the type product list. This is the name of its tab on the product page. Groups with their own label in the feed use that label instead, see [Cross-selling](../usage/mapping.md#cross-selling). It is stored in the system default language. A change applies to all products in the next run.
 
 **Example**: In a German shop, enter "Passend dazu".
 

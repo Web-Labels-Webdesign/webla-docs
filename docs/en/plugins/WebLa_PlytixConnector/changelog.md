@@ -4,6 +4,21 @@ All notable changes to the Plytix Connector for end users.
 
 ---
 
+# 1.4.0
+
+_Released 2026-12-10_
+
+**New Features**
+
+- **Image file names from a template**: On the mapping page, the row with the product field **Images** has an **Image file name template**, such as `{sku}_{name}_{number}`, and a **Separator** (hyphen, underscore or none). Images then get names such as `tsh-11470-w_t-shirt-blue_1` instead of the names from their URLs. Variables are `{parent_sku}`, `{sku}`, `{name}` and `{number}` (1 is the cover). A variable without a value is left out together with its separator. Without a template, nothing changes.
+- **Property values in image file names**: The template can use up to three variant options or properties, such as `{property:Color}`, named as the group on the mapping page. Several values of one property are joined, such as `cotton-polyester`.
+- **Renaming follows the product**: Images are renamed when their name changes, for example after a new template, a changed product name, SKU or property value, or a new image order. A run in which the name stays the same renames nothing. An image that several products share keeps the name of the product that named it first. If two different images would get the same name, the second gets a short code appended. A failed rename is reported with the new warning `MEDIA_RENAME_FAILED`.
+- **Labelled cross-selling groups**: A cross-selling value can hold several groups with their own names in one text, such as `Customers also bought:1151,1361||Recommended additions:1141`. Each group becomes its own cross-selling, named after its label, in the order of the feed. SKUs without a label keep using the cross-selling name from the import settings. A group that disappears from the feed is deleted with the next run.
+
+**Improvements**
+
+- **Note on renamed images**: Renaming changes the image URLs. Setting or changing the template rewrites all products of the channel once. Shopware refreshes cached product pages by itself; clear the cache afterwards so category pages show the new images.
+
 # 1.3.0
 
 _Released 2026-12-07_

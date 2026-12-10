@@ -506,7 +506,7 @@ plugins:
     short:
       de: Synchronisiert Produkte, Varianten, Kategorien, Medien und Cross-Selling aus Plytix nach Shopware.
       en: Syncs products, variants, categories, media and cross-selling from Plytix to Shopware.
-    version: "1.3.0"
+    version: "1.4.0"
     shopware: ">= 6.5.7 < 6.8.0"
   - id: WebLa_RepeaterField
     category: admin

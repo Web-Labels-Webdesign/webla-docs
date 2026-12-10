@@ -4,6 +4,21 @@ Alle wichtigen Änderungen am Plytix Connector für Endbenutzer.
 
 ---
 
+# 1.4.0
+
+_Veröffentlicht am 2026-12-10_
+
+**Neue Funktionen**
+
+- **Bild-Dateinamen nach Vorlage**: Auf der Zuordnungsseite hat die Zeile mit dem Produktfeld **Bilder** eine **Vorlage für Bild-Dateinamen**, etwa `{sku}_{name}_{number}`, und ein **Trennzeichen** (Bindestrich, Unterstrich oder keins). Bilder heißen dann zum Beispiel `tsh-11470-w_t-shirt-blau_1` statt wie in ihren URLs. Variablen sind `{parent_sku}`, `{sku}`, `{name}` und `{number}` (1 ist das Titelbild). Eine Variable ohne Wert entfällt samt Trennzeichen. Ohne Vorlage ändert sich nichts.
+- **Eigenschaftswerte in Bild-Dateinamen**: Die Vorlage kann bis zu drei Variantenoptionen oder Eigenschaften verwenden, etwa `{property:Farbe}`, benannt wie die Gruppe auf der Zuordnungsseite. Mehrere Werte einer Eigenschaft werden verbunden, etwa `cotton-polyester`.
+- **Umbenennen folgt dem Produkt**: Bilder werden umbenannt, wenn sich ihr Name ändert, etwa nach einer neuen Vorlage, einem geänderten Produktnamen, einer geänderten SKU oder Eigenschaft oder einer neuen Bildreihenfolge. Ein Lauf, in dem der Name gleich bleibt, benennt nichts um. Ein Bild, das mehrere Produkte teilen, behält den Namen des Produkts, das es zuerst benannt hat. Würden zwei verschiedene Bilder gleich heißen, erhält das zweite einen kurzen Code. Ein fehlgeschlagenes Umbenennen meldet die neue Warnung `MEDIA_RENAME_FAILED`.
+- **Benannte Cross-Selling-Gruppen**: Ein Cross-Selling-Wert kann mehrere Gruppen mit eigenem Namen in einem Text enthalten, etwa `Kunden kaufen auch:1151,1361||Als Ergänzung empfehlen:1141`. Jede Gruppe wird ein eigenes Cross-Selling mit ihrem Namen, in der Reihenfolge des Feeds. SKUs ohne Namen nutzen weiter den Cross-Selling-Namen aus den Import-Einstellungen. Fehlt eine Gruppe im Feed, wird sie beim nächsten Lauf gelöscht.
+
+**Verbesserungen**
+
+- **Hinweis zu umbenannten Bildern**: Das Umbenennen ändert die Bild-URLs. Das Setzen oder Ändern der Vorlage schreibt alle Produkte des Channels einmal neu. Gecachte Produktseiten aktualisiert Shopware selbst; leeren Sie danach den Cache, damit Kategorieseiten die neuen Bilder zeigen.
+
 # 1.3.0
 
 _Veröffentlicht am 2026-12-07_

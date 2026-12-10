@@ -62,7 +62,7 @@ These product fields are mapped on the [mapping page](#product-fields). A new ch
 | Images | `Assets` | Image gallery | Downloaded in the background. |
 | Active (status) | `Status` | Active | See [Active (status)](#active-status). |
 | Maximum order quantity | `Maximum Order Quantity` | Maximum order quantity | Must be a whole number above 0. |
-| Cross-selling | `Cross-sell` | Cross-selling | Values in the form `SKU#quantity`; the quantity is ignored. |
+| Cross-selling | `Cross-sell` | Cross-selling | Values in the form `SKU#quantity`; the quantity is ignored. Labelled groups in one text are also read, see [Cross-selling](#cross-selling). |
 
 ### Short description
 
@@ -82,9 +82,33 @@ The plugin downloads images in the background through the `low_priority` queue. 
 
 Until the downloads are done, a product may show in the shop without a gallery or with part of it. In our tests 184 images took about one and a half minutes.
 
+#### Image file names
+
+By default an image keeps the file name from its URL, with a short code appended. On the mapping page, the row with the product field **Images** also has an **Image file name template**, for example `{sku}_{name}_{number}`, and a **Separator** (hyphen, underscore or none). Images then get names such as `tsh-11470-w_t-shirt-blue_1`, which helps image search.
+
+| Variable | Value |
+| --- | --- |
+| `{parent_sku}` | SKU of the main product; empty for main products and products without variants. With three levels, this is the top level. |
+| `{sku}` | SKU of the product whose gallery holds the image. |
+| `{name}` | Name of the product in the base language; a variant without its own name uses its main product's. |
+| `{number}` | Number of the image within the product: 1 is the cover, the other images follow in gallery order. |
+| `{property:Color}` | Values of a variant option or property, here of the group "Color". Write the group as it is named on the mapping page (the Shopware property group), case does not matter. Up to three per template. The values are the ones from Plytix; several values of one property are joined, such as `cotton-polyester`. A variant without own properties uses its main product's; main products have no variant option, so that part is left out for them. |
+
+- Names are lowercase; umlauts are transliterated (`ö` becomes `oe`). Characters that are not allowed in file names become the separator, which also joins the words of the name.
+- A variable without a value is left out together with its separator, so a name never starts with a separator or contains two in a row.
+- You may add fixed text, such as `shop-{sku}-{number}`. The template needs at least one variable.
+- Each image is downloaded once and belongs to the first product that names it. Other products that share the image do not rename it, so its name does not change back and forth. Once its product no longer uses it, for example because the image left that gallery, the product was deleted or its SKU disappeared from the feed, the next changed product that has the image takes it over.
+- If another file in the media manager already has the name, a short code is appended.
+- An image is renamed whenever its name would change: after you set or change the template, the next run rewrites all products of the channel and renames their images; later, when a product's name or SKU changes in Plytix, or its images are reordered, which changes the number. A run in which the name stays the same does not rename anything.
+- A new SKU in Plytix creates a new product in Shopware. It takes over the shared images once the old product is gone from the feed.
+- Renaming changes the image URLs. Links to the old URLs outside the shop, for example in a Google Shopping feed, break until that feed is updated. Shopware refreshes cached product pages by itself, but not category pages: once the images are renamed, clear the cache under **Settings > System > Caches & indexes**, or listings show broken images until their cache expires.
+- Clearing the template stops naming new images; renamed images keep their names.
+
 ### Cross-selling
 
 The plugin writes cross-selling only once all products of a run exist. Each product gets one cross-selling of the type product list, named after the setting in the [Import settings](../configuration/settings.md#cross-selling-name). Cross-sellings you create yourself in Shopware are not touched.
+
+The field may also hold labelled groups in one text, such as `Kunden kaufen auch:1151,1361,1021||Als Ergänzung empfehlen:1141`. Groups are separated by `||`, the label ends at the first `:`, SKUs are separated by commas. Each group becomes its own cross-selling, named after its label, in the order of the feed. SKUs without a label, such as the Plytix list or a plain comma list, form the group named after the setting. The plugin recognises the format by itself. A SKU that contains `,`, `:` or `||` is therefore split. A label longer than 255 characters is skipped with its group and reported as `MAPPING_FIELD_INVALID`. If a group disappears from the feed, its cross-selling is deleted in the next run.
 
 Targets must be imported by the same channel. Others are skipped with `CROSS_SELLING_TARGET_UNKNOWN`. If an entry points to the middle level of a three-level hierarchy, the cross-selling points to its main product instead, because middle levels do not exist in Shopware.
 
