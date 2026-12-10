@@ -236,7 +236,7 @@ plugins:
     short:
       de: Führt Kunden mit gezielten Fragen und gewichteten Antworten zum passenden Produkt.
       en: Guides customers to the right product with targeted questions and weighted answers.
-    version: "7.3.0"
+    version: "7.3.1"
     shopware: ">=6.6.0 <6.8.0"
   - id: BuildIT_ShareCart
     category: sales

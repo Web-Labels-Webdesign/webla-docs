@@ -4,6 +4,32 @@ Alle wichtigen Änderungen am Produkt Berater Plugin für Endbenutzer.
 
 ---
 
+# 7.3.1
+
+_Veröffentlicht am 2026-12-09_
+
+**Fehlerbehebungen**
+
+- **Berater reagiert nicht mit Shopware Commercial Multi-Warehouse**: Bei aktivem Multi-Warehouse passierte beim Klick auf „Weiter“ nichts, weil jede Anfrage des Beraters mit einem Serverfehler endete. Der Berater funktioniert jetzt zusammen mit Multi-Warehouse.
+- **„Ist mir egal“-Antworten filterten Produkte aus**: Antworten wie „Ist mir egal“ und „Nicht gefunden“, leere Texteingaben und Antworten mit gelöschtem Hersteller werden jetzt wie eine übersprungene Frage behandelt. Bisher konnten sie bei aktivem „Nicht passende Produkte ausschließen“ alle Produkte entfernen oder den Ausschluss aufheben.
+- **Ergebnisreihenfolge nach Zurück oder Sortieren**: Beim Zurückgehen und beim Sortieren nach Relevanz bleibt die Herstellergewichtung erhalten, und das hervorgehobene Produkt erscheint nicht mehr doppelt.
+- **Zurückgehen nach einem Sprung**: Nach einem Sprung führt die Zurück-Schaltfläche nicht mehr zu Fragen, die der Besucher nie gesehen hat.
+- **Berater ohne Anzahl an Vorschlägen**: Berater ohne Wert für die Anzahl der Vorschläge führen nicht mehr zu einem Fehler; es wird ein Vorschlag angezeigt.
+- **Platzhalter für Fragen in Texten**: Platzhalter funktionieren jetzt auch mit dem in der Administration angezeigten Slug der Frage, z. B. bei Titeln mit Umlauten oder übersetzten Titeln.
+- **Ungültige Anfragen**: Fehlerhafte oder veraltete Anfragen an den Berater (z. B. zu einem gelöschten Berater oder einer gelöschten Frage) erhalten jetzt eine eindeutige Fehlerantwort statt eines Serverfehlers.
+- **Besuchereingaben in Fragetexten**: Eingaben von Besuchern werden in Fragetexten jetzt maskiert und nicht mehr in zwischengespeicherte Seiten eingesetzt. So können die Eingaben eines Besuchers nicht mehr anderen angezeigt werden.
+- Die Beschriftung der Option „Ist mir egal“ in der Administration beschreibt jetzt, was die Option bewirkt.
+
+**Verbesserungen**
+
+- **Schnellere Antworten**: Die Produktliste des Verkaufskanals wird fünf Minuten zwischengespeichert und automatisch aktualisiert, wenn sich Produkte oder dynamische Produktgruppen ändern. Bei 20.000 Produkten dauert eine Antwort etwa 200 ms statt 350 ms.
+- **Schnellere Herstellergewichtung**: Die Herstellerabfrage nutzt den Datenbankindex. Varianten verwenden den vom Hauptprodukt geerbten Hersteller, und geänderte Gewichtungen in der Administration wirken sofort.
+- Im Hintergrund geladene Antworten des Beraters sind für Suchmaschinen mit `noindex, nofollow` gekennzeichnet.
+- Die Storefront-Templates enthalten keine Überschriften mehr, wie vom Shopware Store gefordert.
+- Interne Konfiguration auf das aktuelle Symfony-Format umgestellt (keine funktionalen Änderungen).
+
+---
+
 # 7.3.0
 
 _Veröffentlicht am 2026-10-30_

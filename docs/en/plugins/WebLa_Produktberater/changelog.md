@@ -4,6 +4,32 @@ All notable changes to the Product Advisor Plugin for end users.
 
 ---
 
+# 7.3.1
+
+_Released 2026-12-09_
+
+**Bug Fixes**
+
+- **Advisor not responding with Shopware Commercial Multi-Warehouse**: With Multi-Warehouse active, clicking "Next" did nothing because every advisor request failed with a server error. The advisor now works together with Multi-Warehouse.
+- **"Doesn't matter" answers filtering out products**: "Doesn't matter" and "not found" answers, empty text inputs and answers whose manufacturer was deleted are now treated like a skipped question. Previously, with "Exclude non-matching products" enabled, they could remove all products or switch the exclusion off.
+- **Result order after going back or sorting**: Going back or sorting by relevance keeps the manufacturer weighting and no longer lists the featured product twice.
+- **Going back after a jump**: After a jump, the back button no longer leads to questions the visitor never saw.
+- **Advisor without a number of suggestions**: Advisors without a value for the number of suggestions no longer cause an error; one suggestion is shown.
+- **Question placeholders in texts**: Placeholders now also work with the question slug shown in the administration, e.g. for titles with umlauts or translated titles.
+- **Invalid requests**: Malformed or outdated advisor requests (e.g. for a deleted advisor or question) now receive a clear error response instead of a server error.
+- **Visitor input in question texts**: Visitor input inserted into question texts is now escaped, and it is no longer inserted into cached pages. This prevents one visitor's input from being shown to others.
+- The label of the "Doesn't matter" option in the administration now describes what the option does.
+
+**Improvements**
+
+- **Faster answers**: The product list of the sales channel is cached for five minutes and refreshed automatically when products or dynamic product groups change. With 20,000 products, an answer request takes about 200 ms instead of 350 ms.
+- **Faster manufacturer weighting**: Manufacturer lookups use the database index. Variants use the manufacturer inherited from their parent product, and changed weights in the administration apply immediately.
+- Advisor responses loaded in the background are marked `noindex, nofollow` for search engines.
+- Storefront templates no longer contain headings, as required by the Shopware Store.
+- Internal configuration updated to the current Symfony format (no functional changes).
+
+---
+
 # 7.3.0
 
 _Released 2026-10-30_
