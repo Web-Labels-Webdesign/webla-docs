@@ -4,6 +4,14 @@ All notable changes for end users.
 
 ---
 
+# 5.6.3
+
+_Released 2026-12-11_
+
+**Bug Fixes**
+
+- With "Adjust shipping costs based on net costs" enabled, recalculated shipping costs are now rounded to the currency's rounding setting before the VAT is calculated. Previously, orders could store unrounded shipping costs (for example 8.77245 instead of 8.77), so invoices could show a net total and VAT that were off by one cent. Orders placed before the update are not changed.
+
 # 5.6.2
 
 _Released 2026-11-25_

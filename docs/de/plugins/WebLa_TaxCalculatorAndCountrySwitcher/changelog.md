@@ -4,6 +4,14 @@ Alle wichtigen Änderungen für Endbenutzer.
 
 ---
 
+# 5.6.3
+
+_Veröffentlicht am 2026-12-11_
+
+**Fehlerbehebungen**
+
+- Bei aktiver Einstellung „Versandkosten auf Basis der Nettokosten anpassen“ werden die neu berechneten Versandkosten jetzt auf die Rundungseinstellung der Währung gerundet, bevor die MwSt. berechnet wird. Bisher konnten Bestellungen ungerundete Versandkosten enthalten (z.B. 8,77245 statt 8,77), wodurch Netto-Summe und MwSt. auf Rechnungen um einen Cent abweichen konnten. Bereits bestehende Bestellungen werden nicht geändert.
+
 # 5.6.2
 
 _Veröffentlicht am 2026-11-25_

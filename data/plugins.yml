@@ -330,7 +330,7 @@ plugins:
     short:
       de: Berechnet Steuern und Versandkosten für andere Länder neu und ergänzt einen Länderumschalter im Header.
       en: Recalculates tax and shipping costs for other countries and adds a country switcher to the header.
-    version: "5.6.2"
+    version: "5.6.3"
     shopware: ">=6.6.0 <6.8.0"
     php: ">=8.2"
   - id: WebLa_CurrencyChanger
