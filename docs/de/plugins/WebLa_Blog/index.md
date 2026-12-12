@@ -35,12 +35,13 @@ Vollwertiges Blog-System für Shopware 6.6.4 – 6.7 mit Inline-Content-Builder,
 Erweiterungen → WebLa Blog → Konfiguration:
 
 - **Darstellung**: Akzentfarbe (leer = primäre Theme-Farbe), Schriftart als CSS `font-family` (leer = Theme-Schrift).
+- **Beitragsseite**: Layout (klassisch mit mittigem Einleitungstext oder einheitliche Breite für alle Inhalte), maximale Breite in Pixeln für das Layout „Einheitliche Breite“ (leer = Containerbreite des Themes, Shopware-Standard 1400px; wirkt nach dem Kompilieren des Themes), Position der Kategorie (im Headerbild oder unter Datum und Autor) und Ausrichtung des Buttons „Zurück zur Übersicht“. Die Standardwerte entsprechen der bisherigen Darstellung.
 - **Schriftgrößen – Übersicht**: Überschrift und Teaser der Beitragskarten.
 - **Schriftgrößen – Detailseite**: Headline, Fließtext sowie H2–H6.
 
 Alle Felder sind optional – ein leeres Feld nutzt den jeweiligen Theme-Standard.
 
-Weitere Anleitungen unter [How-to](how-to.md), Versionshistorie im [Changelog](changelog.md).
+Weitere Anleitungen unter [How-to](how-to.md), Hinweise für Theme- und Plugin-Entwickler unter [Storefront-Templates anpassen](template-customization.md), Versionshistorie im [Changelog](changelog.md).
 
 ## Support
 

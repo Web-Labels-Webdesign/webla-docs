@@ -37,13 +37,6 @@ Version 5.x supports Shopware 6.6 and 6.7 from a single codebase through an inte
 4. In the **General Settings** of the sales channel, verify that all desired delivery countries are activated
 5. Test the new country switcher in the storefront topbar — after selecting a country, product prices should be recalculated
 
-## Documentation Contents
-
-- [Configuration Settings](configuration/settings.md) — all available settings explained
-- [Usage Guide](usage/usage.md) — how to use all plugin features
-- [How-To Guide](how_to.md) — data flow and step-by-step workflows
-- [Changelog](changelog.md) — version history and updates
-
 ## Support
 
 For questions or issues, please contact Web Labels Webdesign GmbH through the [Shopware Store](https://store.shopware.com/web-labels-webdesign-gmbh.html).

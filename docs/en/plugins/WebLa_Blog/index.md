@@ -35,12 +35,13 @@ A full blog system for Shopware 6.6.4 – 6.7 with an inline content builder, CM
 Extensions → WebLa Blog → Configuration:
 
 - **Appearance**: accent colour (empty = primary theme colour), font family as CSS `font-family` (empty = theme font).
+- **Post page**: layout (classic with centred intro text, or uniform width for all content), maximum width in pixels for the "uniform width" layout (empty = the theme's container width, Shopware default 1400px; takes effect after the theme has been compiled), category position (in the header image or below date and author) and alignment of the "Back to overview" button. The defaults keep the previous look.
 - **Font sizes – overview**: heading and teaser of the post cards.
 - **Font sizes – detail page**: headline, body text and H2–H6.
 
 All fields are optional – an empty field uses the corresponding theme default.
 
-See [How-to](how-to.md) for guides and the [Changelog](changelog.md) for the version history.
+See [How-to](how-to.md) for guides, [Customising the storefront templates](template-customization.md) for theme and plugin developers and the [Changelog](changelog.md) for the version history.
 
 ## Support
 

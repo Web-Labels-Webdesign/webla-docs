@@ -37,13 +37,6 @@ Version 5.x unterstützt Shopware 6.6 und 6.7 aus einer einzigen Code-Basis übe
 4. In den **Allgemeinen Einstellungen** des Verkaufskanals prüfen, dass alle gewünschten Lieferländer aktiviert sind
 5. Im Storefront den neuen Länderumschalter in der Topbar testen — nach Auswahl eines Landes sollten Produktpreise neu berechnet werden
 
-## Dokumentationsinhalt
-
-- [Konfigurationseinstellungen](configuration/settings.md) — alle verfügbaren Einstellungen erklärt
-- [Nutzungsanleitung](usage/usage.md) — so nutzen Sie alle Plugin-Funktionen
-- [Anleitungen](how_to.md) — Datenfluss und Schritt-für-Schritt-Workflows
-- [Änderungsprotokoll](changelog.md) — Versionshistorie und Updates
-
 ## Support
 
 Bei Fragen oder Problemen kontaktieren Sie bitte Web Labels Webdesign GmbH über den [Shopware Store](https://store.shopware.com/web-labels-webdesign-gmbh.html).
