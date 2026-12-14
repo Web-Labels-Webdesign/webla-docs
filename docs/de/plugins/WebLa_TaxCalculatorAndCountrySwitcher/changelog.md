@@ -4,6 +4,14 @@ Alle wichtigen Änderungen für Endbenutzer.
 
 ---
 
+# 5.6.4
+
+_Veröffentlicht am 2026-12-14_
+
+**Fehlerbehebungen**
+
+- Shopware 6.7: Nach dem Wechsel des Lieferlands im Header oder im mobilen Menü landen Besucher jetzt wieder auf der Seite, auf der sie waren. Bisher konnte die Seite unter der Adresse /_esi/global/header neu laden und nur teilweise dargestellt werden oder eine andere als die aktuelle Seite öffnen.
+
 # 5.6.3
 
 _Veröffentlicht am 2026-12-11_

@@ -41,7 +41,7 @@ Lege in deinem Theme oder Plugin ein Template mit demselben Pfad an, erweitere d
 | `page_webla_blog_detail_builder` | Inline-Content-Builder |
 | `page_webla_blog_detail_cms` | Zugewiesene Erlebniswelt |
 | `page_webla_blog_detail_gallery` | Bildergalerie, mit `…_gallery_title` und `…_gallery_content` |
-| `page_webla_blog_detail_products` | Produkte, mit `…_products_title` und `…_products_item` |
+| `page_webla_blog_detail_products` | Produkte, mit `…_products_title` und `…_products_content` (Raster oder Slider, Einstellung „Darstellung der Produkte“) |
 | `page_webla_blog_detail_back` | Link „Zurück zur Übersicht“ |
 
 ### Beitragskarte: `page/blog/_card.html.twig`
@@ -78,6 +78,8 @@ Jeder Widget-Typ hat ein eigenes Template unter `component/webla-blog/builder/<t
 | `gallery.html.twig` | `component_webla_blog_gallery`, `…_gallery_item`, `…_gallery_item_image` |
 | `faq-items.html.twig` | `component_webla_blog_faq_items`, `…_faq_item`, `…_faq_item_question`, `…_faq_item_answer` |
 | `table.html.twig` | `component_webla_blog_table`, `…_table_head`, `…_table_body`, `…_table_row` |
+| `product-grid.html.twig` | `component_webla_blog_product_grid`, `…_product_grid_item` |
+| `product-slider.html.twig` | `component_webla_blog_product_slider`, `…_product_slider_items`, `…_product_slider_item`, `…_product_slider_controls` |
 | `more-link.html.twig` | `component_webla_blog_more_link` |
 | `empty.html.twig` | `component_webla_blog_empty` |
 

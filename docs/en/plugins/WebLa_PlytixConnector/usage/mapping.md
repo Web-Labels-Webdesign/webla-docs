@@ -62,7 +62,7 @@ These product fields are mapped on the [mapping page](#product-fields). A new ch
 | Images | `Assets` | Image gallery | Downloaded in the background. |
 | Active (status) | `Status` | Active | See [Active (status)](#active-status). |
 | Maximum order quantity | `Maximum Order Quantity` | Maximum order quantity | Must be a whole number above 0. |
-| Cross-selling | `Cross-sell` | Cross-selling | Values in the form `SKU#quantity`; the quantity is ignored. Labelled groups in one text are also read, see [Cross-selling](#cross-selling). |
+| Cross-selling | `Cross-sell` | Cross-selling | Values in the form `SKU#quantity`; the quantity is ignored. Labelled groups in one text are also read, with separators you set, see [Cross-selling](#cross-selling). |
 
 ### Short description
 
@@ -89,6 +89,7 @@ By default an image keeps the file name from its URL, with a short code appended
 | Variable | Value |
 | --- | --- |
 | `{parent_sku}` | SKU of the main product; empty for main products and products without variants. With three levels, this is the top level. |
+| `{main_sku}` | SKU of the main product, like `{parent_sku}`; main products and products without variants use their own SKU, so it is never empty. |
 | `{sku}` | SKU of the product whose gallery holds the image. |
 | `{name}` | Name of the product in the base language; a variant without its own name uses its main product's. |
 | `{number}` | Number of the image within the product: 1 is the cover, the other images follow in gallery order. |
@@ -108,7 +109,15 @@ By default an image keeps the file name from its URL, with a short code appended
 
 The plugin writes cross-selling only once all products of a run exist. Each product gets one cross-selling of the type product list, named after the setting in the [Import settings](../configuration/settings.md#cross-selling-name). Cross-sellings you create yourself in Shopware are not touched.
 
-The field may also hold labelled groups in one text, such as `Kunden kaufen auch:1151,1361,1021||Als Ergänzung empfehlen:1141`. Groups are separated by `||`, the label ends at the first `:`, SKUs are separated by commas. Each group becomes its own cross-selling, named after its label, in the order of the feed. SKUs without a label, such as the Plytix list or a plain comma list, form the group named after the setting. The plugin recognises the format by itself. A SKU that contains `,`, `:` or `||` is therefore split. A label longer than 255 characters is skipped with its group and reported as `MAPPING_FIELD_INVALID`. If a group disappears from the feed, its cross-selling is deleted in the next run.
+The field may also hold labelled groups in one text, such as `Kunden kaufen auch:1151,1361,1021||Als Ergänzung empfehlen:1141`. Each group becomes its own cross-selling, named after its label, in the order of the feed. SKUs without a label, such as the Plytix list or a plain comma list, form the group named after the setting.
+
+The row with the product field **Cross-selling** has three separators. The plugin does not guess them; it splits every text with the separators set here:
+
+- **Separator between groups**, default `||`: splits the text into groups.
+- **Separator after the label**, default `:`: splits each group at its first occurrence into label and SKUs.
+- **Separator between SKUs**, default `,`: splits the SKUs of a group.
+
+If the feed uses another separator, for example `Kunden kaufen auch:1151,1361|Zubehör:1141`, set it here, or the whole text is read as one group and the SKUs around the unknown separator are reported as `CROSS_SELLING_TARGET_UNKNOWN`. Spaces around a separator are ignored, so a space alone cannot be a separator; an empty field uses the default. The separators must differ, and none may contain another. A SKU that contains one of the separators is split. A Plytix list of `SKU#quantity` values keeps working unless a separator is `#` or occurs in its SKUs. A changed separator takes effect with the next run, even if the feed did not change. A label longer than 255 characters is skipped with its group and reported as `MAPPING_FIELD_INVALID`. If a group disappears from the feed, its cross-selling is deleted in the next run.
 
 Targets must be imported by the same channel. Others are skipped with `CROSS_SELLING_TARGET_UNKNOWN`. If an entry points to the middle level of a three-level hierarchy, the cross-selling points to its main product instead, because middle levels do not exist in Shopware.
 
@@ -174,7 +183,7 @@ Plytix labels such as `Option 1 Name - Size` do not work as variant options. In 
 | Selling unit, Basic unit | Number | |
 | Packaging unit, Packaging unit plural, Meta title, Meta description | Text up to 255 characters | Translated field, see below |
 | SEO keywords | Text | Translated field; a list is joined with commas |
-| Search keywords | Text or list | Translated field; each list entry becomes one keyword |
+| Search keywords | Text or list | Translated field; each list entry becomes one keyword. A single text is split at the row's **Separator between keywords**, default `,`. Each keyword may have up to 255 characters. |
 | Release date | Date such as `2026-10-30` | Also accepts a date with time, such as `2026-10-30T10:00:00+02:00` |
 | Free shipping, Highlight product, Clearance sale | Yes/no | `true`/`false`, `yes`/`no`, `1`/`0`, upper or lower case |
 | Tags | Text or list | Each list entry becomes one tag. Tags are found by name, or created. Tags you add by hand to a product are removed on the next write, as long as Tags is mapped. |

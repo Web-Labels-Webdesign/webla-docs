@@ -41,7 +41,7 @@ Create a template with the same path in your theme or plugin, extend the origina
 | `page_webla_blog_detail_builder` | Inline content builder |
 | `page_webla_blog_detail_cms` | Assigned shopping experience |
 | `page_webla_blog_detail_gallery` | Image gallery, with `…_gallery_title` and `…_gallery_content` |
-| `page_webla_blog_detail_products` | Products, with `…_products_title` and `…_products_item` |
+| `page_webla_blog_detail_products` | Products, with `…_products_title` and `…_products_content` (grid or slider, setting "Product display") |
 | `page_webla_blog_detail_back` | "Back to overview" link |
 
 ### Post card: `page/blog/_card.html.twig`
@@ -78,6 +78,8 @@ Every widget type has its own template in `component/webla-blog/builder/<type>.h
 | `gallery.html.twig` | `component_webla_blog_gallery`, `…_gallery_item`, `…_gallery_item_image` |
 | `faq-items.html.twig` | `component_webla_blog_faq_items`, `…_faq_item`, `…_faq_item_question`, `…_faq_item_answer` |
 | `table.html.twig` | `component_webla_blog_table`, `…_table_head`, `…_table_body`, `…_table_row` |
+| `product-grid.html.twig` | `component_webla_blog_product_grid`, `…_product_grid_item` |
+| `product-slider.html.twig` | `component_webla_blog_product_slider`, `…_product_slider_items`, `…_product_slider_item`, `…_product_slider_controls` |
 | `more-link.html.twig` | `component_webla_blog_more_link` |
 | `empty.html.twig` | `component_webla_blog_empty` |
 

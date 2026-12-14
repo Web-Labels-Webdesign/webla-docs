@@ -62,7 +62,7 @@ Diese Produktfelder ordnen Sie auf der [Zuordnungsseite](#produktfelder) zu. Ein
 | Bilder | `Assets` | Bildergalerie | Werden im Hintergrund heruntergeladen. |
 | Aktiv (Status) | `Status` | Aktiv | Siehe [Aktiv (Status)](#aktiv-status). |
 | Maximale Bestellmenge | `Maximum Order Quantity` | Maximale Bestellmenge | Muss eine ganze Zahl größer 0 sein. |
-| Cross-Selling | `Cross-sell` | Cross-Selling | Werte im Format `SKU#Menge`, die Menge wird ignoriert. Benannte Gruppen in einem Text werden ebenfalls gelesen, siehe [Cross-Selling](#cross-selling). |
+| Cross-Selling | `Cross-sell` | Cross-Selling | Werte im Format `SKU#Menge`, die Menge wird ignoriert. Benannte Gruppen in einem Text werden ebenfalls gelesen, mit einstellbaren Trennzeichen, siehe [Cross-Selling](#cross-selling). |
 
 ### Kurzbeschreibung
 
@@ -89,6 +89,7 @@ Standardmäßig behält ein Bild den Dateinamen aus seiner URL, ergänzt um eine
 | Variable | Wert |
 | --- | --- |
 | `{parent_sku}` | SKU des Hauptprodukts; leer bei Hauptprodukten und Produkten ohne Varianten. Bei drei Ebenen ist das die oberste Ebene. |
+| `{main_sku}` | SKU des Hauptprodukts wie `{parent_sku}`; Hauptprodukte und Produkte ohne Varianten nutzen ihre eigene SKU, die Variable ist also nie leer. |
 | `{sku}` | SKU des Produkts, in dessen Galerie das Bild liegt. |
 | `{name}` | Name des Produkts in der Basissprache; eine Variante ohne eigenen Namen nutzt den ihres Hauptprodukts. |
 | `{number}` | Nummer des Bildes im Produkt: 1 ist das Titelbild, die übrigen Bilder folgen in der Reihenfolge der Galerie. |
@@ -108,7 +109,15 @@ Standardmäßig behält ein Bild den Dateinamen aus seiner URL, ergänzt um eine
 
 Das Plugin schreibt Cross-Selling erst, wenn alle Produkte eines Laufs angelegt sind. Pro Produkt entsteht ein Cross-Selling vom Typ Produktliste mit dem Namen aus den [Import-Einstellungen](../configuration/settings.md#name-des-cross-sellings). Cross-Sellings, die Sie selbst in Shopware anlegen, bleiben unberührt.
 
-Das Feld darf auch benannte Gruppen in einem Text enthalten, etwa `Kunden kaufen auch:1151,1361,1021||Als Ergänzung empfehlen:1141`. Gruppen werden mit `||` getrennt, der Name endet am ersten `:`, SKUs werden mit Kommas getrennt. Jede Gruppe wird ein eigenes Cross-Selling mit ihrem Namen, in der Reihenfolge des Feeds. SKUs ohne Namen, etwa die Plytix-Liste oder eine einfache Kommaliste, bilden die Gruppe mit dem Namen aus der Einstellung. Das Plugin erkennt das Format selbst. Eine SKU mit `,`, `:` oder `||` wird deshalb aufgeteilt. Ein Name mit mehr als 255 Zeichen wird mit seiner Gruppe übersprungen und als `MAPPING_FIELD_INVALID` gemeldet. Fehlt eine Gruppe im Feed, wird ihr Cross-Selling beim nächsten Lauf gelöscht.
+Das Feld darf auch benannte Gruppen in einem Text enthalten, etwa `Kunden kaufen auch:1151,1361,1021||Als Ergänzung empfehlen:1141`. Jede Gruppe wird ein eigenes Cross-Selling mit ihrem Namen, in der Reihenfolge des Feeds. SKUs ohne Namen, etwa die Plytix-Liste oder eine einfache Kommaliste, bilden die Gruppe mit dem Namen aus der Einstellung.
+
+Die Zeile mit dem Produktfeld **Cross-Selling** hat drei Trennzeichen. Das Plugin errät sie nicht, sondern teilt jeden Text mit den hier eingestellten Trennzeichen:
+
+- **Trennzeichen zwischen Gruppen**, Standard `||`: teilt den Text in Gruppen.
+- **Trennzeichen nach der Bezeichnung**, Standard `:`: teilt jede Gruppe an der ersten Stelle in Name und SKUs.
+- **Trennzeichen zwischen SKUs**, Standard `,`: teilt die SKUs einer Gruppe.
+
+Nutzt der Feed ein anderes Trennzeichen, etwa `Kunden kaufen auch:1151,1361|Zubehör:1141`, stellen Sie es hier ein. Sonst wird der ganze Text als eine Gruppe gelesen, und die SKUs um das unbekannte Trennzeichen werden als `CROSS_SELLING_TARGET_UNKNOWN` gemeldet. Leerzeichen um ein Trennzeichen werden ignoriert, ein Leerzeichen allein kann also kein Trennzeichen sein; ein leeres Feld nutzt den Standard. Die Trennzeichen müssen sich unterscheiden, und keines darf ein anderes enthalten. Eine SKU, die eines der Trennzeichen enthält, wird aufgeteilt. Eine Plytix-Liste aus `SKU#Menge`-Werten funktioniert weiter, solange kein Trennzeichen `#` ist oder in ihren SKUs vorkommt. Ein geändertes Trennzeichen wirkt beim nächsten Lauf, auch wenn sich der Feed nicht geändert hat. Ein Name mit mehr als 255 Zeichen wird mit seiner Gruppe übersprungen und als `MAPPING_FIELD_INVALID` gemeldet. Fehlt eine Gruppe im Feed, wird ihr Cross-Selling beim nächsten Lauf gelöscht.
 
 Ziele müssen von demselben Channel importiert sein. Andere werden mit `CROSS_SELLING_TARGET_UNKNOWN` übersprungen. Verweist ein Eintrag auf eine Zwischenstufe einer dreistufigen Hierarchie, zeigt das Cross-Selling auf das zugehörige Hauptprodukt, weil Zwischenstufen in Shopware nicht existieren.
 
@@ -174,7 +183,7 @@ Die Labels von Plytix wie `Option 1 Name - Size` taugen nicht als Variantenoptio
 | Verkaufseinheit, Grundeinheit | Zahl | |
 | Verpackungseinheit, Verpackungseinheit-Mehrzahl, Meta-Titel, Meta-Beschreibung | Text bis 255 Zeichen | Übersetztes Feld, siehe unten |
 | Schlüsselwörter | Text | Übersetztes Feld; eine Liste wird mit Kommas verbunden |
-| Such-Schlagwörter | Text oder Liste | Übersetztes Feld; jeder Listeneintrag wird ein Schlagwort |
+| Such-Schlagwörter | Text oder Liste | Übersetztes Feld; jeder Listeneintrag wird ein Schlagwort. Einen einzelnen Text teilt das Plugin am **Trennzeichen zwischen Schlagwörtern** der Zeile, Standard `,`. Jedes Schlagwort darf höchstens 255 Zeichen haben. |
 | Erscheinungsdatum | Datum wie `2026-10-30` | Auch mit Uhrzeit, etwa `2026-10-30T10:00:00+02:00` |
 | Versandkostenfrei, Produkt hervorheben, Abverkauf | Ja/Nein | `true`/`false`, `yes`/`no`, `1`/`0`, Groß- oder Kleinschreibung egal |
 | Tags | Text oder Liste | Jeder Listeneintrag wird ein Tag. Tags werden per Name gefunden oder angelegt. Von Hand zugewiesene Tags entfernt das Plugin beim nächsten Schreiben, solange Tags zugeordnet ist. |

@@ -4,6 +4,31 @@ Alle wichtigen Änderungen am Plytix Connector für Endbenutzer.
 
 ---
 
+# 1.6.0
+
+_Veröffentlicht am 2026-12-14_
+
+**Neue Funktionen**
+
+- **SKU des Hauptprodukts in Bild-Dateinamen**: Die Vorlage für Bild-Dateinamen kennt die neue Variable `{main_sku}`. Sie enthält die SKU des Hauptprodukts wie `{parent_sku}`, Hauptprodukte und Produkte ohne Varianten nutzen aber ihre eigene SKU, die Variable ist also nie leer. Eine Vorlage wie `{main_sku}_{number}` benennt damit die Bilder aller Produkte, während `{parent_sku}` allein Bilder von Produkten ohne Varianten nicht umbenennt.
+
+# 1.5.0
+
+_Veröffentlicht am 2026-12-14_
+
+**Neue Funktionen**
+
+- **Trennzeichen für Cross-Selling**: Auf der Zuordnungsseite hat die Zeile mit dem Produktfeld **Cross-Selling** drei Trennzeichen: zwischen Gruppen (Standard `||`), nach der Bezeichnung (Standard `:`) und zwischen SKUs (Standard `,`). Stellen Sie sie ein, wenn Ihr Feed andere Trennzeichen nutzt, etwa `Kunden kaufen auch:1151;1361|Zubehör:1141`. Die Trennzeichen müssen sich unterscheiden, und keines darf ein anderes enthalten. Ein geändertes Trennzeichen wirkt beim nächsten Lauf, auch wenn sich der Feed nicht geändert hat.
+- **Trennzeichen für Such-Schlagwörter**: Die Zeile mit dem Produktfeld **Such-Schlagwörter** hat ein **Trennzeichen zwischen Schlagwörtern**, Standard `,`. Ein einzelner Text aus dem Feed wird in ein Such-Schlagwort pro Teil aufgeteilt; eine Liste aus Plytix bleibt, wie sie ist.
+
+**Fehlerbehebungen**
+
+- **Lange Texte mit Such-Schlagwörtern**: Ein Text mit mehreren durch Kommas getrennten Schlagwörtern und insgesamt mehr als 255 Zeichen wurde mit `MAPPING_FIELD_INVALID` abgelehnt und nicht importiert. Er wird jetzt in einzelne Schlagwörter aufgeteilt; gemeldet wird nur noch ein einzelnes Schlagwort über 255 Zeichen.
+
+**Verbesserungen**
+
+- **Einmaliges Neuschreiben nach dem Update**: Der erste Lauf nach dem Update schreibt alle Produkte jedes Channels einmal neu, auch wenn sich der Feed nicht geändert hat. Ein Text mit Kommas in den Such-Schlagwörtern wird jetzt zu mehreren Schlagwörtern statt zu einem.
+
 # 1.4.0
 
 _Veröffentlicht am 2026-12-10_

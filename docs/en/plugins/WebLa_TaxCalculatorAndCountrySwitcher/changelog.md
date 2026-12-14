@@ -4,6 +4,14 @@ All notable changes for end users.
 
 ---
 
+# 5.6.4
+
+_Released 2026-12-14_
+
+**Bug Fixes**
+
+- Shopware 6.7: after changing the delivery country in the header or the mobile menu, visitors now return to the page they were on. Previously the page could reload at the address /_esi/global/header and show only part of the page, or open a different page than the current one.
+
 # 5.6.3
 
 _Released 2026-12-11_

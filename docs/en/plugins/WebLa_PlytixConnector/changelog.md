@@ -4,6 +4,31 @@ All notable changes to the Plytix Connector for end users.
 
 ---
 
+# 1.6.0
+
+_Released 2026-12-14_
+
+**New Features**
+
+- **Main product SKU in image file names**: The image file name template has the new variable `{main_sku}`. It is the SKU of the main product, like `{parent_sku}`, but main products and products without variants use their own SKU, so it is never empty. A template such as `{main_sku}_{number}` thus names the images of every product, while `{parent_sku}` alone leaves images of products without variants unrenamed.
+
+# 1.5.0
+
+_Released 2026-12-14_
+
+**New Features**
+
+- **Cross-selling separators**: On the mapping page, the row with the product field **Cross-selling** has three separators: between groups (default `||`), after the label (default `:`) and between SKUs (default `,`). Set them if your feed uses other separators, for example `Customers also bought:1151;1361|Accessories:1141`. The separators must differ, and none may contain another. A changed separator takes effect with the next run, even if the feed did not change.
+- **Search keyword separator**: The row with the product field **Search keywords** has a **Separator between keywords**, default `,`. A single text from the feed is split into one search keyword per part; a list from Plytix stays as it is.
+
+**Bug Fixes**
+
+- **Long search keyword texts**: A search keyword text with several comma-separated keywords and more than 255 characters in total was rejected with `MAPPING_FIELD_INVALID` and not imported. It is now split into single keywords; only a single keyword over 255 characters is still reported.
+
+**Improvements**
+
+- **One-time rewrite after the update**: The first run after the update rewrites all products of every channel once, even if the feed did not change. A search keyword text with commas now becomes several keywords instead of one.
+
 # 1.4.0
 
 _Released 2026-12-10_
