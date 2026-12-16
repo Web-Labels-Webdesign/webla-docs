@@ -4,6 +4,30 @@ All notable changes to WebLa Blog for end users.
 
 ---
 
+# 1.2.0
+
+_Released 2026-12-15_
+
+**New Features**
+
+- Posts and categories can be duplicated: in the list via **Duplicate** in the context menu, in the detail view via **Save and duplicate**. The copy opens right away, is inactive at first and gets its slug from the final title or name on the next save. Posts are copied with all content, images, gallery, categories, products, sales channels and translations; for categories the assigned posts are not carried over.
+- The matching products below a post can now be shown as a grid (as before) or as a slider. New settings in the **Post page** card: **Product display**, **Product slider autoplay** (every 5 seconds, pauses on hover) and **Minimum width per product box in px** (empty = 230 px).
+- New post page settings: **Post page layout** (classic or uniform width), **Maximum width in px**, **Category position** (in the header image or below date and author) and **"Back to overview" alignment**. The defaults keep the previous look.
+
+**Improvements**
+
+- The image gallery on the post page now has a heading and is only shown when at least one image is set.
+- Post cards in the overview show date and author; the slider and the news portal show the author.
+- Headings without a configured font size now use the theme's heading styles. Configured sizes get a matching line height and scale down on small screens; long words in headings wrap.
+- The separator between date and author is only shown when both exist.
+- All storefront templates are split into Twig blocks, so themes and plugins can override single sections. Existing block names and template paths are unchanged.
+
+**Bug Fixes**
+
+- Fixed: on Shopware 6.6 the teaser and meta description of posts and the description and meta description of categories were not saved.
+
+---
+
 # 1.1.0
 
 _Released 2026-11-25_

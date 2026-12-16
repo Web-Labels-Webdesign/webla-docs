@@ -4,6 +4,23 @@ Alle wichtigen Änderungen am Plytix Connector für Endbenutzer.
 
 ---
 
+# 1.7.0
+
+_Veröffentlicht am 2026-12-15_
+
+**Neue Funktionen**
+
+- **Vorhandene Cross-Sellings mit gleichem Namen**: Die Import-Einstellungen haben die neue Auswahl **Vorhandenes Cross-Selling mit gleichem Namen**. Hat ein Produkt schon ein in Shopware angelegtes Cross-Selling mit dem Namen einer Cross-Selling-Gruppe aus dem Feed, legt das Plugin kein zweites mehr daneben an. **Produkte ersetzen** (Standard) gibt dem vorhandenen Cross-Selling genau die Produkte aus Plytix; **Fehlende Produkte ergänzen** hängt die fehlenden an und behält die von Hand zugewiesenen Produkte; **Unverändert lassen** fasst es nicht an. Name, Position, Aktiv-Status und Anzeigeeinstellungen wie Sortierung und Limit bleiben, wie Sie sie eingestellt haben. Cross-Sellings mit dynamischer Produktgruppe bleiben immer unverändert.
+- **Event für beendete Läufe**: Andere Plugins können auf das Ende eines Synchronisationslaufs reagieren. Das Plugin löst `WebLa\PlytixConnector\Run\SyncRunFinishedEvent` einmal pro Lauf aus, ob er abgeschlossen, fehlgeschlagen, übersprungen oder abgebrochen wurde, mit Lauf, Channel, Status, Auslöser und Zählern.
+
+**Fehlerbehebungen**
+
+- **Doppelte Cross-Sellings**: Cross-Sellings, die das Plugin neben einem gleichnamigen, von Ihnen angelegten Cross-Selling erstellt hat, werden beim nächsten Lauf gelöscht, der nicht übersprungen wird. Hat sich der Feed nicht geändert, starten Sie einen Lauf mit `--force` über die Kommandozeile, um sie sofort aufzuräumen.
+
+**Verbesserungen**
+
+- **Bestehende Shops**: Mit dem Standard **Produkte ersetzen** werden von Hand zugewiesene Produkte eines Cross-Sellings mit dem Namen einer Feed-Gruppe beim nächsten Lauf durch die Produkte aus Plytix ersetzt. Wählen Sie vor diesem Lauf **Fehlende Produkte ergänzen** oder **Unverändert lassen**, wenn Sie sie behalten möchten. Die Wahl einer dieser Optionen schreibt alle Produkte des Channels einmal neu.
+
 # 1.6.0
 
 _Veröffentlicht am 2026-12-14_

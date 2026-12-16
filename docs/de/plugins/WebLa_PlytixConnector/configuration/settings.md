@@ -162,6 +162,26 @@ Für jedes Produkt mit Cross-Selling-Angaben im Feed legt das Plugin ein Cross-S
 
 **Anwendungsbeispiel**: In einem deutschsprachigen Shop tragen Sie „Passend dazu“ ein.
 
+### Vorhandenes Cross-Selling mit gleichem Namen
+
+| Eigenschaft      | Wert                                                                    |
+| ---------------- | ----------------------------------------------------------------------- |
+| **Typ**          | Auswahl: Produkte ersetzen, Fehlende Produkte ergänzen, Unverändert lassen |
+| **Standard**     | Produkte ersetzen                                                       |
+| **Erforderlich** | Nein                                                                    |
+
+Legt fest, was passiert, wenn ein Produkt schon ein Cross-Selling hat, das Sie in Shopware angelegt haben, mit demselben Namen wie eine Cross-Selling-Gruppe aus dem Feed. Das Plugin legt dann nie ein zweites Cross-Selling dieses Namens an; ein früher von ihm angelegtes wird beim nächsten Lauf gelöscht. Verglichen wird der Name in der Standardsprache des Systems, ohne Groß- und Kleinschreibung und ohne Leerzeichen am Rand.
+
+- **Produkte ersetzen**: Das vorhandene Cross-Selling erhält genau die Produkte aus Plytix, in der Reihenfolge des Feeds. Von Hand zugewiesene Produkte werden entfernt.
+- **Fehlende Produkte ergänzen**: Fehlende Produkte aus Plytix werden am Ende angehängt. Von Hand zugewiesene Produkte bleiben, wo sie sind. Ein vom Plugin ergänztes Produkt wird wieder entfernt, sobald Plytix es nicht mehr aufführt.
+- **Unverändert lassen**: Das vorhandene Cross-Selling bleibt, wie es ist, und das Plugin schreibt für diese Gruppe nichts.
+
+In jedem Modus ändern sich nur die zugewiesenen Produkte. Name, Position, Aktiv-Status und Anzeigeeinstellungen wie Sortierung und Limit bleiben, wie Sie sie eingestellt haben. Ein Cross-Selling mit dynamischer Produktgruppe hat keine zugewiesenen Produkte und bleibt immer unverändert. Verschwindet die Gruppe später aus dem Feed oder benennen Sie das Cross-Selling um, werden bei **Produkte ersetzen** und **Fehlende Produkte ergänzen** die vom Plugin zugewiesenen Produkte entfernt; Ihre bleiben. Davon abgesehen bleiben Cross-Sellings, deren Name zu keiner Gruppe im Feed passt, unberührt.
+
+Eine geänderte Auswahl greift beim nächsten Lauf. Hat sich der Feed seit dem letzten Import nicht geändert, wird dieser Lauf übersprungen. Um Cross-Sellings aufzuräumen, die vor dieser Einstellung doppelt angelegt wurden, starten Sie einen Lauf mit `--force`, siehe [Kommandozeile](../usage/usage.md#kommandozeile).
+
+**Anwendungsbeispiel**: Sie pflegen „Kunden kaufen auch“ von Hand und möchten, dass Plytix es aktuell hält: Wählen Sie **Produkte ersetzen**. Sie möchten Ihre eigene Auswahl behalten und nur erweitern: Wählen Sie **Fehlende Produkte ergänzen**.
+
 ### Preise sind Bruttopreise
 
 | Eigenschaft      | Wert     |

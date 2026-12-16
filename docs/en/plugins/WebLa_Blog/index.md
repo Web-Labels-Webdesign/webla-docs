@@ -11,8 +11,9 @@ A full blog system for Shopware 6.6.4 – 6.7 with an inline content builder, CM
 - **Matching products** per post (manual selection, product stream or category), as a grid or a slider.
 - **Sales-channel assignment** for posts and categories (empty = all channels).
 - **SEO**: native, language-aware SEO URLs, automatic (re)generation and redirects on slug changes, sitemap integration, JSON-LD (BlogPosting, BreadcrumbList, CollectionPage) and canonical URLs.
-- **Administration**: dedicated modules for posts and categories, modelled on the product list/detail.
-- **Theming**: configurable accent colour, font family and font sizes, otherwise theme values.
+- **Administration**: dedicated modules for posts and categories, modelled on the product list/detail. Posts and categories can be duplicated.
+- **Configurable post page**: layout, maximum width, category position and alignment of the "Back to overview" button.
+- **Theming**: configurable accent colour, font family and font sizes, otherwise theme values. All storefront templates are split into Twig blocks, so themes can override single sections.
 
 ## Requirements
 

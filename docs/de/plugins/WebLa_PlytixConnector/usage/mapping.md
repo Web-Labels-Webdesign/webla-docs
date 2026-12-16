@@ -107,7 +107,7 @@ Standardmäßig behält ein Bild den Dateinamen aus seiner URL, ergänzt um eine
 
 ### Cross-Selling
 
-Das Plugin schreibt Cross-Selling erst, wenn alle Produkte eines Laufs angelegt sind. Pro Produkt entsteht ein Cross-Selling vom Typ Produktliste mit dem Namen aus den [Import-Einstellungen](../configuration/settings.md#name-des-cross-sellings). Cross-Sellings, die Sie selbst in Shopware anlegen, bleiben unberührt.
+Das Plugin schreibt Cross-Selling erst, wenn alle Produkte eines Laufs angelegt sind. Pro Produkt entsteht ein Cross-Selling vom Typ Produktliste mit dem Namen aus den [Import-Einstellungen](../configuration/settings.md#name-des-cross-sellings). Hat das Produkt schon ein Cross-Selling dieses Namens, das Sie in Shopware angelegt haben, nutzt das Plugin stattdessen dieses, wie es die Einstellung [Vorhandenes Cross-Selling mit gleichem Namen](../configuration/settings.md#vorhandenes-cross-selling-mit-gleichem-namen) festlegt. Andere Cross-Sellings, die Sie selbst anlegen, bleiben unberührt.
 
 Das Feld darf auch benannte Gruppen in einem Text enthalten, etwa `Kunden kaufen auch:1151,1361,1021||Als Ergänzung empfehlen:1141`. Jede Gruppe wird ein eigenes Cross-Selling mit ihrem Namen, in der Reihenfolge des Feeds. SKUs ohne Namen, etwa die Plytix-Liste oder eine einfache Kommaliste, bilden die Gruppe mit dem Namen aus der Einstellung.
 

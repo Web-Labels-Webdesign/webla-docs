@@ -162,6 +162,26 @@ For every product with cross-selling data in the feed, the plugin creates one cr
 
 **Example**: In a German shop, enter "Passend dazu".
 
+### Existing cross-selling of the same name
+
+| Property     | Value                                                         |
+| ------------ | ------------------------------------------------------------- |
+| **Type**     | Selection: Replace products, Add missing products, Leave unchanged |
+| **Default**  | Replace products                                              |
+| **Required** | No                                                            |
+
+Decides what happens when a product already has a cross-selling you created in Shopware, with the same name as a cross-selling group from the feed. The plugin then never creates a second cross-selling of that name; one it created earlier is deleted in the next run. Names are compared in the system default language, ignoring case and surrounding spaces.
+
+- **Replace products**: the existing cross-selling gets exactly the products from Plytix, in the feed's order. Products you assigned by hand are removed.
+- **Add missing products**: products from Plytix that are missing are appended at the end. Products you assigned by hand stay where they are. A product the plugin added is removed again once Plytix no longer lists it.
+- **Leave unchanged**: the existing cross-selling stays as it is, and the plugin writes nothing for that group.
+
+In every mode, only the assigned products change. Name, position, active state and display settings such as sorting and limit stay as you set them. A cross-selling with a dynamic product group has no assigned products and is always left unchanged. If the group later disappears from the feed, or you rename the cross-selling, the products the plugin assigned are removed with **Replace products** and **Add missing products**; yours stay. Apart from that, cross-sellings with a name that matches no group in the feed are not touched.
+
+A changed selection takes effect with the next run. If the feed did not change since the last import, that run is skipped. To clean up cross-sellings that were duplicated before this setting existed, start a run with `--force`, see [Command line](../usage/usage.md#command-line).
+
+**Example**: You maintain "Kunden kaufen auch" by hand and want Plytix to keep it up to date: choose **Replace products**. You want to keep your own picks and only extend them: choose **Add missing products**.
+
 ### Prices are gross
 
 | Property     | Value  |

@@ -11,8 +11,9 @@ Vollwertiges Blog-System für Shopware 6.6.4 – 6.7 mit Inline-Content-Builder,
 - **Passende Produkte** je Beitrag (manuelle Auswahl, dynamische Produktgruppe/Product-Stream oder Kategorie), als Raster oder Slider.
 - **Verkaufskanal-Zuordnung** für Beiträge und Kategorien (leer = alle Kanäle).
 - **SEO**: native, sprachabhängige SEO-URLs, automatische (Neu-)Generierung und Weiterleitungen bei Slug-Änderungen, Sitemap-Integration, JSON-LD (BlogPosting, BreadcrumbList, CollectionPage) und Canonical-URLs.
-- **Administration**: eigene Module für Beiträge und Kategorien, an Produktliste/-detail angelehnt.
-- **Theming**: Akzentfarbe, Schriftart und Schriftgrößen konfigurierbar, sonst Theme-Werte.
+- **Administration**: eigene Module für Beiträge und Kategorien, an Produktliste/-detail angelehnt. Beiträge und Kategorien lassen sich duplizieren.
+- **Beitragsseite einstellbar**: Layout, maximale Breite, Position der Kategorie und Ausrichtung des Buttons „Zurück zur Übersicht“.
+- **Theming**: Akzentfarbe, Schriftart und Schriftgrößen konfigurierbar, sonst Theme-Werte. Alle Storefront-Templates sind in Twig-Blöcke aufgeteilt, sodass Themes einzelne Bereiche überschreiben können.
 
 ## Anforderungen
 

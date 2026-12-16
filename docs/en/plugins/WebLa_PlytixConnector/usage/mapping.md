@@ -107,7 +107,7 @@ By default an image keeps the file name from its URL, with a short code appended
 
 ### Cross-selling
 
-The plugin writes cross-selling only once all products of a run exist. Each product gets one cross-selling of the type product list, named after the setting in the [Import settings](../configuration/settings.md#cross-selling-name). Cross-sellings you create yourself in Shopware are not touched.
+The plugin writes cross-selling only once all products of a run exist. Each product gets one cross-selling of the type product list, named after the setting in the [Import settings](../configuration/settings.md#cross-selling-name). If the product already has a cross-selling of that name that you created in Shopware, the plugin uses it instead, as the setting [Existing cross-selling of the same name](../configuration/settings.md#existing-cross-selling-of-the-same-name) says. Other cross-sellings you create yourself are not touched.
 
 The field may also hold labelled groups in one text, such as `Kunden kaufen auch:1151,1361,1021||Als Ergänzung empfehlen:1141`. Each group becomes its own cross-selling, named after its label, in the order of the feed. SKUs without a label, such as the Plytix list or a plain comma list, form the group named after the setting.
 

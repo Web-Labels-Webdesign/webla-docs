@@ -4,6 +4,30 @@ Alle wesentlichen Änderungen an WebLa Blog für Endanwender.
 
 ---
 
+# 1.2.0
+
+_Veröffentlicht am 2026-12-15_
+
+**Neue Funktionen**
+
+- Beiträge und Kategorien lassen sich duplizieren: in der Liste über **Duplizieren** im Kontextmenü, in der Detailansicht über **Speichern und duplizieren**. Die Kopie öffnet sich direkt, ist zunächst inaktiv und erhält ihren Slug beim nächsten Speichern aus dem endgültigen Titel bzw. Namen. Beiträge werden mit allen Inhalten, Bildern, Galerie, Kategorien, Produkten, Verkaufskanälen und Übersetzungen kopiert; bei Kategorien werden die zugeordneten Beiträge nicht übernommen.
+- Die passenden Produkte unter einem Beitrag können jetzt als Raster (wie bisher) oder als Slider erscheinen. Neue Einstellungen in der Karte **Beitragsseite**: **Darstellung der Produkte**, **Produkt-Slider automatisch weiterblättern** (alle 5 Sekunden, hält beim Darüberfahren an) und **Mindestbreite pro Produktbox in px** (leer = 230 px).
+- Neue Einstellungen für die Beitragsseite: **Layout** (klassisch oder einheitliche Breite), **Maximale Breite in px**, **Position der Kategorie** (im Headerbild oder unter Datum und Autor) und **Ausrichtung „Zurück zur Übersicht“**. Die Standardwerte entsprechen der bisherigen Darstellung.
+
+**Verbesserungen**
+
+- Die Bildergalerie auf der Beitragsseite hat jetzt eine Überschrift und erscheint nur, wenn mindestens ein Bild hinterlegt ist.
+- Beitragskarten in der Übersicht zeigen Datum und Autor; Slider und News-Portal zeigen den Autor.
+- Überschriften ohne eigene Schriftgröße übernehmen jetzt die Überschriften-Stile des Themes. Gesetzte Größen erhalten eine passende Zeilenhöhe und werden auf kleinen Bildschirmen verkleinert; lange Wörter in Überschriften brechen um.
+- Der Trenner zwischen Datum und Autor erscheint nur noch, wenn beides vorhanden ist.
+- Alle Storefront-Templates sind in Twig-Blöcke aufgeteilt, sodass Themes und Plugins einzelne Bereiche überschreiben können. Bestehende Blocknamen und Template-Pfade bleiben gleich.
+
+**Fehlerbehebungen**
+
+- Behoben: Unter Shopware 6.6 wurden Teaser und Meta-Beschreibung von Beiträgen sowie Beschreibung und Meta-Beschreibung von Kategorien nicht gespeichert.
+
+---
+
 # 1.1.0
 
 _Veröffentlicht am 2026-11-25_

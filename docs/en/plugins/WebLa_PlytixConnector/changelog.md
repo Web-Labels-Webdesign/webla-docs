@@ -4,6 +4,23 @@ All notable changes to the Plytix Connector for end users.
 
 ---
 
+# 1.7.0
+
+_Released 2026-12-15_
+
+**New Features**
+
+- **Existing cross-sellings of the same name**: The import settings have the new selection **Existing cross-selling of the same name**. If a product already has a cross-selling you created in Shopware with the name of a cross-selling group from the feed, the plugin no longer creates a second one next to it. **Replace products** (default) gives the existing cross-selling exactly the products from Plytix; **Add missing products** appends the missing ones and keeps the products you assigned by hand; **Leave unchanged** does not touch it. Name, position, active state and display settings such as sorting and limit stay as you set them. Cross-sellings with a dynamic product group are always left unchanged.
+- **Event for finished runs**: Other plugins can react to the end of a sync run. The plugin dispatches `WebLa\PlytixConnector\Run\SyncRunFinishedEvent` once per run, whether it completed, failed, was skipped or was aborted, with the run, channel, status, trigger and counters.
+
+**Bug Fixes**
+
+- **Duplicate cross-sellings**: Cross-sellings the plugin created next to one of the same name that you had set up yourself are deleted with the next run that is not skipped. If the feed did not change, start a run with `--force` on the command line to clean them up at once.
+
+**Improvements**
+
+- **Existing shops**: With the default **Replace products**, products you assigned by hand to a cross-selling with the name of a feed group are replaced with the products from Plytix in the next run. Choose **Add missing products** or **Leave unchanged** before that run if you want to keep them. Choosing one of these rewrites all products of the channel once.
+
 # 1.6.0
 
 _Released 2026-12-14_

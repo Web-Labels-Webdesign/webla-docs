@@ -63,7 +63,7 @@ plugins:
     short:
       de: Vollwertiger Blog mit Kategorien, Content-Builder, CMS-Bausteinen, Produkt-Slider und SEO-URLs.
       en: Full blog with categories, content builder, CMS blocks, product slider and SEO URLs.
-    version: "1.1.0"
+    version: "1.2.0"
     shopware: ">=6.6.0 <6.8.0"
   - id: WebLa_PropertyNotes
     category: content
@@ -506,7 +506,7 @@ plugins:
     short:
       de: Synchronisiert Produkte, Varianten, Kategorien, Medien und Cross-Selling aus Plytix nach Shopware.
       en: Syncs products, variants, categories, media and cross-selling from Plytix to Shopware.
-    version: "1.6.0"
+    version: "1.7.0"
     shopware: ">= 6.5.7 < 6.8.0"
   - id: WebLa_RepeaterField
     category: admin
