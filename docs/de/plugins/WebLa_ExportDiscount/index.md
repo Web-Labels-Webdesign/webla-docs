@@ -33,15 +33,8 @@ Das Plugin unterstützt sowohl globale Rabatte (prozentual oder absolut) als auc
 3. Öffnen Sie Ihren Produktexport unter **Verkaufskanäle → [Ihr Export-Kanal] → Produktvergleich**
 4. Konfigurieren Sie Rabatttyp und Rabattwert im Abschnitt unterhalb des Dynamischen Produkt-Streams
 5. Passen Sie Ihr Export-Template an:
-   - Fügen Sie `'source': export.id` zu Ihren Produkt-URLs hinzu
+   - Hängen Sie den `source`-Parameter an Ihre Produkt-URLs an (siehe [Nutzungsanleitung](usage/usage.md))
    - Nutzen Sie `product.extensions.discount['discount'].last` für den Sale-Preis
-
-## Dokumentationsinhalt
-
-- [Konfigurationseinstellungen](configuration/settings.md) - Alle verfügbaren Einstellungen erklärt
-- [Nutzungsanleitung](usage/usage.md) - So nutzen Sie alle Plugin-Funktionen
-- [Anleitungen](how_to.md) - Schritt-für-Schritt-Workflows
-- [Änderungsprotokoll](changelog.md) - Versionshistorie und Updates
 
 ## Support
 

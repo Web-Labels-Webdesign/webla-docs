@@ -58,37 +58,32 @@ Um die rabattierten Preise im Export-Feed anzuzeigen, müssen Sie Ihr Export-Tem
 
 **Für die Produkt-URL mit Tracking-Parameter:**
 
-Die URL muss den `source`-Parameter enthalten. Dieser wird direkt in die `seoUrl`-Funktion integriert:
+Die URL muss den `source`-Parameter enthalten. Hängen Sie ihn direkt hinter der `seoUrl`-Funktion an:
 
-{% raw %}
 ```twig
-{{ seoUrl('frontend.detail.page', {'productId': product.id, 'source': export.id}) }}
+{{ seoUrl('frontend.detail.page', {'productId': product.id}) }}?source={{ export.id }}
 ```
-{% endraw %}
 
 Der `source`-Parameter ist entscheidend - er enthält die Export-ID und ermöglicht dem Plugin zu erkennen, von welchem Feed der Besucher kommt.
 
 **Für den rabattierten Preis (Sale Price):**
 
-{% raw %}
 ```twig
 {% if 'discount' in product.extensions|keys %}
     {% set newPrice = product.extensions.discount['discount'].last %}
     {{ newPrice.unitPrice|number_format(context.currency.itemRounding.decimals, '.', '') }} {{ context.currency.isoCode }}
 {% endif %}
 ```
-{% endraw %}
 
 ### Beispiel: Google Shopping Feed
 
 Fügen Sie folgenden Code in den **Product Row** Bereich Ihres Templates ein:
 
-{% raw %}
 ```xml
 <item>
     <g:id>{{ product.productNumber }}</g:id>
     <g:title><![CDATA[{{ product.translated.name }}]]></g:title>
-    <g:link>{{ seoUrl('frontend.detail.page', {'productId': product.id, 'source': export.id}) }}</g:link>
+    <g:link>{{ seoUrl('frontend.detail.page', {'productId': product.id}) }}?source={{ export.id }}</g:link>
     <g:price>{{ product.calculatedPrice.unitPrice|number_format(context.currency.itemRounding.decimals, '.', '') }} {{ context.currency.isoCode }}</g:price>
     {% if 'discount' in product.extensions|keys %}
     {% set newPrice = product.extensions.discount['discount'].last %}
@@ -96,11 +91,10 @@ Fügen Sie folgenden Code in den **Product Row** Bereich Ihres Templates ein:
     {% endif %}
 </item>
 ```
-{% endraw %}
 
 ### Tipps & Best Practices
 
-- Der `source`-Parameter muss als Teil der `seoUrl`-Parameter übergeben werden, nicht als Query-String
+- Hängen Sie `source` hinter der `seoUrl`-Funktion an, nicht als deren Parameter. Sonst schreibt Shopware statt der SEO-URL die `/detail/...`-URL in den Feed, die weiterleitet
 - Testen Sie Ihren Feed nach Änderungen mit dem Shopware Feed-Preview
 - Bei Google Shopping wird der `g:price` als Originalpreis und `g:sale_price` als rabattierter Preis angezeigt
 - Nutzen Sie `context.currency.itemRounding.decimals` für korrekte Dezimalstellen
@@ -224,7 +218,7 @@ Die Preisanzeige nutzt die Standard-Shopware-Preisdarstellung. Anpassungen erfol
 
 1. **Fehlender source-Parameter in der URL**
    - Prüfen Sie, ob die URL den `source`-Parameter enthält
-   - Der Parameter wird über die seoUrl-Funktion gesetzt: `{'productId': product.id, 'source': export.id}`
+   - Der Parameter wird hinter der seoUrl-Funktion angehängt (siehe Beispiel oben)
    - Prüfen Sie Ihr Export-Template auf korrekte URL-Generierung
 
 2. **Session existiert nicht**

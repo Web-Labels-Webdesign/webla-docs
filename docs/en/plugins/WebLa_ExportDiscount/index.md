@@ -33,15 +33,8 @@ The plugin supports both global discounts (percentage or absolute) and individua
 3. Open your product export in **Sales Channels → [Your Export Channel] → Product Comparison**
 4. Configure the discount type and discount value in the section below the Dynamic Product Stream
 5. Adjust your export template:
-   - Add `'source': export.id` to your product URLs
+   - Append the `source` parameter to your product URLs (see [Usage Guide](usage/usage.md))
    - Use `product.extensions.discount['discount'].last` for the sale price
-
-## Documentation Contents
-
-- [Configuration Settings](configuration/settings.md) - All available settings explained
-- [Usage Guide](usage/usage.md) - How to use all plugin features
-- [How-To Guide](how_to.md) - Step-by-step workflows
-- [Changelog](changelog.md) - Version history and updates
 
 ## Support
 

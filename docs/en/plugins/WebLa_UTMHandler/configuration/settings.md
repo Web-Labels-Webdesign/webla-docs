@@ -36,6 +36,25 @@ This document describes all available settings for UTM Source - Marketing Parame
 
 ---
 
+### Cookie lifetime (days)
+
+| Property     | Value             |
+| ------------ | ----------------- |
+| **Type**     | Number (1 to 400) |
+| **Default**  | 30                |
+| **Required** | No                |
+
+**Description**: Specifies how long the first contact (referrer and URL parameters) is kept in the `webla_utm_param` cookie for a later order. The setting can be configured per sales channel.
+
+**Limitations**:
+
+- A change only applies to newly set cookies. Existing cookies keep their lifetime.
+- Shopware asks for cookie consent again after 30 days. If the customer accepts again, the first contact is kept and the lifetime starts over. If the customer declines, the cookie is deleted.
+- From Shopware 6.7.3, changing this setting asks all visitors for cookie consent again, because the cookie configuration changes. The cookie is deleted until they accept again.
+- Browsers may shorten the lifetime: Safari to 7 days at most, Chrome to 400 days.
+
+---
+
 ### Clean session table entries older than (days)
 
 | Property     | Value  |
@@ -64,7 +83,7 @@ The plugin automatically registers a cookie in the "Statistical" category of the
 
 | Cookie Name       | Category    | Validity |
 | ----------------- | ----------- | -------- |
-| `webla_utm_param` | Statistical | 30 days  |
+| `webla_utm_param` | Statistical | 30 days (configurable) |
 
 **Important**: The cookie is only set when the customer accepts statistical cookies via the cookie banner. If declined, data is initially kept in the browser's session storage and synchronized only upon renewed consent.
 
@@ -91,4 +110,5 @@ The plugin automatically registers a cookie in the "Statistical" category of the
 | Setting                                | Recommended Value |
 | -------------------------------------- | ----------------- |
 | Record referrer without cookie         | Enabled           |
+| Cookie lifetime (days)                 | 90                |
 | Clean session table entries (days)     | 60                |

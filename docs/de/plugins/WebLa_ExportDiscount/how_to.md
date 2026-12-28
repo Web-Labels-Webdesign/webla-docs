@@ -51,21 +51,17 @@ Preissuchmaschine → Feed-URL mit source-Parameter → Shop erkennt Quelle → 
 
 3. **Export-Template anpassen**
    - Scrollen Sie zum Bereich **Template**
-   - Passen Sie die Produkt-URL an (der `source`-Parameter wird in die seoUrl-Funktion integriert):
-     {% raw %}
+   - Passen Sie die Produkt-URL an (der `source`-Parameter wird hinter der seoUrl-Funktion angehängt):
      ```twig
-     {{ seoUrl('frontend.detail.page', {'productId': product.id, 'source': export.id}) }}
+     {{ seoUrl('frontend.detail.page', {'productId': product.id}) }}?source={{ export.id }}
      ```
-     {% endraw %}
    - Fügen Sie den Sale-Preis hinzu:
-     {% raw %}
      ```twig
      {% if 'discount' in product.extensions|keys %}
          {% set newPrice = product.extensions.discount['discount'].last %}
          {{ newPrice.unitPrice|number_format(context.currency.itemRounding.decimals, '.', '') }} {{ context.currency.isoCode }}
      {% endif %}
      ```
-     {% endraw %}
 
 4. **Feed testen**
    - Klicken Sie auf **Vorschau anzeigen** am Ende der Seite
@@ -99,13 +95,12 @@ Preissuchmaschine → Feed-URL mit source-Parameter → Shop erkennt Quelle → 
    - Scrollen Sie zum **Template**-Bereich
    - Verwenden Sie folgendes Body-Template:
 
-{% raw %}
 ```xml
 <item>
 <g:id>{{ product.productNumber }}</g:id>
 <g:title><![CDATA[{{ product.translated.name }}]]></g:title>
 <g:description><![CDATA[{{ product.translated.description|striptags|slice(0, 5000) }}]]></g:description>
-<g:link>{{ seoUrl('frontend.detail.page', {'productId': product.id, 'source': export.id}) }}</g:link>
+<g:link>{{ seoUrl('frontend.detail.page', {'productId': product.id}) }}?source={{ export.id }}</g:link>
 <g:image_link>{{ product.cover.media.url }}</g:image_link>
 <g:availability>{% if product.availableStock > 0 %}in_stock{% else %}out_of_stock{% endif %}</g:availability>
 <g:price>{{ product.calculatedPrice.unitPrice|number_format(context.currency.itemRounding.decimals, '.', '') }} {{ context.currency.isoCode }}</g:price>
@@ -119,7 +114,6 @@ Preissuchmaschine → Feed-URL mit source-Parameter → Shop erkennt Quelle → 
 <g:condition>new</g:condition>
 </item>
 ```
-{% endraw %}
 
 3. **Feed generieren und testen**
    - Klicken Sie auf **Speichern**
@@ -248,13 +242,13 @@ Preissuchmaschine → Feed-URL mit source-Parameter → Shop erkennt Quelle → 
 
 1. **Testen Sie immer zuerst**: Nutzen Sie eine Testumgebung oder Inkognito-Modus
 2. **Moderat starten**: Beginnen Sie mit 5-10% Rabatt und beobachten Sie die Conversion
-3. **Feed-URLs prüfen**: Der `source`-Parameter in der seoUrl ist essenziell
+3. **Feed-URLs prüfen**: Der `source`-Parameter hinter der seoUrl ist essenziell
 4. **Cache beachten**: Nach Konfigurationsänderungen Cache leeren
 5. **Sessions überwachen**: Bei Problemen Sessions manuell löschen
 
 ## Was Sie vermeiden sollten
 
-- **Rabatt ohne URL-Parameter**: Ohne den `source`-Parameter in der seoUrl-Funktion funktioniert das Plugin nicht
+- **Rabatt ohne URL-Parameter**: Ohne den `source`-Parameter in der Produkt-URL funktioniert das Plugin nicht
 - **Zu hohe Rabatte**: Mehr als 20% kann die Marge stark belasten
 - **Vergessenes Template**: Ohne Template-Anpassung enthält der Feed normale Preise
 - **Deaktivierte Message Queue**: Automatische Session-Bereinigung läuft nicht

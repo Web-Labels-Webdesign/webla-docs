@@ -36,6 +36,25 @@ Dieses Dokument beschreibt alle verfügbaren Einstellungen für UTM Source - Mar
 
 ---
 
+### Cookie-Laufzeit (Tage)
+
+| Eigenschaft      | Wert                 |
+| ---------------- | -------------------- |
+| **Typ**          | Zahl (1 bis 400)     |
+| **Standard**     | 30                   |
+| **Erforderlich** | Nein                 |
+
+**Beschreibung**: Legt fest, wie lange der erste Kontakt (Referrer und URL-Parameter) im Cookie `webla_utm_param` für eine spätere Bestellung gespeichert bleibt. Die Einstellung kann pro Verkaufskanal konfiguriert werden.
+
+**Einschränkungen**:
+
+- Eine Änderung gilt nur für neu gesetzte Cookies. Bereits gespeicherte Cookies behalten ihre Laufzeit.
+- Shopware fragt die Cookie-Zustimmung nach 30 Tagen erneut ab. Stimmt der Kunde wieder zu, bleibt der erste Kontakt erhalten und die Laufzeit beginnt neu. Lehnt er ab, wird das Cookie gelöscht.
+- Ab Shopware 6.7.3 löst eine Änderung dieser Einstellung bei allen Besuchern eine neue Cookie-Abfrage aus, weil sich die Cookie-Konfiguration ändert. Bis zur erneuten Zustimmung ist das Cookie gelöscht.
+- Browser können die Laufzeit verkürzen: Safari auf höchstens 7 Tage, Chrome auf 400 Tage.
+
+---
+
 ### Aufräumen der Sitzungstabelle (Tage)
 
 | Eigenschaft      | Wert   |
@@ -64,7 +83,7 @@ Das Plugin registriert automatisch einen Cookie in der Kategorie "Statistik" des
 
 | Cookie-Name       | Kategorie  | Gültigkeit |
 | ----------------- | ---------- | ---------- |
-| `webla_utm_param` | Statistik  | 30 Tage    |
+| `webla_utm_param` | Statistik  | 30 Tage (einstellbar) |
 
 **Wichtig**: Der Cookie wird nur gesetzt, wenn der Kunde Statistik-Cookies über den Cookie-Banner akzeptiert hat. Bei Ablehnung werden die Daten zunächst im Session-Speicher des Browsers gehalten und erst bei erneuter Zustimmung synchronisiert.
 
@@ -91,4 +110,5 @@ Das Plugin registriert automatisch einen Cookie in der Kategorie "Statistik" des
 | Einstellung                            | Empfohlener Wert |
 | -------------------------------------- | ---------------- |
 | Aufzeichnung ohne Cookie               | Aktiviert        |
+| Cookie-Laufzeit (Tage)                 | 90               |
 | Aufräumen der Sitzungstabelle (Tage)   | 60               |

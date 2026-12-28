@@ -262,8 +262,8 @@ plugins:
     short:
       de: Zusatzoptionen wie Garantie oder Service am Produkt – mit eigenen Preisen und Zuweisung per Produktgruppe.
       en: Add-ons such as warranty or service on products – with their own prices and assignment via product streams.
-    version: "5.11.1"
-    shopware: "> 6.6.0 < 6.8.0"
+    version: "5.12.1"
+    shopware: ">= 6.6.0 < 6.8.0"
   # Preise, Steuern & Checkout
   - id: WebLa_CustomerSpecificDiscounts
     category: checkout
@@ -423,7 +423,7 @@ plugins:
     short:
       de: Speichert UTM-Parameter, Referrer und Gerät zu jeder Bestellung – auf Wunsch ohne Cookies.
       en: Stores UTM parameters, referrer and device with every order – cookie-free if you prefer.
-    version: "5.0.1"
+    version: "5.1.0"
     shopware: ">=6.5.0 <6.8.0"
     php: ">=8.1"
   # Formulare & Sicherheit

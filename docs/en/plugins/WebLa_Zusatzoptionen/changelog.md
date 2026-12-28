@@ -4,6 +4,45 @@ All notable changes to the Additional Options Plugin for end users.
 
 ---
 
+# 5.12.1
+
+_Released 2026-12-28_
+
+**Bug Fixes**
+
+- Saving option sets, options and option prices no longer causes a server error on Shopware 6.6.0 to 6.6.5.
+- The plugin can now be installed on Shopware 6.6.0.0.
+
+---
+
+# 5.12.0
+
+_Released 2026-12-28_
+
+**Bug Fixes**
+
+- With the setting "Split all line items into items with quantity 1", adding an option in the cart no longer reduces the quantity of the product to 1. Before, the remaining items were lost from the cart. This also affected required options that are added automatically.
+- Only options that are assigned to a product can be added to it. Before, a manipulated request could attach any other product as an option.
+- Invalid or outdated option requests no longer cause a server error. If an option change in the cart fails, for example because the item was removed in another tab, the cart reloads instead of staying blocked by the loading indicator.
+
+**Improvements**
+
+- With the setting "Split all line items into items with quantity 1", adding larger quantities to the cart is much faster.
+- Option sets in the storefront now use the native HTML accordion (details and summary). Their names are no longer marked up as headings.
+- Themes that override the option templates or style the open state of the option accordion should be checked after the update.
+
+---
+
+# 5.11.2
+
+_Released 2026-12-28_
+
+**Bug Fixes**
+
+- Requesting the option availability of a product that is inactive or not visible in the sales channel no longer causes a server error. Before, every such request was logged as a critical error.
+
+---
+
 # 5.11.1
 
 _Released 2026-11-11_

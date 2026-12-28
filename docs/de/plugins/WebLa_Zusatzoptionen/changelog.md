@@ -4,6 +4,45 @@ Alle wichtigen Änderungen am Zusatzoptionen Plugin für Endbenutzer.
 
 ---
 
+# 5.12.1
+
+_Veröffentlicht am 2026-12-28_
+
+**Fehlerbehebungen**
+
+- Das Speichern von Optionsgruppen, Optionen und Optionspreisen führt unter Shopware 6.6.0 bis 6.6.5 nicht mehr zu einem Serverfehler.
+- Das Plugin lässt sich jetzt auch unter Shopware 6.6.0.0 installieren.
+
+---
+
+# 5.12.0
+
+_Veröffentlicht am 2026-12-28_
+
+**Fehlerbehebungen**
+
+- Bei der Einstellung "Alle Bestellpositionen in Posten mit Menge 1 aufteilen" verringert das Hinzufügen einer Option im Warenkorb die Menge des Produkts nicht mehr auf 1. Bisher gingen die übrigen Artikel im Warenkorb verloren. Das betraf auch Pflichtoptionen, die automatisch hinzugefügt werden.
+- Einem Produkt können nur noch Optionen hinzugefügt werden, die ihm zugeordnet sind. Bisher ließ sich über eine manipulierte Anfrage jedes andere Produkt als Option anhängen.
+- Ungültige oder veraltete Optionsanfragen führen nicht mehr zu einem Serverfehler. Schlägt eine Optionsänderung im Warenkorb fehl, zum Beispiel weil der Artikel in einem anderen Tab entfernt wurde, lädt der Warenkorb neu und bleibt nicht mehr durch die Ladeanzeige blockiert.
+
+**Verbesserungen**
+
+- Bei der Einstellung "Alle Bestellpositionen in Posten mit Menge 1 aufteilen" werden größere Mengen deutlich schneller in den Warenkorb gelegt.
+- Optionsgruppen in der Storefront verwenden jetzt das native HTML-Akkordeon (details und summary). Ihre Namen sind nicht mehr als Überschriften ausgezeichnet.
+- Themes, die die Options-Templates überschreiben oder den geöffneten Zustand des Options-Akkordeons gestalten, sollten nach dem Update geprüft werden.
+
+---
+
+# 5.11.2
+
+_Veröffentlicht am 2026-12-28_
+
+**Fehlerbehebungen**
+
+- Die Abfrage der Optionsverfügbarkeit für ein Produkt, das inaktiv oder im Verkaufskanal nicht sichtbar ist, führt nicht mehr zu einem Serverfehler. Bisher wurde jede solche Abfrage als kritischer Fehler protokolliert.
+
+---
+
 # 5.11.1
 
 _Veröffentlicht am 2026-11-11_

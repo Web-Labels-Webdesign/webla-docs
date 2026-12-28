@@ -4,6 +4,25 @@ All notable changes to UTM Source - Marketing Parameter for end users.
 
 ---
 
+# 5.1.0
+
+_Released 2026-12-28_
+
+**New Features**
+
+- New setting "Cookie lifetime (days)": the lifetime of the tracking cookie can be set per sales channel from 1 to 400 days (default: 30 days)
+
+**Bug Fixes**
+
+- Visits from your own shop are no longer stored as the referrer and no longer prevent a later ad click from being recorded
+- The first contact is kept when customers accept the repeated cookie prompt
+
+**Note**
+
+- From Shopware 6.7.3, changing the cookie lifetime asks all visitors for cookie consent again
+
+---
+
 # 5.0.1
 
 _Released 2026-11-30_
@@ -206,6 +225,7 @@ _Released 2022-06-22_
 
 | Version | Release Date | Highlights                                |
 | ------- | ------------ | ----------------------------------------- |
+| 5.1.0   | 2026-12-28   | Configurable cookie lifetime, referrer fix |
 | 5.0.1   | 2026-11-30   | Bug fixes, cookie-free referrer, indexes  |
 | 5.0.0   | 2026-02-02   | Unified branch, SW 6.5-6.7 compatibility  |
 | 4.0.1   | 2025-08-04   | Session management improved               |
@@ -231,6 +251,7 @@ This version unifies the codebase for all supported Shopware versions (6.5, 6.6,
 
 | Plugin Version | Shopware Version | PHP Version |
 | -------------- | ---------------- | ----------- |
+| 5.1.x          | 6.5.0 - 6.7.x    | 8.1+        |
 | 5.0.x          | 6.5.0 - 6.7.x    | 8.1+        |
 | 4.0.x          | 6.7.x            | 8.1+        |
 | 3.0.x          | 6.6.x            | 8.1+        |
