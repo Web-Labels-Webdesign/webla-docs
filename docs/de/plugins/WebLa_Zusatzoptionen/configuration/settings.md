@@ -30,6 +30,32 @@ Dieses Dokument beschreibt alle verfügbaren Einstellungen für das Zusatzoption
 
 ---
 
+## Preis-Einstellungen
+
+### Preisstaffeln nach Warenkorbwert nur anhand des Warenwerts nach Rabatt berechnen
+
+| Eigenschaft      | Wert        |
+| ---------------- | ----------- |
+| **Typ**          | Schalter    |
+| **Standard**     | Deaktiviert |
+| **Erforderlich** | Nein        |
+
+**Beschreibung**: Optionen können Preisstaffeln haben, die vom Warenkorbwert abhängen. Diese Einstellung steuert, welcher Warenkorbwert die Staffel bestimmt.
+
+**Funktionsweise**:
+- **Aktiviert**: Es zählt nur der Wert der Artikel nach Rabatt, ohne Versandkosten und ohne Zusatzoptionen
+- **Deaktiviert**: Die Versandkosten zählen zum Warenkorbwert
+
+**Anwendungsbeispiel**:
+- Eine Option kostet bis 999,99 € 100 € und ab 1.000 € 198 €. Die Artikel kosten nach Rabatt 932,88 €, der Versand 98 €
+- Bei aktivierter Einstellung kostet die Option 100 €, bei deaktivierter Einstellung 198 €
+
+**Empfehlung**: Aktivieren Sie diese Einstellung, wenn Ihre Versandkosten vom Warenkorbwert abhängen. Sonst können sich Optionspreis und Versandkosten gegenseitig beeinflussen und bei jeder Aktualisierung des Warenkorbs wechseln.
+
+**Hinweis**: Der Warenkorbwert, ab dem eine Option zur Pflicht wird, ist von dieser Einstellung nicht betroffen.
+
+---
+
 ## Anzeige-Einstellungen
 
 ### Beschreibungstext-Icon
@@ -202,6 +228,7 @@ läuft im Hintergrund ohne Verkaufskanal-Kontext, daher wird ausschliesslich der
 | Einstellung                     | Geltungsbereich          | Beschreibung                                                 |
 | ------------------------------- | ------------------------ | ------------------------------------------------------------ |
 | Rabatte anwenden                | Global/Pro Verkaufskanal | Kann pro Verkaufskanal unterschiedlich aktiviert werden      |
+| Preisstaffeln                   | Global/Pro Verkaufskanal | Kann pro Verkaufskanal einen anderen Warenkorbwert verwenden |
 | Beschreibungstext-Icon          | Global/Pro Verkaufskanal | Kann pro Verkaufskanal ein anderes Icon verwenden            |
 | Position auf Produktdetailseite | Global/Pro Verkaufskanal | Kann pro Verkaufskanal unterschiedlich positioniert werden   |
 | Mengenbehandlung                | Global/Pro Verkaufskanal | Kann pro Verkaufskanal unterschiedliche Darstellung haben    |

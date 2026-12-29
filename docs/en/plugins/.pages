@@ -18,6 +18,7 @@ nav:
   - WebLa_ImageReviews
   - BuildIT_ShareCart
   - WebLa_Subscriptions
+  - WeblaTagCrossSelling
 - Pricing, Tax & Checkout:
   - WebLa_CurrencyChanger
   - WebLa_CustomerSpecificDiscounts

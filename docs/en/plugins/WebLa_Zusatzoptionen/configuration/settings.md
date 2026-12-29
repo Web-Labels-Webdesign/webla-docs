@@ -30,6 +30,32 @@ This document describes all available settings for the Additional Options Plugin
 
 ---
 
+## Price Settings
+
+### Calculate price ranges by cart value from the discounted goods value only
+
+| Property     | Value    |
+| ------------ | -------- |
+| **Type**     | Switch   |
+| **Default**  | Disabled |
+| **Required** | No       |
+
+**Description**: Options can have price ranges that depend on the cart value. This setting controls which cart value is used to pick the range.
+
+**How it works**:
+- **Enabled**: Only the value of the products after discounts counts, without shipping costs and without additional options
+- **Disabled**: Shipping costs are included in the cart value
+
+**Example Use Case**:
+- An option costs €100 up to €999.99 and €198 from €1,000. The products cost €932.88 after discount, shipping costs €98
+- With the setting enabled, the option costs €100. With the setting disabled, it costs €198
+
+**Recommendation**: Enable this setting if your shipping costs depend on the cart value. Otherwise the option price and the shipping costs can influence each other and change every time the cart is updated.
+
+**Note**: This setting does not affect the cart value from which an option becomes required.
+
+---
+
 ## Display Settings
 
 ### Description tooltip icon
@@ -201,6 +227,7 @@ without a sales channel context, so only the value set for "All Sales Channels" 
 | Setting                  | Scope                    | Description                                       |
 | ------------------------ | ------------------------ | ------------------------------------------------- |
 | Apply discounts          | Global/Per Sales Channel | Can be enabled differently per sales channel      |
+| Price ranges             | Global/Per Sales Channel | Can use a different cart value per sales channel  |
 | Description tooltip icon | Global/Per Sales Channel | Can use different icon per sales channel           |
 | Position on product page | Global/Per Sales Channel | Can be positioned differently per sales channel   |
 | Quantity handling        | Global/Per Sales Channel | Can have different display per sales channel      |

@@ -4,6 +4,16 @@ Alle wichtigen Änderungen am Zusatzoptionen Plugin für Endbenutzer.
 
 ---
 
+# 5.13.0
+
+_Veröffentlicht am 2026-12-29_
+
+**Neue Funktionen**
+
+- Neue Einstellung "Preisstaffeln nach Warenkorbwert nur anhand des Warenwerts nach Rabatt berechnen" im neuen Bereich "Preis-Einstellungen". Wenn sie aktiv ist, zählt für die Preisstaffeln von Optionen nur der Wert der Artikel nach Rabatt, ohne Versandkosten und ohne Zusatzoptionen. Aktivieren Sie die Einstellung, wenn Ihre Versandkosten vom Warenkorbwert abhängen: Sonst können sich Optionspreis und Versandkosten gegenseitig beeinflussen und bei jeder Aktualisierung des Warenkorbs wechseln. Die Einstellung ist standardmäßig deaktiviert, die Preise ändern sich durch das Update also nicht.
+
+---
+
 # 5.12.1
 
 _Veröffentlicht am 2026-12-28_

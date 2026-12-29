@@ -42,13 +42,6 @@ Ideal for shop operators who want to supplement their products with additional s
 5. Add options and define prices, shipping restrictions, and dependencies
 6. Optional: Use the **Option Seeder** under **Extensions → Option Seeder** for automatic assignment via product streams
 
-## Documentation Contents
-
-- [Configuration Settings](configuration/settings.md) - All available settings explained
-- [Usage Guide](usage/usage.md) - How to use all plugin features
-- [How-To Guide](how_to.md) - Step-by-step workflows for common tasks
-- [Changelog](changelog.md) - Version history and updates
-
 ## Support
 
 This plugin is developed and maintained by **Web Labels Webdesign GmbH**.

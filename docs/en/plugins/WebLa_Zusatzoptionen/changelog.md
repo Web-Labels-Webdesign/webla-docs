@@ -4,6 +4,16 @@ All notable changes to the Additional Options Plugin for end users.
 
 ---
 
+# 5.13.0
+
+_Released 2026-12-29_
+
+**New Features**
+
+- New setting "Calculate price ranges by cart value from the discounted goods value only" in the new section "Price Settings". When enabled, only the value of the products after discounts counts for the price ranges of options, without shipping costs and without additional options. Enable it if your shipping costs depend on the cart value: otherwise the option price and the shipping costs can influence each other and change every time the cart is updated. The setting is disabled by default, so prices do not change with this update.
+
+---
+
 # 5.12.1
 
 _Released 2026-12-28_

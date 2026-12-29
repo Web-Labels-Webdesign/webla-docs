@@ -42,13 +42,6 @@ Ideal für Shop-Betreiber, die ihre Produkte um Zusatzleistungen ergänzen möch
 5. Fügen Sie Optionen hinzu und legen Sie Preise, Versandbeschränkungen und Abhängigkeiten fest
 6. Optional: Nutzen Sie den **Optionen Seeder** unter **Erweiterungen → Optionen Seeder** für automatische Zuweisung über dynamische Produktgruppen
 
-## Dokumentationsinhalt
-
-- [Konfigurationseinstellungen](configuration/settings.md) - Alle verfügbaren Einstellungen erklärt
-- [Nutzungsanleitung](usage/usage.md) - So nutzen Sie alle Plugin-Funktionen
-- [Anleitungen](how_to.md) - Schritt-für-Schritt-Workflows für häufige Aufgaben
-- [Änderungsprotokoll](changelog.md) - Versionshistorie und Updates
-
 ## Support
 
 Dieses Plugin wird entwickelt und gepflegt von **Web Labels Webdesign GmbH**.

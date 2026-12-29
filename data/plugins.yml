@@ -236,7 +236,7 @@ plugins:
     short:
       de: "Zeigt Cross-Selling anhand von Produkt-Tags: einmal am Tag pflegen, auf allen passenden Produktseiten anzeigen."
       en: "Shows cross-selling based on product tags: maintain it once per tag, display it on every matching product page."
-    version: "2.1.0"
+    version: "2.2.0"
     shopware: ">=6.6.0.0 <6.8.0"
   - id: WebLa_Produktberater
     category: sales
@@ -275,7 +275,7 @@ plugins:
     short:
       de: Zusatzoptionen wie Garantie oder Service am Produkt – mit eigenen Preisen und Zuweisung per Produktgruppe.
       en: Add-ons such as warranty or service on products – with their own prices and assignment via product streams.
-    version: "5.12.1"
+    version: "5.13.0"
     shopware: ">= 6.6.0 < 6.8.0"
   # Preise, Steuern & Checkout
   - id: WebLa_CustomerSpecificDiscounts

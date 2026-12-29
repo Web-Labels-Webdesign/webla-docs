@@ -1,0 +1,4 @@
+title: Settings
+collapse: true
+nav:
+- Settings: settings.md
