@@ -68,6 +68,7 @@ jobs:
             ["WebLa_PropertyLinks"]="WebLaPropertyLinks"
             ["WebLa_AddressValidation"]=WebLaAddressValidation
             ["WebLa_Repeater_Field"]="WebLa_RepeaterField"
+            ["WeblaTagCrossSelling"]="WeblaTagCrossSelling"
           )
 
           declare -A PLUGIN_FOLDERS=(
@@ -107,6 +108,7 @@ jobs:
             ["WebLa_PropertyLinks"]="WebLaPropertyLinks"
             ["WebLa_AddressValidation"]=WebLaAddressValidation
             ["WebLa_Repeater_Field"]="WebLa_RepeaterField"
+            ["WeblaTagCrossSelling"]="WeblaTagCrossSelling"
           )
 
           # Supported languages

@@ -225,6 +225,19 @@ plugins:
       en: Automatic product recommendations based on weighted properties such as colour, material or size.
     version: "5.2.11"
     shopware: ">=6.5.0 <6.8.0"
+  - id: WeblaTagCrossSelling
+    category: sales
+    nav:
+      de: Tag Cross-Selling
+      en: Tag Cross-Selling
+    name:
+      de: Tag Cross-Selling
+      en: Tag Cross-Selling
+    short:
+      de: "Zeigt Cross-Selling anhand von Produkt-Tags: einmal am Tag pflegen, auf allen passenden Produktseiten anzeigen."
+      en: "Shows cross-selling based on product tags: maintain it once per tag, display it on every matching product page."
+    version: "2.1.0"
+    shopware: ">=6.6.0.0 <6.8.0"
   - id: WebLa_Produktberater
     category: sales
     nav:
