@@ -49,9 +49,9 @@ All images from approved reviews of a product are shown directly on the product 
 
 ### Customization Options
 
-- **Empty state**: Configure a background image for products without review images. See [Settings](../configuration/settings.md#image-displayed-when-the-review-gallery-is-empty).
+- **Empty state**: Configure a background image for products without review images. See [Settings](../configuration/settings.md#background-image-if-no-review-images-are-available).
 - **Variants**: Enable the variant-aggregation option if you want all variant images bundled. See [Settings](../configuration/settings.md#show-images-from-all-variants-in-gallery).
-- **Call-to-action**: Add a motivational image below the "Add new review" button. See [Settings](../configuration/settings.md#image-displayed-below-the-add-new-review-button).
+- **Call-to-action**: Set a background image for the "Upload image" tile in the gallery. See [Settings](../configuration/settings.md#background-image-of-the-upload-image-tile-in-the-review-gallery).
 
 ---
 

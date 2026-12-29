@@ -24,7 +24,7 @@ Every setting can be overridden per sales channel — use the sales channel sele
 
 ---
 
-### Image displayed below the "Add new review" button
+### Background image of the "Upload image" tile in the review gallery
 
 | Property     | Value         |
 | ------------ | ------------- |
@@ -32,13 +32,13 @@ Every setting can be overridden per sales channel — use the sales channel sele
 | **Default**  | Empty         |
 | **Required** | No            |
 
-**Description**: Select an image from the media library that will be displayed below the "Add new review" button in the storefront. Typical use: a banner encouraging customers to upload their own photos.
+**Description**: Select an image from the media library as the background of the "Upload image" tile. The tile appears in the gallery next to the customer images, as soon as the product has at least one approved review with an image.
 
 **Example Use Case**: A call-to-action banner that motivates customers to share product photos with their review.
 
 ---
 
-### Image displayed when the review gallery is empty
+### Background image if no review images are available
 
 | Property     | Value         |
 | ------------ | ------------- |
@@ -46,7 +46,7 @@ Every setting can be overridden per sales channel — use the sales channel sele
 | **Default**  | Empty         |
 | **Required** | No            |
 
-**Description**: Select an image shown in the background of the gallery when a product does not have any review images yet. Keeps the layout visually complete even without content.
+**Description**: Select an image shown on the product page in the "Description" tab below the product description, as long as the product has no approved review with an image.
 
 **Example Use Case**: A subtle placeholder graphic or a "No customer photos yet" message.
 
@@ -75,8 +75,8 @@ Every setting can be overridden per sales channel — use the sales channel sele
 | Setting                                   | Scope             |
 | ----------------------------------------- | ----------------- |
 | Optional override media folder            | Per sales channel |
-| Image below "Add new review" button       | Per sales channel |
-| Image displayed when gallery is empty     | Per sales channel |
+| Background image of "Upload image" tile   | Per sales channel |
+| Background image without review images    | Per sales channel |
 | Show images from all variants             | Per sales channel |
 
 ---

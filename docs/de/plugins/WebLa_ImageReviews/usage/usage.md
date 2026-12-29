@@ -49,9 +49,9 @@ Alle Bilder aus freigegebenen Bewertungen eines Produkts werden direkt auf der P
 
 ### Anpassungsmöglichkeiten
 
-- **Leerzustand**: Definieren Sie in den Einstellungen ein Hintergrundbild für Produkte ohne Bewertungsbilder. Siehe [Einstellungen](../configuration/settings.md#bild-bei-leerer-bewertungsgalerie).
+- **Leerzustand**: Definieren Sie in den Einstellungen ein Hintergrundbild für Produkte ohne Bewertungsbilder. Siehe [Einstellungen](../configuration/settings.md#hintergrundbild-wenn-keine-bewertungsbilder-vorhanden-sind).
 - **Varianten**: Wenn Sie Bilder aus allen Varianten bündeln möchten, aktivieren Sie die entsprechende Option. Siehe [Einstellungen](../configuration/settings.md#bilder-aller-varianten-in-galerie-anzeigen).
-- **Call-to-Action**: Hinterlegen Sie ein Motivationsbild unter dem „Neue Bewertung hinzufügen"-Button. Siehe [Einstellungen](../configuration/settings.md#bild-unter-dem-button-neue-bewertung-hinzufügen).
+- **Call-to-Action**: Hinterlegen Sie ein Hintergrundbild für die Kachel „Beitrag hochladen" in der Galerie. Siehe [Einstellungen](../configuration/settings.md#hintergrundbild-der-kachel-beitrag-hochladen-in-der-bewertungsgalerie).
 
 ---
 

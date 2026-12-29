@@ -4,7 +4,7 @@
 
 ## Übersicht
 
-Das Plugin stellt ein eigenes CMS-Element „Bewertungsbilder" (`image-reviews`) bereit. Mit diesem Element können Sie Galerien aus Kundenbewertungsbildern frei in Ihren Erlebniswelten platzieren – unabhängig vom Standard-Bewertungsbereich auf der Produktdetailseite.
+Das Plugin stellt ein eigenes CMS-Element „Bewertungsbilder" (`webla-image-reviews`) bereit. Mit diesem Element können Sie Galerien aus Kundenbewertungsbildern frei in Ihren Erlebniswelten platzieren – unabhängig vom Standard-Bewertungsbereich auf der Produktdetailseite.
 
 ## Voraussetzungen
 

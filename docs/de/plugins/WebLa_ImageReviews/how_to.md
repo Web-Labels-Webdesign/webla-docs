@@ -51,8 +51,8 @@ Schritt-für-Schritt-Workflows für häufige Aufgaben mit **Bilder in Produktbew
    - Optional Verkaufskanal oben im Dialog auswählen.
 
 3. **Fallback-Bilder festlegen (optional)**
-   - Bild unter **Bild unter dem Button „Neue Bewertung hinzufügen"** auswählen.
-   - Bild unter **Bild bei leerer Bewertungsgalerie** auswählen.
+   - Bild unter **Hintergrundbild der Kachel „Beitrag hochladen" in der Bewertungsgalerie** auswählen.
+   - Bild unter **Hintergrundbild, wenn keine Bewertungsbilder vorhanden sind** auswählen.
 
 4. **Variantenoption entscheiden**
    - Falls alle Variantenbilder gebündelt angezeigt werden sollen: Schalter aktivieren.

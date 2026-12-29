@@ -14,9 +14,9 @@ All uploaded files are managed through Shopware's standard media library, so you
 
 - **Image upload in the review form**: Customers can drag & drop or select one or more images while writing a review.
 - **Gallery on the product page**: All approved review images appear next to the matching review.
-- **`image-reviews` CMS element**: A free-position element for Shopping Experiences of type product page and product listing.
+- **`webla-image-reviews` CMS element**: A free-position element for Shopping Experiences of type product page and product listing.
 - **Admin review detail**: Uploaded images appear inside the review detail view for moderation.
-- **Optional fallback images**: Display a custom image under the "Add new review" button or as a background when no reviews exist yet.
+- **Optional fallback images**: Display a custom image as the background of the "Upload image" tile or when no review images exist yet.
 - **Cross-variant gallery**: Optionally show images from reviews of all product variants together.
 - **Single codebase for Shopware 6.6 and 6.7**: One ZIP package covers both major versions.
 
@@ -33,14 +33,6 @@ All uploaded files are managed through Shopware's standard media library, so you
 3. Review basic settings under **Extensions → My Extensions → Images in product reviews → Configure**.
 4. Optionally assign fallback images and a media folder.
 5. Submit a test review and verify the gallery renders on the product page.
-
-## Documentation Contents
-
-- [Configuration Settings](configuration/settings.md) – all settings explained
-- [Usage Guide](usage/usage.md) – every feature in detail
-- [CMS Element Review Images](usage/cms-element.md) – using the element in Shopping Experiences
-- [How-To Guide](how_to.md) – step-by-step workflows
-- [Changelog](changelog.md) – version history
 
 ## Support
 

@@ -24,7 +24,7 @@ Alle Einstellungen können pro Verkaufskanal überschrieben werden – nutzen Si
 
 ---
 
-### Bild unter dem Button „Neue Bewertung hinzufügen"
+### Hintergrundbild der Kachel „Beitrag hochladen" in der Bewertungsgalerie
 
 | Eigenschaft      | Wert          |
 | ---------------- | ------------- |
@@ -32,13 +32,13 @@ Alle Einstellungen können pro Verkaufskanal überschrieben werden – nutzen Si
 | **Standard**     | Leer          |
 | **Erforderlich** | Nein          |
 
-**Beschreibung**: Wählen Sie ein Bild aus der Medienverwaltung, das in der Storefront unterhalb des Buttons „Neue Bewertung hinzufügen" angezeigt wird. Dieses Bild kann z. B. ein Hinweis oder eine Aufforderung zum Hochladen eigener Fotos enthalten.
+**Beschreibung**: Wählen Sie ein Bild aus der Medienverwaltung als Hintergrund der Kachel „Beitrag hochladen". Die Kachel erscheint in der Galerie neben den Kundenbildern, sobald das Produkt mindestens eine freigegebene Bewertung mit Bild hat.
 
 **Anwendungsbeispiel**: Ein Banner, das Kunden motiviert, eigene Produktfotos mit ihrer Bewertung hochzuladen.
 
 ---
 
-### Bild bei leerer Bewertungsgalerie
+### Hintergrundbild, wenn keine Bewertungsbilder vorhanden sind
 
 | Eigenschaft      | Wert          |
 | ---------------- | ------------- |
@@ -46,7 +46,7 @@ Alle Einstellungen können pro Verkaufskanal überschrieben werden – nutzen Si
 | **Standard**     | Leer          |
 | **Erforderlich** | Nein          |
 
-**Beschreibung**: Wählen Sie ein Bild, das im Hintergrund der Galerie angezeigt wird, wenn für ein Produkt noch keine Bewertungsbilder vorhanden sind. So wirkt der Bereich auch ohne Inhalte visuell vollständig.
+**Beschreibung**: Wählen Sie ein Bild, das auf der Produktseite im Tab „Beschreibung" unterhalb der Produktbeschreibung angezeigt wird, solange das Produkt keine freigegebene Bewertung mit Bild hat.
 
 **Anwendungsbeispiel**: Ein dezentes Platzhalter-Bild oder eine Grafik mit dem Hinweis „Noch keine Kundenfotos verfügbar".
 
@@ -75,8 +75,8 @@ Alle Einstellungen können pro Verkaufskanal überschrieben werden – nutzen Si
 | Einstellung                          | Geltungsbereich  |
 | ------------------------------------ | ---------------- |
 | Optionaler Ziel-Medienordner         | Pro Verkaufskanal |
-| Bild unter „Neue Bewertung"-Button   | Pro Verkaufskanal |
-| Bild bei leerer Bewertungsgalerie    | Pro Verkaufskanal |
+| Hintergrundbild „Beitrag hochladen"  | Pro Verkaufskanal |
+| Hintergrundbild ohne Bewertungsbilder | Pro Verkaufskanal |
 | Bilder aller Varianten anzeigen      | Pro Verkaufskanal |
 
 ---

@@ -51,8 +51,8 @@ Step-by-step workflows for common tasks with **Images in Product Reviews**.
    - Optionally pick a sales channel at the top of the dialog.
 
 3. **Assign fallback images (optional)**
-   - Pick an image under **Image displayed below the "Add new review" button**.
-   - Pick an image under **Image displayed when the review gallery is empty**.
+   - Pick an image under **Background image of the "Upload image" tile in the review gallery**.
+   - Pick an image under **Background image if no review images are available**.
 
 4. **Decide on the variant option**
    - If you want images from all variants bundled, enable the switch.

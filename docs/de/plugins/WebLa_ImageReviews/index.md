@@ -14,9 +14,9 @@ Alle hochgeladenen Bilder werden über die Standard-Medienverwaltung von Shopwar
 
 - **Bild-Upload im Bewertungsformular**: Kunden können direkt beim Schreiben einer Bewertung ein oder mehrere Bilder per Drag & Drop oder Dateiauswahl hochladen.
 - **Galerie auf der Produktseite**: Alle freigegebenen Bewertungsbilder werden neben der jeweiligen Bewertung als Galerie angezeigt.
-- **CMS-Element `image-reviews`**: Frei platzierbares Element für Erlebniswelten vom Typ Produktseite und Produktliste.
+- **CMS-Element `webla-image-reviews`**: Frei platzierbares Element für Erlebniswelten vom Typ Produktseite und Produktliste.
 - **Administration**: Hochgeladene Bilder erscheinen in der Bewertungsdetailansicht und können dort geprüft werden.
-- **Optionale Fallback-Bilder**: Hinterlegen Sie eigene Grafiken, die unter dem „Neue Bewertung hinzufügen"-Button oder bei leerer Galerie angezeigt werden.
+- **Optionale Fallback-Bilder**: Hinterlegen Sie eigene Grafiken, die als Hintergrund der Kachel „Beitrag hochladen" oder bei leerer Galerie angezeigt werden.
 - **Variantenübergreifende Galerie**: Optional Bilder aus Bewertungen aller Produktvarianten gemeinsam anzeigen.
 - **Eine Codebasis für Shopware 6.6 und 6.7**: Ein einziges ZIP-Paket deckt beide Versionen ab.
 
@@ -33,14 +33,6 @@ Alle hochgeladenen Bilder werden über die Standard-Medienverwaltung von Shopwar
 3. Grundeinstellungen prüfen unter **Erweiterungen → Meine Erweiterungen → Bilder in Produktbewertungen → Konfigurieren**.
 4. Optional Fallback-Bilder und Medienordner zuweisen.
 5. Eine Produktbewertung testen und prüfen, dass die Galerie auf der Produktseite erscheint.
-
-## Dokumentationsinhalt
-
-- [Konfigurationseinstellungen](configuration/settings.md) – alle Einstellungen erklärt
-- [Nutzungsanleitung](usage/usage.md) – alle Funktionen im Detail
-- [CMS-Element Bewertungsbilder](usage/cms-element.md) – Element in Erlebniswelten einsetzen
-- [Anleitungen](how_to.md) – Schritt-für-Schritt-Workflows
-- [Änderungsprotokoll](changelog.md) – Versionshistorie
 
 ## Support
 

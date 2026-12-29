@@ -4,7 +4,7 @@
 
 ## Overview
 
-The plugin provides a dedicated CMS element "Review Images" (`image-reviews`). With it, you can freely place galleries of customer review images inside your Shopping Experiences — independent of the standard review section on the product detail page.
+The plugin provides a dedicated CMS element "Review Images" (`webla-image-reviews`). With it, you can freely place galleries of customer review images inside your Shopping Experiences — independent of the standard review section on the product detail page.
 
 ## Prerequisites
 
